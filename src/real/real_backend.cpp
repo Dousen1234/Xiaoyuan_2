@@ -386,6 +386,17 @@ void RealBackend::exchange(const double motor_tau[kNumJoints],
     }
 }
 
+bool RealBackend::latestHall(int leg, uint8_t codes[3]) const {
+    if (leg < 0 || leg >= kNumLegs || !bus_[leg]) return false;
+    uint8_t data[8]; uint8_t dlc;
+    if (!bus_[leg]->latestClawFrame(3, data, &dlc, nullptr)) return false;
+    const auto fb = hands2can::decode_frame(
+        data, dlc, cfg_.claw_base_id[leg] + 3, cfg_.claw_base_id[leg]);
+    if (fb.kind != hands2can::Feedback::Kind::Diagnostic) return false;
+    for (int m = 0; m < 3; ++m) codes[m] = fb.diagnostic.hall_codes[m];
+    return true;
+}
+
 void RealBackend::fillRaw(State& s) {
     const auto now = Clock::now();
     for (int leg = 0; leg < kNumLegs; ++leg) {

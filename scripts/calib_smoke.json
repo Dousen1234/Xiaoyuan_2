@@ -1,0 +1,16 @@
+// 阶段 0 验收脚本：Sim 后端冒烟测试（覆盖全部 5 种工况类型）
+// 用法：./build/bin/ws_walk --backend sim --fast --calib scripts/calib_smoke.json --log logs/calib_smoke.csv
+{
+  "max_vel_deg_s": 30,
+  "gap_s": 0.5,
+  "items": [
+    { "type": "hold",      "joint": 0, "q_deg": 10.0,  "duration_s": 2.0 },
+    { "type": "ramp",      "joint": 1, "q_deg": -15.0, "vel_deg_s": 5.0 },
+    { "type": "ramp",      "joint": 1, "q_deg": -15.0, "vel_deg_s": 5.0 },
+    { "type": "const_vel", "joint": 0, "vel_deg_s": 15.0, "duration_s": 2.0 },
+    { "type": "const_vel", "joint": 0, "vel_deg_s": -15.0, "duration_s": 2.0 },
+    { "type": "grip",      "leg": 0,   "cmd": "open",  "duration_s": 1.5 },
+    { "type": "grip",      "leg": 0,   "cmd": "close", "duration_s": 1.5 },
+    { "type": "settle",    "duration_s": 1.0 }
+  ]
+}

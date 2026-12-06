@@ -27,6 +27,7 @@
 #include "ws/dyn_solver.h"
 #include "ws/gait_solver.h"
 #include "ws/mit_ctl.h"
+#include "calib_runner.h"
 #ifdef WS_WITH_MUJOCO
 #include "mujoco/mujoco_backend.h"
 #ifdef WS_WITH_VIEWER
@@ -50,6 +51,7 @@ struct Options {
     bool viewer = false;        ///< MuJoCo 交互窗口（仅 --backend mujoco）
     std::string mj_model = "models/walker_simple.xml";
     double z_rail = 520.0;      ///< 轨道高度 mm（须与 MJCF 生成时一致）
+    std::string calib;          ///< 标定脚本路径（--calib，绕过步态/动力学）
 };
 
 void usage() {
@@ -65,7 +67,9 @@ void usage() {
         "  --duration T         运行 T 秒后收尾（与 cycles 二选一）\n"
         "  --log PATH           CSV 日志路径（默认 logs/run.csv）\n"
         "  --rt                 SCHED_FIFO+mlockall（需权限，仅 real）\n"
-        "  --fast               仿真逻辑钟全速（不等墙钟）\n");
+        "  --fast               仿真逻辑钟全速（不等墙钟）\n"
+        "  --calib SCRIPT       标定采集模式：按 JSON 工况脚本逐项执行\n"
+        "                       （单关节 PD+前馈 / 手爪指令），采数落 --log\n");
 }
 
 bool parseArgs(int argc, char** argv, Options& o) {
@@ -89,6 +93,7 @@ bool parseArgs(int argc, char** argv, Options& o) {
         else if (a == "--viewer") o.viewer = true;
         else if (a == "--mj-model") { auto v = next("--mj-model"); if (!v) return false; o.mj_model = v; }
         else if (a == "--z-rail") { auto v = next("--z-rail"); if (!v) return false; o.z_rail = std::atof(v); }
+        else if (a == "--calib") { auto v = next("--calib"); if (!v) return false; o.calib = v; }
         else if (a == "--help" || a == "-h") { usage(); return false; }
         else { std::fprintf(stderr, "未知参数 %s\n", a.c_str()); usage(); return false; }
     }
@@ -98,6 +103,10 @@ bool parseArgs(int argc, char** argv, Options& o) {
     }
     if (o.viewer && o.backend != "mujoco") {
         std::fprintf(stderr, "--viewer 仅支持 mujoco 后端\n");
+        return false;
+    }
+    if (!o.calib.empty() && o.viewer) {
+        std::fprintf(stderr, "--calib 与 --viewer 互斥\n");
         return false;
     }
     return true;
@@ -126,6 +135,24 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "参数装载失败：%s\n", e.what());
         return 1;
     }
+    // ── 标定采集模式：独立执行路径，不进步行流水线 ──
+    if (!opt.calib.empty()) {
+        cfg.use_real = (opt.backend == "real");
+        cfg.use_mujoco = (opt.backend == "mujoco");
+        cfg.mj_model = opt.mj_model;
+        if (opt.rt && cfg.use_real) {
+            if (mlockall(MCL_CURRENT | MCL_FUTURE) != 0)
+                std::perror("mlockall（继续，无实时内存锁定）");
+            sched_param sp{};
+            sp.sched_priority = 80;
+            if (sched_setscheduler(0, SCHED_FIFO, &sp) != 0)
+                std::perror("SCHED_FIFO（继续，普通调度）");
+        }
+        std::signal(SIGINT, onSignal);
+        std::signal(SIGTERM, onSignal);
+        return ws::runCalibration(cfg, opt.calib, opt.log, opt.fast, g_stop);
+    }
+
     cfg.use_real = (opt.backend == "real");
     cfg.use_mujoco = (opt.backend == "mujoco");
     cfg.mj_model = opt.mj_model;

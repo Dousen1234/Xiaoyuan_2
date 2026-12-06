@@ -73,7 +73,7 @@ endif()
 find_package(Threads REQUIRED)
 
 # ── 主程序 ──
-add_executable(ws_walk src/app/main.cpp)
+add_executable(ws_walk src/app/main.cpp src/app/calib_runner.cpp)
 # ws_core 引用后端工厂、后端又引用 ws_core：静态库循环依赖，用组包裹
 target_link_libraries(ws_walk PRIVATE
   -Wl,--start-group ws_sim ws_real ${WS_MUJOCO_LIBS} ws_core ws_drivers -Wl,--end-group

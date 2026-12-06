@@ -37,6 +37,10 @@ public:
     void fillRaw(State& s) override;
     void stop() override;
 
+    /// 标定观测口（--calib）：最近一帧手爪诊断帧的三路霍尔码。
+    /// 只读 CAN 信箱缓存，不发帧、不进控制路径。无帧返回 false。
+    bool latestHall(int leg, uint8_t codes[3]) const;
+
 private:
     // ── 编码器共享总线（4 颗 MPT，一条 RS485）──
     struct EncChannel {
