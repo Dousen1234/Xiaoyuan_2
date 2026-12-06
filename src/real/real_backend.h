@@ -89,6 +89,10 @@ private:
         double next_beat = 0.0;
         GripCmd last_dir = GripCmd::Hold;
         bool seen_fb = false;
+        // ── 三层时序（阶段 1a）：物理确认与实测时长 ──
+        bool verified = false;             ///< clawWaitDone 成功（mtx 保护）
+        double motion_start = -1.0;        ///< 指令发出时刻（静默后）
+        double measured = -1.0;            ///< 最近实测动作时长
     } claw_[kNumLegs];
     std::atomic<bool> claw_stop_{false};
     Clock::time_point t0_{};

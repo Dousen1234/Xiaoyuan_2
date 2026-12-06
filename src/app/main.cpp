@@ -52,6 +52,11 @@ struct Options {
     std::string mj_model = "models/walker_simple.xml";
     double z_rail = 520.0;      ///< 轨道高度 mm（须与 MJCF 生成时一致）
     std::string calib;          ///< 标定脚本路径（--calib，绕过步态/动力学）
+    // ── 手爪三层时序（阶段 1a）──
+    bool grip_optimistic = false;
+    double grip_T_close = 0.30, grip_T_open = 0.30;   ///< 乐观预测时长 s
+    double grip_time_scale = 1.0;    ///< 仿真对象动作时长乘子（故障注入）
+    double grip_verify_delay = 0.0;  ///< 仿真霍尔确认延迟 s（故障注入）
 };
 
 void usage() {
@@ -69,7 +74,12 @@ void usage() {
         "  --rt                 SCHED_FIFO+mlockall（需权限，仅 real）\n"
         "  --fast               仿真逻辑钟全速（不等墙钟）\n"
         "  --calib SCRIPT       标定采集模式：按 JSON 工况脚本逐项执行\n"
-        "                       （单关节 PD+前馈 / 手爪指令），采数落 --log\n");
+        "                       （单关节 PD+前馈 / 手爪指令），采数落 --log\n"
+        "  --grip-optimistic    手爪三层时序：乐观切换+物理确认守卫+EMA\n"
+        "  --grip-T-close S     闭合预测时长 s（默认 0.30，1b 标定 μ+2σ）\n"
+        "  --grip-T-open S      张开预测时长 s（默认 0.30）\n"
+        "  --grip-time-scale F  仿真手爪真实时长乘子（故障注入，默认 1）\n"
+        "  --grip-verify-delay S 仿真霍尔确认延迟 s（故障注入，默认 0）\n");
 }
 
 bool parseArgs(int argc, char** argv, Options& o) {
@@ -94,6 +104,11 @@ bool parseArgs(int argc, char** argv, Options& o) {
         else if (a == "--mj-model") { auto v = next("--mj-model"); if (!v) return false; o.mj_model = v; }
         else if (a == "--z-rail") { auto v = next("--z-rail"); if (!v) return false; o.z_rail = std::atof(v); }
         else if (a == "--calib") { auto v = next("--calib"); if (!v) return false; o.calib = v; }
+        else if (a == "--grip-optimistic") o.grip_optimistic = true;
+        else if (a == "--grip-T-close") { auto v = next("--grip-T-close"); if (!v) return false; o.grip_T_close = std::atof(v); }
+        else if (a == "--grip-T-open") { auto v = next("--grip-T-open"); if (!v) return false; o.grip_T_open = std::atof(v); }
+        else if (a == "--grip-time-scale") { auto v = next("--grip-time-scale"); if (!v) return false; o.grip_time_scale = std::atof(v); }
+        else if (a == "--grip-verify-delay") { auto v = next("--grip-verify-delay"); if (!v) return false; o.grip_verify_delay = std::atof(v); }
         else if (a == "--help" || a == "-h") { usage(); return false; }
         else { std::fprintf(stderr, "未知参数 %s\n", a.c_str()); usage(); return false; }
     }
@@ -156,6 +171,11 @@ int main(int argc, char** argv) {
     cfg.use_real = (opt.backend == "real");
     cfg.use_mujoco = (opt.backend == "mujoco");
     cfg.mj_model = opt.mj_model;
+    cfg.gait.grip_optimistic = opt.grip_optimistic;
+    cfg.gait.grip_T_close_s = opt.grip_T_close;
+    cfg.gait.grip_T_open_s = opt.grip_T_open;
+    cfg.sim.grip_time_scale = opt.grip_time_scale;
+    cfg.sim.grip_verify_delay_s = opt.grip_verify_delay;
     cfg.cycles = opt.cycles;
     cfg.duration_s = opt.duration;
     cfg.log_csv = opt.log;
@@ -211,6 +231,8 @@ int main(int argc, char** argv) {
         log << ",q" << i << ",qr" << i << ",v" << i << ",tau" << i << ",tm" << i
             << ",gate" << i << ",sat" << i;
     log << ",gripA,gripB";
+    if (cfg.gait.grip_optimistic)
+        log << ",vfrA,vfrB,measA,measB,emaC,emaO";
     ws::MujocoBackend* mjb = nullptr;
 #if defined(WS_WITH_MUJOCO)
     if (cfg.use_mujoco) {
@@ -268,6 +290,13 @@ int main(int argc, char** argv) {
         n += std::snprintf(line + n, sizeof line - n, ",%d,%d",
                            static_cast<int>(s.grip[0].phase),
                            static_cast<int>(s.grip[1].phase));
+        if (cfg.gait.grip_optimistic)
+            n += std::snprintf(line + n, sizeof line - n, ",%d,%d,%.4f,%.4f,%.4f,%.4f",
+                               s.grip[0].verified ? 1 : 0,
+                               s.grip[1].verified ? 1 : 0,
+                               s.grip[0].measured_action_s,
+                               s.grip[1].measured_action_s,
+                               gait.gripEmaClose(), gait.gripEmaOpen());
         if (mjb)
             n += std::snprintf(line + n, sizeof line - n, ",%.6f,%.6f",
                                mjb->baseX(), mjb->baseV());

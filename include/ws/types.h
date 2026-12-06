@@ -43,8 +43,13 @@ enum class GripPhase : uint8_t {
 
 struct GripState {
     GripPhase phase = GripPhase::Open;
-    double confirm_time_s = 0.0;   ///< 最近一次到位确认时刻（仿真钟/单调钟）
-    bool confirmed = false;        ///< phase 为 Open/Closed 且已确认
+    double confirm_time_s = 0.0;   ///< 最近一次"到位"时刻（乐观计时或物理确认）
+    bool confirmed = false;        ///< phase 为 Open/Closed（含乐观到位）
+    // ── 三层时序（阶段 1a）：乐观切换 + 异步物理校验 ──
+    bool verified = false;         ///< 物理证据确认到位（霍尔/固件完成标志）
+    GripPhase phys_phase = GripPhase::Open; ///< 机构物理状态（在途判定用）
+    double action_start_s = -1.0;  ///< 本次动作指令时刻（实测时长统计用）
+    double measured_action_s = -1.0; ///< 最近一次实测动作时长（EMA 自标定输入）
 };
 
 // ── 关节端状态（MitCtl → DynSolver/GaitSolver）────────────────────────────

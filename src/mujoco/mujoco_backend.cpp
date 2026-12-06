@@ -127,8 +127,10 @@ bool MujocoBackend::start(std::string& err) {
     // 手爪初始：双支撑双夹持（锚点放到各腿当前末端位置）
     for (int leg = 0; leg < kNumLegs; ++leg) {
         grip_[leg].phase = GripPhase::Closed;
+        grip_[leg].phys = GripPhase::Closed;
         grip_[leg].last_dir = GripCmd::Close;
         grip_[leg].confirm_t = 0.0;
+        grip_[leg].verified = true;
         applyGripAnchor(leg, true);
     }
     mj_forward(m_, d_);
@@ -279,10 +281,12 @@ void MujocoBackend::exchange(const double motor_tau[kNumJoints],
     // 请求-应答反馈（延迟队列）+ 手爪时序
     for (int i = 0; i < kNumJoints; ++i) pushFeedback(i);
     for (int leg = 0; leg < kNumLegs; ++leg) {
-        const GripPhase before = grip_[leg].phase;
+        const GripPhase before = grip_[leg].phys;
         stepGrip(leg, grip[leg], dt);
-        const GripPhase after = grip_[leg].phase;
-        // 确认边沿 → 切换 connect 约束（Closed 时锚到当前末端）
+        const GripPhase after = grip_[leg].phys;
+        // 物理到位边沿 → 切换 connect 约束（Closed 时锚到当前末端）。
+        // 必须看物理层而非上报层：乐观模式下相位可提前到位，提前锚定
+        // 会把还没夹上的足端锁住（旧模式两层同步，行为不变）。
         if (after != before &&
             (after == GripPhase::Closed || after == GripPhase::Open)) {
             mj_forward(m_, d_);
@@ -309,32 +313,133 @@ void MujocoBackend::pushFeedback(int i) {
 void MujocoBackend::stepGrip(int leg, GripCmd cmd, double dt) {
     GripSim& gs = grip_[leg];
     const SimConfig& sc = sim_;
-    if (cmd == GripCmd::Close && gs.phase == GripPhase::Closed) return;
-    if (cmd == GripCmd::Open && gs.phase == GripPhase::Open) return;
-    if (cmd == GripCmd::Hold) {
-        // 动作进行中继续推进计时
-    } else if (cmd != gs.active || (gs.phase != GripPhase::Closing &&
-                                   gs.phase != GripPhase::Opening)) {
-        const bool reversing =
-            (gs.last_dir == GripCmd::Close && cmd == GripCmd::Open) ||
-            (gs.last_dir == GripCmd::Open && cmd == GripCmd::Close);
+    const GaitConfig& gc = cfg_.gait;
+    const bool opt = gc.grip_optimistic;
+
+    // Fault 锁存：拒绝一切新指令，但物理推进必须继续（提前 return
+    // 会冻结物理层 → 永不 verified → 永不恢复）。verified 后的解锁
+    // 恢复在物理推进之后处理；机构真卡死则保持 Fault（安全停）。
+    const bool stale_latch = gs.stale && opt;
+    // 旧模式看上报相位（B25 语义）；乐观模式看物理层：上报可能已乐观
+    // 到位而机构仍在动作，同向不重启、反向必须能中断在途动作。
+    const GripPhase ref = opt ? gs.phys : gs.phase;
+    const bool new_action =
+        !stale_latch &&
+        cmd != GripCmd::Hold &&
+        !(cmd == GripCmd::Close && ref == GripPhase::Closed) &&
+        !(cmd == GripCmd::Open && ref == GripPhase::Open) &&
+        (cmd != gs.active || (ref != GripPhase::Closing &&
+                              ref != GripPhase::Opening));
+    if (new_action) {
+        // 乐观模式换向判定看物理动作方向（中断在途闭合→Open 需静默）。
+        const bool prev_close = gs.phys == GripPhase::Closed ||
+                                gs.phys == GripPhase::Closing;
+        const bool prev_open = gs.phys == GripPhase::Open ||
+                               gs.phys == GripPhase::Opening;
+        const bool reversing = opt
+            ? ((cmd == GripCmd::Open && prev_close) ||
+               (cmd == GripCmd::Close && prev_open))
+            : ((gs.last_dir == GripCmd::Close && cmd == GripCmd::Open) ||
+               (gs.last_dir == GripCmd::Open && cmd == GripCmd::Close));
         gs.active = cmd;
-        gs.settling = reversing;
-        gs.timer = reversing ? sc.grip_settle_s : 0.0;
-        gs.phase = (cmd == GripCmd::Close) ? GripPhase::Closing : GripPhase::Opening;
+        gs.verified = false;
+        gs.measured = -1.0;
+        gs.motion_start = -1.0;
+        gs.cmd_start = t_;
+        gs.stale = false;
+        gs.confirm_t = -1.0;
+        // 物理层：旧模式 timer=0 起步（逐拍复刻 B25，预载会快一拍）；
+        // 乐观模式预载真实时长（回归零差异只约束旧模式）。换向排静默。
+        gs.phys = (cmd == GripCmd::Close) ? GripPhase::Closing : GripPhase::Opening;
+        gs.phys_settling = reversing;
+        gs.phys_timer = reversing ? sc.grip_settle_s
+                      : (!opt ? 0.0
+                              : (cmd == GripCmd::Close ? sc.grip_close_s
+                                                       : sc.grip_open_s)
+                                    * sc.grip_time_scale);
+        if (opt) {
+            gs.settling = false;
+            gs.timer = (reversing ? sc.grip_settle_s : 0.0) +
+                       (cmd == GripCmd::Close ? gc.grip_T_close_s
+                                              : gc.grip_T_open_s);
+        } else {
+            gs.settling = reversing;
+            gs.timer = gs.phys_timer;
+        }
+        gs.phase = gs.phys;
     }
-    if (gs.phase != GripPhase::Closing && gs.phase != GripPhase::Opening) return;
-    gs.timer -= dt;
-    if (gs.timer > 0.0) return;
-    if (gs.settling) {
-        gs.settling = false;
-        gs.timer = (gs.active == GripCmd::Close) ? sc.grip_close_s : sc.grip_open_s;
+
+    // 物理真值推进（逐拍复刻 B25 stepGrip：静默归零拍当拍装载动作
+    // 时长；旧模式 0 起步（motion_start 未记录）下一拍装载；否则完成）
+    if (gs.phys == GripPhase::Closing || gs.phys == GripPhase::Opening) {
+        gs.phys_timer -= dt;
+        if (gs.phys_timer <= 0.0) {
+            // 方向取自物理相位而非 active：乐观计时可能先到位并把
+            // active 置 Hold，用 active 会把物理完成错判成 Open →
+            // verified=1 但方向错 → 冻结指令反复重启（1a 死锁根因）。
+            // 旧模式 active 恒等于物理方向，行为逐拍不变。
+            const bool phys_close = gs.phys == GripPhase::Closing;
+            if (gs.phys_settling) {
+                gs.phys_settling = false;
+                gs.phys_timer = (phys_close ? sc.grip_close_s
+                                            : sc.grip_open_s)
+                                * sc.grip_time_scale;
+                gs.motion_start = t_;
+            } else {
+                gs.phys = phys_close ? GripPhase::Closed : GripPhase::Open;
+                gs.last_dir = phys_close ? GripCmd::Close : GripCmd::Open;
+                if (gs.motion_start >= 0.0) gs.measured = t_ - gs.motion_start;
+                gs.verify_delay = sc.grip_verify_delay_s;
+            }
+        }
+    }
+    if (!gs.verified &&
+        (gs.phys == GripPhase::Closed || gs.phys == GripPhase::Open)) {
+        gs.verify_delay -= dt;
+        if (gs.verify_delay <= 0.0) gs.verified = true;
+    }
+    // Fault 恢复：物理真到位且证据可见 → 解锁，上报相位对齐物理，
+    // 守卫（看 Closed&&verified）自然放行解冻恢复行走。
+    if (stale_latch && gs.verified) {
+        gs.stale = false;
+        gs.phase = gs.phys;
+    }
+
+    if (!opt) {
+        const bool done_edge =
+            (gs.phase == GripPhase::Closing || gs.phase == GripPhase::Opening) &&
+            (gs.phys == GripPhase::Closed || gs.phys == GripPhase::Open);
+        gs.phase = gs.phys;
+        gs.settling = gs.phys_settling;
+        if (done_edge) {
+            gs.confirm_t = t_;
+            gs.active = GripCmd::Hold;
+        }
+        gs.verified = gs.phys == GripPhase::Closed || gs.phys == GripPhase::Open;
+        gs.stale = false;
         return;
     }
-    gs.phase = (gs.active == GripCmd::Close) ? GripPhase::Closed : GripPhase::Open;
-    gs.last_dir = gs.active;
-    gs.confirm_t = t_;
-    gs.active = GripCmd::Hold;
+    if (gs.phase == GripPhase::Closing || gs.phase == GripPhase::Opening) {
+        gs.timer -= dt;
+        if (gs.timer <= 0.0) {
+            gs.phase = (gs.active == GripCmd::Close) ? GripPhase::Closed
+                                                     : GripPhase::Open;
+            gs.confirm_t = t_;
+            gs.active = GripCmd::Hold;
+        }
+    }
+    // 超时看护：锚在指令时刻（欠预测时指令可能被反复重启，乐观到位
+    // 永不发生，锚 confirm_t 会永不触发）。Fault 锁存后指令不再干扰
+    // 在途机构动作，物理完成后 verified=true 自动解冻恢复。
+    const double pred_T = gs.last_dir == GripCmd::Close ||
+                                  gs.active == GripCmd::Close
+                              ? gc.grip_T_close_s : gc.grip_T_open_s;
+    if (!gs.verified && gs.cmd_start >= 0.0 &&
+        (gs.phys == GripPhase::Closing || gs.phys == GripPhase::Opening) &&
+        t_ - gs.cmd_start > sc.grip_settle_s + pred_T + gc.grip_stale_s) {
+        gs.phase = GripPhase::Fault;
+        gs.stale = true;
+    }
 }
 
 void MujocoBackend::encoderFilter(int i, double q_new, double dt_enc) {
@@ -403,10 +508,15 @@ void MujocoBackend::fillRaw(State& s) {
         }
     }
     for (int leg = 0; leg < kNumLegs; ++leg) {
-        s.grip[leg].phase = grip_[leg].phase;
-        s.grip[leg].confirm_time_s = grip_[leg].confirm_t;
-        s.grip[leg].confirmed = grip_[leg].phase == GripPhase::Closed ||
-                                grip_[leg].phase == GripPhase::Open;
+        const GripSim& gs = grip_[leg];
+        s.grip[leg].phase = gs.phase;
+        s.grip[leg].confirm_time_s = gs.confirm_t;
+        s.grip[leg].confirmed = gs.phase == GripPhase::Closed ||
+                                gs.phase == GripPhase::Open;
+        s.grip[leg].verified = gs.verified;
+        s.grip[leg].phys_phase = gs.phys;
+        s.grip[leg].measured_action_s = gs.measured;
+        s.grip[leg].action_start_s = gs.motion_start;
     }
 }
 

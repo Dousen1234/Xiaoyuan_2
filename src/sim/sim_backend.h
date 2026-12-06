@@ -69,14 +69,24 @@ private:
     bool enc_init_[kNumJoints] = {};
     bool enc_valid_[kNumJoints] = {};
 
-    // 手爪时序状态机
+    // 手爪时序状态机（乐观相位 + 物理真值两层）
     struct GripSim {
-        GripPhase phase = GripPhase::Open;
+        GripPhase phase = GripPhase::Open;  ///< 上报相位（乐观模式=计时预测）
         GripCmd active = GripCmd::Hold;
         double timer = 0.0;
         bool settling = false;
         GripCmd last_dir = GripCmd::Hold;   ///< 上次动作方向（判换向）
         double confirm_t = 0.0;
+        // 物理真值层（对象模型，旧模式下与上报层同步推进）
+        GripPhase phys = GripPhase::Open;   ///< 机构真实状态
+        double phys_timer = 0.0;            ///< 真实计时（含 time_scale 注入）
+        bool phys_settling = false;
+        double motion_start = -1.0;         ///< 静默结束、机构开始运动
+        double cmd_start = -1.0;            ///< 本次动作指令时刻（stale 锚）
+        double verify_delay = 0.0;          ///< 证据延迟余量（霍尔判定时间）
+        bool verified = true;
+        double measured = -1.0;             ///< 最近实测动作时长（不含静默）
+        bool stale = false;                 ///< 乐观超时未确认 → Fault
     } grip_[kNumLegs];
 
     bool started_ = false;

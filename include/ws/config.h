@@ -87,6 +87,15 @@ struct GaitConfig {
     double startup_blend_s = 1.0;      ///< 任务切换五次多项式软起动时长
     // V3 三前提（手爪≤0.4s + 卸载≥80% + 前馈精度）——未确认前禁止选 V3
     bool v3_prerequisites_met = false;
+    // ── 手爪三层时序（阶段 1a）──
+    // false=旧时序（守卫看相位）；true=守卫看物理确认 verified，
+    // 乐观相位只用于指令层提前发 Hold（省每动作 0.1~0.3s）。
+    bool grip_optimistic = false;
+    double grip_T_close_s = 0.30;   ///< 预测闭合时长（1b 标定：μ+2σ）
+    double grip_T_open_s = 0.30;    ///< 预测张开时长
+    double grip_ema_alpha = 0.05;   ///< 在线自标定 EMA 系数
+    double grip_drift_alarm = 0.30; ///< 实测偏离预测 >30% 报警（仅提示）
+    double grip_stale_s = 2.0;      ///< 动作后无物理确认超时 → Fault
 };
 
 struct SimConfig {
@@ -100,10 +109,13 @@ struct SimConfig {
     double backlash_rad = 0.3 * kDeg; ///< P 关节齿隙死区（半宽）
     double fb_delay_s = 0.008;        ///< 反馈链路延迟（USB+排队+滤波）
     double enc_sample_hz = 200.0;     ///< MPT 采样
-    // 手爪时序模型（方案 4.2）
+    // 手爪时序模型（方案 4.2）——被控对象真值（乐观预测在 GaitConfig）
     double grip_settle_s = 0.35;      ///< 换向静默
     double grip_close_s = 0.30;
     double grip_open_s = 0.30;
+    // 故障注入（阶段 1a 验收）：实际动作时长乘子 / 霍尔确认额外延迟
+    double grip_time_scale = 1.0;
+    double grip_verify_delay_s = 0.0;
 };
 
 SimConfig defaultSim();

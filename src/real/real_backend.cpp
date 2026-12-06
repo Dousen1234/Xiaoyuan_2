@@ -311,6 +311,7 @@ void RealBackend::clawLoop(int leg) {
                     w.last_dir = fb.status.state == hands2can::State::Hold
                                      ? GripCmd::Close : GripCmd::Open;
                     w.seen_fb = true;
+                    w.verified = true;   // 固件状态帧即物理证据
                     break;
                 }
             }
@@ -346,6 +347,7 @@ void RealBackend::clawLoop(int leg) {
             }
         }
         bool ok = false;
+        const double t_cmd = nowS();
         if (cmd == GripCmd::Close) {
             clawSendCmd(leg, hands2can::Opcode::Grip);
             ok = clawWaitDone(leg, hands2can::Opcode::Grip, 1.5);
@@ -359,9 +361,14 @@ void RealBackend::clawLoop(int leg) {
                                                 : static_cast<int>(GripPhase::Open));
             w.confirm_t = nowS();
             w.last_dir = cmd;
+            w.verified = true;
+            w.motion_start = t_cmd;
+            w.measured = w.confirm_t - t_cmd;
         } else {
             clawSendCmd(leg, hands2can::Opcode::Stop);
             w.phase.store(static_cast<int>(GripPhase::Fault));
+            std::lock_guard<std::mutex> lk(w.mtx);
+            w.verified = false;
         }
     }
 }
@@ -440,6 +447,11 @@ void RealBackend::fillRaw(State& s) {
         s.grip[leg].confirmed =
             s.grip[leg].phase == GripPhase::Closed ||
             s.grip[leg].phase == GripPhase::Open;
+        // 实机相位本就由固件完成标志驱动（物理真值），verified 与之同步；
+        // 实测时长供 EMA 监控与 1b 标定统计。
+        s.grip[leg].verified = w.verified && s.grip[leg].confirmed;
+        s.grip[leg].action_start_s = w.motion_start;
+        s.grip[leg].measured_action_s = w.measured;
     }
 }
 

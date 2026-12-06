@@ -26,6 +26,9 @@ public:
     TaskId task() const { return task_; }
     double cycleTime() const { return t_cycle_; }
     int completedCycles() const { return cycles_done_; }
+    /// EMA 自标定观测（0=尚无实测；日志/监控用，不参与控制）
+    double gripEmaClose() const { return ema_close_s_; }
+    double gripEmaOpen() const { return ema_open_s_; }
 
 private:
     void applyTask(TaskId t, const State& s);
@@ -61,6 +64,12 @@ private:
 
     // 上一拍输出（冻结时保持）
     GaitOut last_{};
+
+    // ── 手爪时长 EMA 在线自标定（阶段 1a，乐观模式启用）──
+    double ema_close_s_ = 0.0;      ///< 0=未初始化（首次实测直接采纳）
+    double ema_open_s_ = 0.0;
+    double ema_last_done_[kNumLegs][2] = {};  ///< 去重：同一次完成只采一次
+    bool drift_warned_[kNumLegs][2] = {};   ///< [leg][close=0/open=1] 单次锁存
 };
 
 } // namespace ws

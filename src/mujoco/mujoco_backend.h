@@ -100,7 +100,7 @@ private:
     bool enc_init_[kNumJoints] = {};
     bool enc_valid_[kNumJoints] = {};
 
-    // 手爪时序状态机（与 SimBackend 同口径）
+    // 手爪时序状态机（与 SimBackend 同口径：乐观相位 + 物理真值两层）
     struct GripSim {
         GripPhase phase = GripPhase::Open;
         GripCmd active = GripCmd::Hold;
@@ -108,6 +108,15 @@ private:
         bool settling = false;
         GripCmd last_dir = GripCmd::Hold;
         double confirm_t = 0.0;
+        GripPhase phys = GripPhase::Open;
+        double phys_timer = 0.0;
+        bool phys_settling = false;
+        double motion_start = -1.0;
+        double cmd_start = -1.0;
+        double verify_delay = 0.0;
+        bool verified = true;
+        double measured = -1.0;
+        bool stale = false;
     } grip_[kNumLegs];
 
     bool started_ = false;

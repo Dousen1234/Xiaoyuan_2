@@ -211,12 +211,87 @@ static void testClosedLoopSim(int level) {
                 sat_ticks, hold_ticks, fault_ticks);
 }
 
+// ── 阶段 1a 手爪三层时序（乐观模式）注入回归 ──
+// 场景：标定准（T=0.39 vs 真实 0.39）、欠预测（T=0.30 vs 0.39）、
+// 极端慢爪（scale=10 → stale Fault 必须触发且能自动恢复完成）。
+static void testGripOptimistic(double T_pred, double scale, double delay,
+                               bool expect_fault, const char* name,
+                               bool mujoco = false) {
+    AppConfig cfg;
+    loadJointParams("params/legs_joint_params.json", cfg);
+    cfg.gait.profile = makeProfile(2);
+    if (mujoco) {
+        cfg.use_mujoco = true;
+        cfg.mj_model = "models/walker_z530.xml";
+        cfg.gait.z_rail = 530.0;
+    }
+    cfg.gait.grip_optimistic = true;
+    cfg.gait.grip_T_close_s = T_pred;
+    cfg.gait.grip_T_open_s = T_pred;
+    cfg.sim.grip_time_scale = scale;
+    cfg.sim.grip_verify_delay_s = delay;
+    GaitSolver gait;
+    DynSolver dyn;
+    MitCtl mit;
+    gait.configure(cfg.gait, cfg.geom);
+    dyn.configure(cfg);
+    mit.configure(cfg);
+    std::string err;
+    CHECK(mit.start(err), "[1a/%s] 后端启动失败 %s", name, err.c_str());
+    gait.pushTask({TaskId::Walk, 2});
+    const double dt = 1.0 / cfg.gait.control_hz;
+    double t = 0.0;
+    int grip_fault_ticks = 0, nan_ticks = 0;
+    DynOut prev{};
+    bool stopping = false;
+    double stop_t = 0.0;
+    for (int k = 0; k < 40000; ++k) {
+        const State s = mit.readState(t);
+        const GaitOut g = gait.step(s, prev, dt);
+        const DynOut d = dyn.step(g, s, dt);
+        prev = d;
+        mit.apply(d, g, s, t, dt);
+        for (int leg = 0; leg < kNumLegs; ++leg) {
+            if (s.grip[leg].phase == GripPhase::Fault) ++grip_fault_ticks;
+        }
+        for (int i = 0; i < kNumJoints; ++i)
+            if (!std::isfinite(s.q[i]) || !std::isfinite(d.tau_cmd[i]))
+                ++nan_ticks;
+        if (!stopping && gait.completedCycles() >= 3) {
+            gait.pushTask({TaskId::Stop, 2});
+            stopping = true;
+        }
+        if (stopping) {
+            stop_t += dt;
+            if (stop_t > cfg.gait.startup_blend_s + 0.5) break;
+        }
+        t += dt;
+    }
+    mit.stop();
+    CHECK(gait.completedCycles() >= 3, "[1a/%s] 完成周期 %d < 3", name,
+          gait.completedCycles());
+    CHECK(nan_ticks == 0, "[1a/%s] 非有限值 %d", name, nan_ticks);
+    if (expect_fault)
+        CHECK(grip_fault_ticks > 0, "[1a/%s] stale Fault 未触发", name);
+    else
+        CHECK(grip_fault_ticks == 0, "[1a/%s] 意外 Fault %d 拍", name,
+              grip_fault_ticks);
+    std::printf("[1a/%s] 3 周期 t=%.2fs gripFault=%d 拍\n", name, t,
+                grip_fault_ticks);
+}
+
 int main() {
     testKinematics();
     testProfile();
     testSwingTrajectory();
     testClosedLoopSim(1);
     testClosedLoopSim(2);
+    testGripOptimistic(0.39, 1.3, 0.0, false, "标定准+慢爪");
+    testGripOptimistic(0.30, 1.3, 0.0, false, "欠预测");
+    testGripOptimistic(0.39, 1.3, 0.2, false, "标定准+慢爪+证据延迟");
+    // 极端慢爪用 MuJoCo 物理后端：理想对象仿真的限位预检门在解冻
+    // 混合中会先触发安全停（实机语义正确，但不适合验证恢复路径）。
+    testGripOptimistic(0.05, 10.0, 0.0, true, "极端慢爪stale恢复", true);
     if (g_failed == 0) std::printf("ALL PASS\n");
     else std::printf("%d FAILED\n", g_failed);
     return g_failed == 0 ? 0 : 1;

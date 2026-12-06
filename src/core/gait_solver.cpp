@@ -1,6 +1,7 @@
 #include "ws/gait_solver.h"
 
 #include <cmath>
+#include <cstdio>
 #include <stdexcept>
 
 namespace ws {
@@ -69,9 +70,18 @@ bool GaitSolver::gripGuardOk(const State& s, double t_next) const {
     const bool supB_now = tB_now < p.T_fix;
     const bool supA_next = t_next < p.T_fix;
     const bool supB_next = tB_next < p.T_fix;
-    if (supA_now && !supA_next && s.grip[1].phase != GripPhase::Closed)
+    // 乐观模式看物理确认（verified）：相位可能提前到位但机构还没夹上，
+    // 松开另一腿前必须有物理证据。旧模式维持 B25 行为（看相位）。
+    const bool opt = cfg_.grip_optimistic;
+    const bool closedB = opt ? (s.grip[1].phase == GripPhase::Closed &&
+                                s.grip[1].verified)
+                             : s.grip[1].phase == GripPhase::Closed;
+    const bool closedA = opt ? (s.grip[0].phase == GripPhase::Closed &&
+                                s.grip[0].verified)
+                             : s.grip[0].phase == GripPhase::Closed;
+    if (supA_now && !supA_next && !closedB)
         return false;   // A 松开：B 必须已夹持
-    if (supB_now && !supB_next && s.grip[0].phase != GripPhase::Closed)
+    if (supB_now && !supB_next && !closedA)
         return false;   // B 松开：A 必须已夹持
     return true;
 }
@@ -107,6 +117,37 @@ void GaitSolver::beginWalk(const State& s) {
 
 GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
     GaitOut out = last_;
+
+    // ── 手爪时长 EMA 在线自标定（乐观模式）──
+    // 实测值 = 物理完成时刻 − 动作开始（不含换向静默），由后端上报。
+    // 首次实测直接采纳；此后 EMA(α)。漂移报警只提示不改行为——
+    // 预测 T 的正式更新由 1b 标定统计（μ+2σ）决定，EMA 用于监控磨损。
+    if (cfg_.grip_optimistic) {
+        for (int leg = 0; leg < kNumLegs; ++leg) {
+            const GripState& gp = s.grip[leg];
+            if (gp.measured_action_s <= 0.0 || gp.action_start_s < 0.0)
+                continue;
+            const double done_t = gp.action_start_s + gp.measured_action_s;
+            const int dir = (gp.phase == GripPhase::Closed) ? 0 : 1;
+            double& last_seen = ema_last_done_[leg][dir];
+            if (done_t <= last_seen + 1e-9) continue;   // 同一次完成只采一次
+            last_seen = done_t;
+            double& ema = (dir == 0) ? ema_close_s_ : ema_open_s_;
+            const double meas = gp.measured_action_s;
+            if (ema <= 0.0) ema = meas;
+            else ema += cfg_.grip_ema_alpha * (meas - ema);
+            const double pred = (dir == 0) ? cfg_.grip_T_close_s
+                                           : cfg_.grip_T_open_s;
+            if (!drift_warned_[leg][dir] &&
+                std::abs(meas - pred) > cfg_.grip_drift_alarm * pred) {
+                drift_warned_[leg][dir] = true;
+                std::fprintf(stderr,
+                    "[gait] 手爪%c %s 实测 %.3fs 偏离预测 %.3fs >%.0f%%（磨损？）\n",
+                    'A' + leg, dir == 0 ? "闭合" : "张开", meas, pred,
+                    cfg_.grip_drift_alarm * 100.0);
+            }
+        }
+    }
 
     // ── ② drain 任务：Freeze/Stop 任意拍切断；其余锁存到周期边界 ──
     TaskCommand cmd;
@@ -333,6 +374,26 @@ GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
             // 由下一周期重夹自愈；支撑腿安全由 gripGuardOk 兜底。
             out.grip_cmd[leg] = (ready || t >= p.T_c - 0.05)
                                     ? GripCmd::Close : GripCmd::Hold;
+        }
+    }
+
+    // ── 乐观模式防活锁：机构物理在途时不打断、不重排 ──
+    // 欠预测（T<真实）时乐观相位提前到位→守卫冻结→冻结期/重夹指令
+    // 反向重启在途动作→物理永远到不了位→循环重启死锁（1a 注入实证）。
+    // 规则：物理 Closing/Opening 且尚未 verified 时——
+    //   同向指令 → Hold（动作已在执行，重发会重置物理计时）；
+    //   反向指令 → Hold（让机构做完当前动作；verified 后守卫自然
+    //   解冻，需要反向时物理已静止、正常受理）。
+    // 旧模式不走此分支（B25 换向重试/重发语义逐拍保持）。真卡死由
+    // 后端 stale 看护（锚 cmd_start，不再被重启重置）判 Fault 安全停。
+    if (cfg_.grip_optimistic && task_ == TaskId::Walk) {
+        for (int leg = 0; leg < kNumLegs; ++leg) {
+            const GripState& gp = s.grip[leg];
+            const bool busy = (gp.phys_phase == GripPhase::Closing ||
+                               gp.phys_phase == GripPhase::Opening) &&
+                              !gp.verified;
+            if (busy && out.grip_cmd[leg] != GripCmd::Hold)
+                out.grip_cmd[leg] = GripCmd::Hold;
         }
     }
 
