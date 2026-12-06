@@ -1,0 +1,22 @@
+{
+  // 单腿臂标准 DH 参数（2026-12-05 用户手绘表判读定稿，A/B 腿完全一致）
+  // 约定：标准 DH（非改进 DH）。T_i = Rz(theta_i) * Tz(d_i) * Tx(a_i) * Rx(alpha_i)
+  // theta_i = q_i + theta_offset_i，q_i 为控制器关节角（机械零位 = 腿竖直下垂）
+  // 单位：长度 mm，角度 deg。基座系 z0 竖直向上，重力 g = [0, 0, -9.81]（沿 -z0）
+  // 结构：Y1(竖直偏航) -> P1(水平俯仰) -> 大臂256 -> P2(∥P1俯仰,侧偏70) -> Y2(零位竖直偏航) -> 小臂232 -> 手爪
+  "convention": "standard_dh",
+  "gravity_base": [0.0, 0.0, -9.81],
+  "legs_share_parameters": true,
+  "links": [
+    { "i": 1, "joint": "Y1", "theta_offset_deg": 90.0, "alpha_deg": 90.0, "a_mm": 0.0,   "d_mm": 125.0 },
+    { "i": 2, "joint": "P1", "theta_offset_deg": 90.0, "alpha_deg": 0.0,  "a_mm": 256.0, "d_mm": 0.0 },
+    { "i": 3, "joint": "P2", "theta_offset_deg": 90.0, "alpha_deg": 90.0, "a_mm": 70.0,  "d_mm": 0.0 },
+    { "i": 4, "joint": "Y2", "theta_offset_deg": 90.0, "alpha_deg": 0.0,  "a_mm": 0.0,   "d_mm": 232.0 }
+  ],
+  // L0 = 225mm（底盘中心到腿根）：基座固定时不进单腿动力学，留作全身模型扩展
+  "chassis_center_to_leg_root_mm": 225.0,
+  // 关节映射 q_dh = sign * q_ctrl + theta_offset（sign 待阶段0静态数据实证校验后填定）
+  // 手爪在辨识期间 HA/HB=0（手指不动），作为固定末端质量并入连杆4
+  "joint_map_sign": [null, null, null, null],
+  "notes": "L3=0（用户确认），d4=L4=232。辨识流程见会话方案：阶段0静态重力网格 -> 阶段1摩擦 -> 阶段2多正弦激励 -> 阶段3 RNEA实时前馈"
+}

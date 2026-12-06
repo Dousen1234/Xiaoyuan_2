@@ -1,0 +1,319 @@
+// =============================================================================
+//  main.cpp —— 200Hz 九步流水线主循环（方案 v3.0 第 2.3 节）
+//
+//  ① MitCtl.readState（上一拍反馈→State）
+//  ② GaitSolver.step（边界 drain 任务/相位/角色/足端/手爪）
+//  ③④ 包含在 ② 内
+//  ⑤⑥ DynSolver.step（IK→治理器→PID+ff→tau_cmd）
+//  ⑦⑧ MitCtl.apply（安全门→换算钳位→PT 帧→后端 exchange）
+//  ⑨ 日志 + overrun 统计（连续 3 次超时 → HOLD）
+//
+//  节拍：clock_nanosleep 绝对时刻（TIMER_ABSTIME），仿真后端用逻辑钟推进
+//  （--fast 免墙钟等待，跑完即出结果）；真实后端墙钟 200Hz。
+// =============================================================================
+#include <atomic>
+#include <chrono>
+#include <csignal>
+#include <cstdio>
+#include <cstring>
+#include <ctime>
+#include <fstream>
+#include <string>
+
+#include <sys/mman.h>
+#include <sched.h>
+
+#include "ws/config.h"
+#include "ws/dyn_solver.h"
+#include "ws/gait_solver.h"
+#include "ws/mit_ctl.h"
+#ifdef WS_WITH_MUJOCO
+#include "mujoco/mujoco_backend.h"
+#ifdef WS_WITH_VIEWER
+#include "mujoco/mj_viewer.h"
+#endif
+#endif
+
+namespace {
+std::atomic<bool> g_stop{false};
+void onSignal(int) { g_stop.store(true); }
+
+struct Options {
+    std::string backend = "sim";
+    std::string params = "params/legs_joint_params.json";
+    int speed = 1;
+    int cycles = 3;
+    double duration = 0.0;
+    std::string log = "logs/run.csv";
+    bool rt = false;
+    bool fast = false;          ///< 仿真免墙钟（逻辑钟全速跑）
+    bool viewer = false;        ///< MuJoCo 交互窗口（仅 --backend mujoco）
+    std::string mj_model = "models/walker_simple.xml";
+    double z_rail = 520.0;      ///< 轨道高度 mm（须与 MJCF 生成时一致）
+};
+
+void usage() {
+    std::printf(
+        "用法: ws_walk [选项]\n"
+        "  --backend sim|real|mujoco  后端（默认 sim）\n"
+        "  --mj-model PATH      MuJoCo MJCF 模型（默认 models/walker_simple.xml）\n"
+        "  --z-rail MM          轨道高度 mm（默认 520；须与 MJCF 生成时一致）\n"
+        "  --viewer             MuJoCo 交互窗口（仅 mujoco 后端）\n"
+        "  --params PATH        关节参数 json\n"
+        "  --speed 1|2|3        速度档 V1/V2/V3（默认 1）\n"
+        "  --cycles N           跑 N 个步态周期后收尾（默认 3；0=按 duration）\n"
+        "  --duration T         运行 T 秒后收尾（与 cycles 二选一）\n"
+        "  --log PATH           CSV 日志路径（默认 logs/run.csv）\n"
+        "  --rt                 SCHED_FIFO+mlockall（需权限，仅 real）\n"
+        "  --fast               仿真逻辑钟全速（不等墙钟）\n");
+}
+
+bool parseArgs(int argc, char** argv, Options& o) {
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        auto next = [&](const char* name) -> const char* {
+            if (i + 1 >= argc) {
+                std::fprintf(stderr, "%s 缺少参数\n", name);
+                return nullptr;
+            }
+            return argv[++i];
+        };
+        if (a == "--backend") { auto v = next("--backend"); if (!v) return false; o.backend = v; }
+        else if (a == "--params") { auto v = next("--params"); if (!v) return false; o.params = v; }
+        else if (a == "--speed") { auto v = next("--speed"); if (!v) return false; o.speed = std::atoi(v); }
+        else if (a == "--cycles") { auto v = next("--cycles"); if (!v) return false; o.cycles = std::atoi(v); }
+        else if (a == "--duration") { auto v = next("--duration"); if (!v) return false; o.duration = std::atof(v); }
+        else if (a == "--log") { auto v = next("--log"); if (!v) return false; o.log = v; }
+        else if (a == "--rt") o.rt = true;
+        else if (a == "--fast") o.fast = true;
+        else if (a == "--viewer") o.viewer = true;
+        else if (a == "--mj-model") { auto v = next("--mj-model"); if (!v) return false; o.mj_model = v; }
+        else if (a == "--z-rail") { auto v = next("--z-rail"); if (!v) return false; o.z_rail = std::atof(v); }
+        else if (a == "--help" || a == "-h") { usage(); return false; }
+        else { std::fprintf(stderr, "未知参数 %s\n", a.c_str()); usage(); return false; }
+    }
+    if (o.backend != "sim" && o.backend != "real" && o.backend != "mujoco") {
+        std::fprintf(stderr, "backend 必须是 sim、real 或 mujoco\n");
+        return false;
+    }
+    if (o.viewer && o.backend != "mujoco") {
+        std::fprintf(stderr, "--viewer 仅支持 mujoco 后端\n");
+        return false;
+    }
+    return true;
+}
+
+timespec addNs(timespec t, long ns) {
+    t.tv_nsec += ns;
+    while (t.tv_nsec >= 1000000000L) { t.tv_nsec -= 1000000000L; ++t.tv_sec; }
+    return t;
+}
+long diffNs(const timespec& a, const timespec& b) {
+    return (a.tv_sec - b.tv_sec) * 1000000000L + (a.tv_nsec - b.tv_nsec);
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    Options opt;
+    if (!parseArgs(argc, argv, opt)) return 1;
+
+    ws::AppConfig cfg;
+    try {
+        ws::loadJointParams(opt.params, cfg);
+        cfg.gait.profile = ws::makeProfile(opt.speed);
+        cfg.gait.z_rail = opt.z_rail;
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "参数装载失败：%s\n", e.what());
+        return 1;
+    }
+    cfg.use_real = (opt.backend == "real");
+    cfg.use_mujoco = (opt.backend == "mujoco");
+    cfg.mj_model = opt.mj_model;
+    cfg.cycles = opt.cycles;
+    cfg.duration_s = opt.duration;
+    cfg.log_csv = opt.log;
+
+    if (opt.rt && cfg.use_real) {
+        if (mlockall(MCL_CURRENT | MCL_FUTURE) != 0)
+            std::perror("mlockall（继续，无实时内存锁定）");
+        sched_param sp{};
+        sp.sched_priority = 80;
+        if (sched_setscheduler(0, SCHED_FIFO, &sp) != 0)
+            std::perror("SCHED_FIFO（继续，普通调度）");
+    }
+
+    ws::GaitSolver gait;
+    ws::DynSolver dyn;
+    ws::MitCtl mit;
+    gait.configure(cfg.gait, cfg.geom);
+    dyn.configure(cfg);
+    mit.configure(cfg);
+
+#if defined(WS_WITH_MUJOCO) && defined(WS_WITH_VIEWER)
+    MjViewer viewer;
+#endif
+
+    std::string err;
+    if (!mit.start(err)) {
+        std::fprintf(stderr, "后端启动失败：%s\n", err.c_str());
+        return 1;
+    }
+    std::signal(SIGINT, onSignal);
+    std::signal(SIGTERM, onSignal);
+
+#if defined(WS_WITH_MUJOCO) && defined(WS_WITH_VIEWER)
+    if (opt.viewer && cfg.use_mujoco) {
+        auto* mb = dynamic_cast<ws::MujocoBackend*>(mit.backend());
+        if (!mb || !viewer.open(mb->model(), mb->data(), err)) {
+            std::fprintf(stderr, "viewer 启动失败：%s\n", err.c_str());
+            mit.stop();
+            return 1;
+        }
+    }
+#endif
+
+    // 日志（缓冲写，不在实时路径上做格式化 I/O —— 攒行批量 flush）
+    std::ofstream log(opt.log);
+    if (!log) {
+        std::fprintf(stderr, "无法打开日志 %s\n", opt.log.c_str());
+        mit.stop();
+        return 1;
+    }
+    log << "t_s,phase,seg,task,frozen,hold_req,fault,overrun";
+    for (int i = 0; i < ws::kNumJoints; ++i)
+        log << ",q" << i << ",qr" << i << ",v" << i << ",tau" << i << ",tm" << i
+            << ",gate" << i << ",sat" << i;
+    log << ",gripA,gripB";
+    ws::MujocoBackend* mjb = nullptr;
+#if defined(WS_WITH_MUJOCO)
+    if (cfg.use_mujoco) {
+        mjb = dynamic_cast<ws::MujocoBackend*>(mit.backend());
+        log << ",base_x,base_v";   // 方案 B：机身沿导轨真值
+    }
+#endif
+    log << "\n";
+
+    const double dt = 1.0 / cfg.gait.control_hz;
+    const long period_ns = static_cast<long>(dt * 1e9);
+    const bool wall_clock = cfg.use_real || !opt.fast;
+
+    // 起动任务：Walk（软起动在 GaitSolver 内做）
+    gait.pushTask({ws::TaskId::Walk, opt.speed});
+
+    timespec next{};
+    clock_gettime(CLOCK_MONOTONIC, &next);
+    double t_logic = 0.0;
+    ws::DynOut prev_dyn{};
+    int overruns = 0, overrun_streak = 0, total_overruns = 0;
+    int viewer_tick = 0;
+    int log_flush_countdown = 40;   // 每 0.2s flush 一次
+    bool stopping = false;
+    double stop_blend_t = 0.0;
+    char line[4096];
+
+    std::printf("[ws_walk] backend=%s speed=V%d Tc=%.3fs cycles=%d log=%s\n",
+                opt.backend.c_str(), opt.speed, cfg.gait.profile.T_c,
+                opt.cycles, opt.log.c_str());
+
+    while (!g_stop.load()) {
+        // ── ① 状态 ──
+        const ws::State s = mit.readState(t_logic);
+        // ── ②③④ 步态 ──
+        const ws::GaitOut g = gait.step(s, prev_dyn, dt);
+        // ── ⑤⑥ 动力学 ──
+        const ws::DynOut d = dyn.step(g, s, dt);
+        prev_dyn = d;
+        // ── ⑦⑧ 控制律 + 发送 ──
+        const ws::MitStatus ms = mit.apply(d, g, s, t_logic, dt);
+
+        // ── ⑨ 日志 ──
+        int n = std::snprintf(line, sizeof line, "%.4f,%.4f,%d,%d,%d,%d,%d,%d",
+                              t_logic, g.phase, static_cast<int>(g.seg),
+                              static_cast<int>(g.task_id), g.phase_frozen ? 1 : 0,
+                              d.hold_request ? 1 : 0, ms.fault ? 1 : 0, total_overruns);
+        for (int i = 0; i < ws::kNumJoints && n < (int)sizeof line - 80; ++i) {
+            n += std::snprintf(line + n, sizeof line - n,
+                               ",%.6f,%.6f,%.6f,%.4f,%.4f,%u,%d",
+                               s.q[i], dyn.qRef(i), s.v[i], d.tau_cmd[i],
+                               ms.tau_motor_sent[i], ms.gates[i],
+                               dyn.saturated(i) ? 1 : 0);
+        }
+        n += std::snprintf(line + n, sizeof line - n, ",%d,%d",
+                           static_cast<int>(s.grip[0].phase),
+                           static_cast<int>(s.grip[1].phase));
+        if (mjb)
+            n += std::snprintf(line + n, sizeof line - n, ",%.6f,%.6f",
+                               mjb->baseX(), mjb->baseV());
+        n += std::snprintf(line + n, sizeof line - n, "\n");
+        log.write(line, n);
+        if (--log_flush_countdown <= 0) { log.flush(); log_flush_countdown = 40; }
+
+        // ── 终止条件 ──
+        if (ms.fault) {
+            std::fprintf(stderr, "[ws_walk] 故障停机：%s\n", ms.fault_reason.c_str());
+            break;
+        }
+        if (!stopping) {
+            // cycles 模式兜底：死锁/hold 锁存时周期永不推进，防止日志无限膨胀
+            if (opt.cycles > 0 && opt.duration <= 0 &&
+                t_logic > cfg.gait.profile.T_c * (opt.cycles + 2) + 10.0) {
+                std::fprintf(stderr, "[ws_walk] cycles 兜底超时：t=%.1fs 仅完成 %d 周期\n",
+                             t_logic, gait.completedCycles());
+                break;
+            }
+            if (opt.cycles > 0 && gait.completedCycles() >= opt.cycles) {
+                gait.pushTask({ws::TaskId::Stop, opt.speed});
+                stopping = true;
+            } else if (opt.duration > 0 && t_logic >= opt.duration) {
+                gait.pushTask({ws::TaskId::Stop, opt.speed});
+                stopping = true;
+            }
+        } else {
+            stop_blend_t += dt;
+            if (stop_blend_t > cfg.gait.startup_blend_s + 0.5) break;
+        }
+
+#if defined(WS_WITH_MUJOCO) && defined(WS_WITH_VIEWER)
+        // viewer 仅观测：约 30Hz 抽帧渲染，避免每拍渲染挤占 5ms 控制预算
+        if (viewer.active()) {
+            if (++viewer_tick >= 7) {
+                viewer_tick = 0;
+                viewer.render();
+            }
+            if (viewer.shouldClose()) g_stop.store(true);
+        }
+#endif
+
+        // ── 节拍 ──
+        t_logic += dt;
+        if (wall_clock) {
+            next = addNs(next, period_ns);
+            timespec now{};
+            clock_gettime(CLOCK_MONOTONIC, &now);
+            const long lag = diffNs(next, now);
+            if (lag < 0) {
+                ++total_overruns;
+                ++overrun_streak;
+                if (overrun_streak >= 3) {
+                    // 连续 3 拍超时 → 降级 HOLD（冻结相位）
+                    gait.pushTask({ws::TaskId::Freeze, opt.speed});
+                    overrun_streak = 0;
+                    std::fprintf(stderr, "[ws_walk] 连续超时，降级 Freeze\n");
+                }
+                next = now;   // 重置基准，避免追拍风暴
+            } else {
+                overrun_streak = 0;
+                clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &next, nullptr);
+            }
+        }
+    }
+
+    // 平滑收尾：零力矩 → 抱闸（后端 stop 内做）
+    log.flush();
+    log.close();
+    mit.stop();
+    std::printf("[ws_walk] 完成：t=%.2fs cycles=%d overruns=%d\n",
+                t_logic, gait.completedCycles(), total_overruns);
+    (void)overruns;
+    return 0;
+}

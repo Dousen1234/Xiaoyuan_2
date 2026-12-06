@@ -1,0 +1,6 @@
+build/
+logs/
+videos/
+third_party/mujoco/
+*.pyc
+__pycache__/

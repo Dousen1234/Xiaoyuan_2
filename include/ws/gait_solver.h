@@ -1,0 +1,66 @@
+// =============================================================================
+//  gait_solver.h —— 步态计算求解器（方案 v3.0 第 4 章）
+//
+//  职责：读上一拍 State → 周期边界 drain 任务 → 相位推进 → 支撑/摆动判定
+//        → 足端目标/速度（闭式）→ 手爪指令（先夹后松）→ GaitOut。
+//  相位以时间推进为主，反馈只作守卫（夹持确认 / hold_request）。
+//  任务只在周期边界生效；Freeze/Stop 可任意拍切断（安全优先）。
+// =============================================================================
+#pragma once
+
+#include "ws/config.h"
+#include "ws/types.h"
+
+namespace ws {
+
+class GaitSolver {
+public:
+    void configure(const GaitConfig& cfg, const LegGeometry& geom);
+
+    /// 任务入口（非实时线程调用，SPSC 无锁）。
+    bool pushTask(const TaskCommand& cmd) { return queue_.push(cmd); }
+
+    /// 每周期第②③④步。prev_dyn 为上一拍 DynSolver 输出（hold_request）。
+    GaitOut step(const State& s, const DynOut& prev_dyn, double dt);
+
+    TaskId task() const { return task_; }
+    double cycleTime() const { return t_cycle_; }
+    int completedCycles() const { return cycles_done_; }
+
+private:
+    void applyTask(TaskId t, const State& s);
+    void beginWalk(const State& s);
+    Vec3 nominalFoot(int leg, double t_leg, Vec3& vel) const;
+    bool gripGuardOk(const State& s, double t_next) const;
+
+    GaitConfig cfg_{};
+    LegGeometry geom_{};
+    SpscTaskQueue queue_;
+
+    TaskId task_ = TaskId::Idle;
+    TaskId pending_task_ = TaskId::Idle;
+    bool has_pending_ = false;
+
+    double t_cycle_ = 0.0;        ///< [0,Tc) A 腿基准
+    int cycles_done_ = 0;
+    bool phase_frozen_ = false;
+
+    // 起动定相（首有效反馈拍重定 blend 起点 / B 相位种子）
+    bool seeded_ = false;
+    Vec3 walk_seed_[kNumLegs];
+
+    // 软起动（任务切换五次多项式）
+    bool blending_ = false;
+    double blend_t_ = 0.0;
+    Vec3 blend_from_[kNumLegs];
+
+    // Idle/Freeze 保持位形（足端）
+    Vec3 hold_foot_[kNumLegs];
+    bool hold_captured_ = false;
+    double hold_release_t_ = 0.0;   ///< hold 消失后的解冻等待计时
+
+    // 上一拍输出（冻结时保持）
+    GaitOut last_{};
+};
+
+} // namespace ws

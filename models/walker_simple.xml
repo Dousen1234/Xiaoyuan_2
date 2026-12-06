@@ -1,0 +1,80 @@
+<mujoco model="walker_simple">
+  <!-- 由 tools/gen_mjcf.py 生成，勿手改；mode=calibrated -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 0" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/><headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3"/></visual>
+  <default>
+    <joint armature="0.150" limited="true"/>
+    <geom contype="0" conaffinity="0" density="0"/>
+    <equality solref="0.002 1" solimp="0.99 0.999 0.0001"/>
+  </default>
+  <asset>
+    <material name="legA" rgba="0.25 0.55 0.9 1"/>
+    <material name="legB" rgba="0.9 0.55 0.25 1"/>
+    <material name="rail" rgba="0.55 0.55 0.55 1"/>
+    <material name="anchor" rgba="0.2 0.8 0.3 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -1.5 2" dir="0 0.5 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.05" pos="0 0 -0.05" rgba="0.85 0.85 0.85 1"/>
+    <geom name="rail" type="capsule" fromto="-2.210 -0.160 0.520 2.210 -0.160 0.520" size="0.008" material="rail"/>
+    <body name="base" pos="0 0 0">
+      <joint name="base_x" type="slide" axis="1 0 0" range="-2.210 2.210" armature="4.000" damping="0" frictionloss="0"/>
+      <geom name="base_box" type="box" size="0.09 0.09 0.03" pos="0 0 0.03" rgba="0.3 0.3 0.35 1" mass="4.000"/>
+      <body name="A_root" pos="0 0 0.125">
+        <joint name="A_Y1" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="0.1658" frictionloss="0.2833"/>
+        <geom name="A_l0" type="capsule" fromto="0 0 -0.02 0 0 0.02" size="0.03" material="legA" mass="0.050"/>
+        <body name="A_upper" pos="0 0 0">
+          <joint name="A_P1" type="hinge" axis="1 0 0" range="-1.9199 1.9199" damping="5.9014" frictionloss="4.4500"/>
+          <geom name="A_l1" type="capsule" fromto="0 0 0 0 0 0.256" size="0.025" material="legA" mass="0.200"/>
+          <body name="A_elbow" pos="0 0 0.256">
+            <joint name="A_P2" type="hinge" axis="1 0 0" range="-2.9671 0.8727" damping="4.0953" frictionloss="2.0802"/>
+            <geom name="A_l2" type="sphere" size="0.022" material="legA" mass="0.050"/>
+            <body name="A_fore" pos="0 0 0">
+              <joint name="A_Y2" type="hinge" axis="0.000000 -0.288862 0.957371" range="-1.7453 1.7453" damping="0.9765" frictionloss="0.3212"/>
+              <geom name="A_l3" type="capsule" fromto="0 0 0 0.00000 -0.07000 0.23200" size="0.02" material="legA" mass="0.150"/>
+              <site name="A_tip" pos="0.00000 -0.07000 0.23200" size="0.012" rgba="1 0.2 0.2 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="B_root" pos="0 0 0.125">
+        <joint name="B_Y1" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="0.3974" frictionloss="0.3387"/>
+        <geom name="B_l0" type="capsule" fromto="0 0 -0.02 0 0 0.02" size="0.03" material="legB" mass="0.050"/>
+        <body name="B_upper" pos="0 0 0">
+          <joint name="B_P1" type="hinge" axis="1 0 0" range="-1.9199 1.9199" damping="4.2375" frictionloss="4.1191"/>
+          <geom name="B_l1" type="capsule" fromto="0 0 0 0 0 0.256" size="0.025" material="legB" mass="0.200"/>
+          <body name="B_elbow" pos="0 0 0.256">
+            <joint name="B_P2" type="hinge" axis="1 0 0" range="-2.9671 0.8727" damping="3.8764" frictionloss="2.1487"/>
+            <geom name="B_l2" type="sphere" size="0.022" material="legB" mass="0.050"/>
+            <body name="B_fore" pos="0 0 0">
+              <joint name="B_Y2" type="hinge" axis="0.000000 -0.288862 0.957371" range="-1.7453 1.7453" damping="0.5692" frictionloss="0.3764"/>
+              <geom name="B_l3" type="capsule" fromto="0 0 0 0.00000 -0.07000 0.23200" size="0.02" material="legB" mass="0.150"/>
+              <site name="B_tip" pos="0.00000 -0.07000 0.23200" size="0.012" rgba="1 0.2 0.2 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="A_grip" mocap="true" pos="0.00000 -0.07000 0.61300">
+      <geom type="sphere" size="0.014" material="anchor"/>
+    </body>
+    <body name="B_grip" mocap="true" pos="0.00000 -0.07000 0.61300">
+      <geom type="sphere" size="0.014" material="anchor"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="m_A_Y1" joint="A_Y1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_P1" joint="A_P1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_P2" joint="A_P2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_Y2" joint="A_Y2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_Y1" joint="B_Y1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_P1" joint="B_P1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_P2" joint="B_P2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_Y2" joint="B_Y2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+  </actuator>
+  <equality>
+    <connect name="w_A_grip" body1="A_grip" body2="A_fore" anchor="0 0 0" active="false"/>
+    <connect name="w_B_grip" body1="B_grip" body2="B_fore" anchor="0 0 0" active="false"/>
+  </equality>
+</mujoco>
