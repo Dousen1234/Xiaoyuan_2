@@ -6,14 +6,14 @@
 #include <thread>
 
 #include "taihu/config.h"
-#include "taihu/joint_module.h"
+#include "Motorctl_CAN/motor_controller.h"
 
 namespace taihu {
 
 namespace {
 
 /// 下发目标位置并等待电机到位。
-bool moveAndWait(JointModule& joint, double target_rad) {
+bool moveAndWait(MotorController& joint, double target_rad) {
     if (!joint.setTargetPosition(target_rad)) {
         std::fprintf(stderr, "[错误] 发送目标位置失败\n");
         return false;
@@ -43,8 +43,8 @@ bool moveAndWait(JointModule& joint, double target_rad) {
 
 } // namespace
 
-std::unique_ptr<JointModule> initMotor(CanInterface& can, const MotorConfig& cfg) {
-    auto motor = std::make_unique<JointModule>(can, cfg.can_id, cfg.can_id);
+std::unique_ptr<MotorController> initMotor(CanInterface& can, const MotorConfig& cfg) {
+    auto motor = std::make_unique<MotorController>(can, cfg.can_id, cfg.can_id);
     motor->setGearRatio(cfg.gear_ratio);
     motor->setPositionKp(cfg.kp);
     motor->setPositionKd(cfg.kd);
@@ -53,7 +53,7 @@ std::unique_ptr<JointModule> initMotor(CanInterface& can, const MotorConfig& cfg
 
 bool readMotorStatus(CanInterface& can, uint32_t can_id, double gear_ratio,
                      MotorStatus& status) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
     joint.setGearRatio(gear_ratio);   // 减速比用于速度换算
 
     status.can_id = can_id;
@@ -81,7 +81,7 @@ bool readMotorStatus(CanInterface& can, uint32_t can_id, double gear_ratio,
 }
 
 void diagnose(CanInterface& can, uint32_t can_id) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
 
     int32_t pos_cnt = 0;
     int32_t offset  = 0;
@@ -108,7 +108,7 @@ void diagnose(CanInterface& can, uint32_t can_id) {
 }
 
 bool changeCanId(CanInterface& can, uint32_t cur_id, uint32_t new_id) {
-    JointModule joint_old(can, cur_id, cur_id);
+    MotorController joint_old(can, cur_id, cur_id);
 
     joint_old.stop();
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -116,14 +116,14 @@ bool changeCanId(CanInterface& can, uint32_t cur_id, uint32_t new_id) {
     if (!joint_old.setMotorId(new_id)) return false;
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
-    JointModule joint_new(can, new_id, new_id);
+    MotorController joint_new(can, new_id, new_id);
     joint_new.saveParams();
     std::this_thread::sleep_for(std::chrono::milliseconds(300));
     return true;
 }
 
 bool resetFactory(CanInterface& can, uint32_t can_id) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
 
     joint.stop();
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -132,14 +132,14 @@ bool resetFactory(CanInterface& can, uint32_t can_id) {
     std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
     // 恢复出厂后 CAN ID 回到默认 1，用 ID 1 保存
-    JointModule joint_default(can, 1, 1);
+    MotorController joint_default(can, 1, 1);
     joint_default.saveParams();
     std::this_thread::sleep_for(std::chrono::milliseconds(300));
     return true;
 }
 
 bool setZeroPosition(CanInterface& can, uint32_t can_id) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
 
     joint.stop();
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -163,7 +163,7 @@ bool setZeroPosition(CanInterface& can, uint32_t can_id) {
 }
 
 bool setLowVoltageThreshold(CanInterface& can, uint32_t can_id, int32_t voltage_v) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
 
     // 1. 读母线电压
     int32_t bus_v = 0;
@@ -205,7 +205,7 @@ bool setLowVoltageThreshold(CanInterface& can, uint32_t can_id, int32_t voltage_
 
 bool rotateFromZero(CanInterface& can, uint32_t can_id, double angle_deg,
                     int32_t kp, int32_t kd) {
-    JointModule joint(can, can_id, can_id);
+    MotorController joint(can, can_id, can_id);
 
     // 1. 清除锁存错误并配置位置环增益
     joint.clearError();

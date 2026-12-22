@@ -1,0 +1,917 @@
+// 腿臂单关节闭环参数文档
+// ---------------------------------------------------------------------------
+// 命名规范：关节名 = 腿字母 + 电机 CAN ID
+//   A1 = A 腿 Y1   A2 = A 腿 P1   A3 = A 腿 P2   A4 = A 腿 Y2
+//   B/C/D 同理。腿内顺序固定 Y1(1) / P1(2) / P2(3) / Y2(4)，
+//   由 Motorctl_CAN/mit_protocol.cpp 的 mitLegJointConfig() 决定。
+//
+// 单位约定：
+//   位置/角度   —— 内部弧度；本文档中所有带 _deg 后缀的都是「度」
+//   关节端力矩  —— Nm，作用在关节输出轴上
+//   电机端力矩  —— Nm，作用在减速箱输出轴上（= 关节端 / motor_output_per_joint）
+//   kp_joint/kd_joint —— 关节端外环增益。驱动器内部 MIT 的 Kp/Kd 一律发 0，
+//                        力矩完全由本程序在关节端算好后以纯力矩帧下发。
+//
+// 改参数只改本文档，不用动 legs_single/ 下的任何代码。
+//
+// 允许的语法放宽：行注释、块注释、末尾多余逗号、UTF-8 BOM。
+// ---------------------------------------------------------------------------
+
+{
+  // 关节端编码器默认串口。同一时刻只调试一条腿，所以整机共用一个默认设备，
+  // 运行时可被命令行覆盖。若某条腿要独占别的串口，在该关节里单独写 encoder_device。
+  "encoder_defaults": {
+    "device": "/dev/ttyUSB0",
+    "baud": 2500000,
+    "address": 31
+  },
+
+  "legs": [
+    // =====================================================================
+    // 腿 A —— can0
+    // 符号约定（A 腿，正装）：
+    //   P1：编码器方向 -1（关节正转时编码器读数减小），力矩同号
+    //   P2：编码器方向 +1，力矩反向（P1/P2 镜像安装，两个符号同时翻转）
+    //   Y1/Y2：无外挂编码器，只靠电机反馈；力矩反向 -1
+    // =====================================================================
+    {
+      "name": "A",
+      "can_interface": "can0",
+      "joints": [
+        // ---------- A1 = Y1 关节（CAN ID 1，3040 电机）----------
+        {
+          "joint_type": "Y",
+          "motor_id": 1,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y1",
+          "log_name": "mit_log_A1",
+
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+
+          // 2026-11-25 18:57 重新测定（docs/joint_params/20261115-A/can0_id1_Y1.md）
+          "kp_joint": 60.0,
+          "kd_joint": 3.0,
+          // 摩擦/重力前馈：tau = A*cos(q) + B*sin(q) + C + Fc*sign(v) + b*v
+          // 以下为 A 腿 Y1 实测辨识值
+          "ff_A": 0.01165023588967047,
+          "ff_B": 0.03890302720239834,
+          "ff_C": -0.00473972952201092,
+          "ff_Fc": 0.320539182531763,
+          "ff_b": 0.03664715693728589,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y1：用户重新规定 ±170°（原 ±130°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 170.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+
+          // Y 关节无外挂编码器，电机反馈速度噪声大，低通取 10 Hz
+          "velocity_filter_cutoff_hz": 10.0,
+
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+
+        // ---------- A2 = P1 关节（CAN ID 2，5060 电机）----------
+        {
+          "joint_type": "P",
+          "motor_id": 2,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P1",
+          "log_name": "mit_log_A2",
+
+          // 锥齿轮 1:2，关节转 1 rad 电机端转 2 rad
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": 1.0,
+          "encoder_direction": -1.0,
+
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          // 2026-11-25 已用 taihu_mpt_encoder 把本台编码器地址改为 0x02
+          "encoder_address": 2,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+
+          // 2026-11-25 18:41 重新测定（docs/joint_params/20261115-A/can0_id2_P1.md）
+          "kp_joint": 180.0,
+          "kd_joint": 10.0,
+          "ff_A": -0.2556302660790808,
+          "ff_B": 4.730113098913879,
+          "ff_C": 0.4142162091810256,
+          "ff_Fc": 2.946917371451615,
+          "ff_b": 8.381542982253366,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          "joint_position_min_deg": -110.0,
+          "joint_position_max_deg": 110.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+
+          // P 关节外挂编码器已经做了差分 + median3 + IIR，可以用 50 Hz
+          "velocity_filter_cutoff_hz": 50.0,
+
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+
+        // ---------- A3 = P2 关节（CAN ID 3，5060 电机）----------
+        {
+          "joint_type": "P",
+          "motor_id": 3,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P2",
+          "log_name": "mit_log_A3",
+
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          // 2026-11-25 已用 taihu_mpt_encoder 把本台编码器地址改为 0x03
+          "encoder_address": 3,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+
+          // 2026-11-25 18:48 重新测定（docs/joint_params/20261115-A/can0_id3_P2.md）
+          "kp_joint": 120.0,
+          "kd_joint": 7.0,
+          "ff_A": 0.2321023750360014,
+          "ff_B": 0.3889928886111444,
+          "ff_C": 0.04436268766055666,
+          "ff_Fc": 2.016540167567864,
+          "ff_b": 3.613723790931331,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 50.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+
+          "velocity_filter_cutoff_hz": 50.0,
+
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+
+        // ---------- A4 = Y2 关节（CAN ID 4，3040 电机）----------
+        {
+          "joint_type": "Y",
+          "motor_id": 4,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y2",
+          "log_name": "mit_log_A4",
+
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          // 2026-11-25 18:53 重新测定（docs/joint_params/20261115-A/can0_id4_Y2.md）
+          "ff_A": 0.1151094097742874,
+          "ff_B": 0.007805229856454359,
+          "ff_C": -0.09959617250439226,
+          "ff_Fc": 0.2914237228026842,
+          "ff_b": 1.582722058985318,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y2：±100° 不变
+          "joint_position_min_deg": -100.0,
+          "joint_position_max_deg": 100.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+
+          "velocity_filter_cutoff_hz": 10.0,
+
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        }
+      ]
+    },
+
+    // =====================================================================
+    // 腿 B —— can1
+    // 2026-11-26 已完成四个关节的前馈辨识，kp/kd 与外挂编码器地址按实机录入。
+    // ！！注意！！joint_to_motor_sign 与 encoder_direction 仍沿用 A 腿的取值，
+    // 必须按实机接线逐个确认；C/D 腿的符号与前馈仍是未辨识的占位值。
+    // =====================================================================
+    {
+      "name": "B",
+      "can_interface": "can1",
+      "joints": [
+        {
+          "joint_type": "Y",
+          "motor_id": 1,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y1",
+          "log_name": "mit_log_B1",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+
+          // 2026-11-26 18:52 测定（docs/joint_params/20261126-B/can0_id1_Y1.md）
+          "kp_joint": 60.0,
+          "kd_joint": 3.0,
+          "ff_A": 0.04333115707555226,
+          "ff_B": 0.008346860818656583,
+          "ff_C": -0.03371097919507589,
+          "ff_Fc": 0.3336458556571195,
+          "ff_b": 0.3959795934239255,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y1：用户重新规定 ±170°（原 ±130°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 170.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 2,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P1",
+          "log_name": "mit_log_B2",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": 1.0,
+          "encoder_direction": -1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          // 2026-11-26 已用 taihu_mpt_encoder 把本台编码器地址改为 0x04
+          "encoder_address": 4,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+
+          // 2026-11-26 17:33 测定（docs/joint_params/20261126-B/can0_id2_P1.md）
+          "kp_joint": 180.0,
+          "kd_joint": 10.0,
+          "ff_A": 0.0838730995850764,
+          "ff_B": 4.641550511244231,
+          "ff_C": 0.1541172817874406,
+          "ff_Fc": 3.765443785193157,
+          "ff_b": 5.812367932258071,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          "joint_position_min_deg": -110.0,
+          "joint_position_max_deg": 110.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 3,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P2",
+          "log_name": "mit_log_B3",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          // 2026-11-26 已用 taihu_mpt_encoder 把本台编码器地址改为 0x05
+          "encoder_address": 5,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+
+          // 2026-11-26 17:26 测定（docs/joint_params/20261126-B/can0_id3_P2.md）
+          "kp_joint": 120.0,
+          "kd_joint": 7.0,
+          "ff_A": 0.4251285789706071,
+          "ff_B": 0.5065260589254004,
+          "ff_C": 0.04612788594670013,
+          "ff_Fc": 2.121899327504503,
+          "ff_b": 4.227465532201684,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 50.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "Y",
+          "motor_id": 4,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y2",
+          "log_name": "mit_log_B4",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+
+          // 2026-11-26 18:49 测定（docs/joint_params/20261126-B/can0_id4_Y2.md）
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          "ff_A": 0.03361321300523337,
+          "ff_B": 0.0002241267338657629,
+          "ff_C": -0.02345478834833805,
+          "ff_Fc": 0.3900248417453546,
+          "ff_b": 0.7808662820676205,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y2：±100° 不变
+          "joint_position_min_deg": -100.0,
+          "joint_position_max_deg": 100.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        }
+      ]
+    },
+
+    // =====================================================================
+    // 腿 C —— can2
+    // 同上：符号与前馈均为占位值，实机确认后再改。
+    // =====================================================================
+    {
+      "name": "C",
+      "can_interface": "can2",
+      "joints": [
+        {
+          "joint_type": "Y",
+          "motor_id": 1,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y1",
+          "log_name": "mit_log_C1",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y1：用户重新规定 ±170°（原 ±130°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 170.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 2,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P1",
+          "log_name": "mit_log_C2",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": 1.0,
+          "encoder_direction": -1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          "encoder_address": 31,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+          "kp_joint": 320.0,
+          "kd_joint": 15.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          "joint_position_min_deg": -110.0,
+          "joint_position_max_deg": 110.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 3,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P2",
+          "log_name": "mit_log_C3",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          "encoder_address": 31,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+          "kp_joint": 100.0,
+          "kd_joint": 5.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 50.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "Y",
+          "motor_id": 4,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y2",
+          "log_name": "mit_log_C4",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y2：±100° 不变
+          "joint_position_min_deg": -100.0,
+          "joint_position_max_deg": 100.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        }
+      ]
+    },
+
+    // =====================================================================
+    // 腿 D —— can3
+    // 同上：符号与前馈均为占位值，实机确认后再改。
+    // =====================================================================
+    {
+      "name": "D",
+      "can_interface": "can3",
+      "joints": [
+        {
+          "joint_type": "Y",
+          "motor_id": 1,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y1",
+          "log_name": "mit_log_D1",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y1：用户重新规定 ±170°（原 ±130°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 170.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 2,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P1",
+          "log_name": "mit_log_D2",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": 1.0,
+          "encoder_direction": -1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          "encoder_address": 31,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+          "kp_joint": 320.0,
+          "kd_joint": 15.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          "joint_position_min_deg": -110.0,
+          "joint_position_max_deg": 110.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "P",
+          "motor_id": 3,
+          "motor_model": "5060",
+          "trajectory_name": "p_joint_trajectory_P2",
+          "log_name": "mit_log_D3",
+          "motor_output_per_joint": 2.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "encoder_device": "/dev/ttyUSB0",
+          "encoder_baud": 2500000,
+          "encoder_address": 31,
+          "encoder_hz": 200.0,
+          "encoder_receive_timeout_ms": 6,
+          "max_consecutive_encoder_errors": 10,
+          "feedback_timeout_s": 0.05,
+          "zero_tolerance_deg": 2.0,
+          "kp_joint": 100.0,
+          "kd_joint": 5.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 10.56,
+          "max_feedback_current_a": 1.80,
+          "max_feedback_motor_torque_nm": 10.56,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          "joint_position_min_deg": -170.0,
+          "joint_position_max_deg": 50.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 50.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        },
+        {
+          "joint_type": "Y",
+          "motor_id": 4,
+          "motor_model": "3040",
+          "trajectory_name": "y_joint_trajectory_Y2",
+          "log_name": "mit_log_D4",
+          "motor_output_per_joint": 1.0,
+          "joint_to_motor_sign": -1.0,
+          "encoder_direction": 1.0,
+          "kp_joint": 40.0,
+          "kd_joint": 2.0,
+          "ff_A": 0.0,
+          "ff_B": 0.0,
+          "ff_C": 0.0,
+          "ff_Fc": 0.0,
+          "ff_b": 0.0,
+          "ff_velocity_deadband": 0.005,
+          "ff_latch_realign_deg": 0.5,
+          "feedforward_joint_nm": 0.0,
+          "safety_scale": 1.0,
+          "max_command_motor_torque_nm": 2.64,
+          "max_feedback_current_a": 1.36,
+          "max_feedback_motor_torque_nm": 2.64,
+          "max_feedback_motor_speed_rad_s": 9.0,
+          // Y2：±100° 不变
+          "joint_position_min_deg": -100.0,
+          "joint_position_max_deg": 100.0,
+          "max_tracking_error_deg": 10.0,
+          "motor_feedback_timeout_s": 0.15,
+          "startup_align_tolerance_deg": 15.0,
+          "startup_timeout_s": 1.0,
+          "velocity_filter_cutoff_hz": 10.0,
+          "control_hz": 200.0,
+          "print_hz": 20.0,
+          "probe_motor_torque_nm": 0.20,
+          "probe_window_s": 0.6,
+          "probe_snr_threshold": 6.0,
+          // 回 0 位（homing）：五次多项式，绝对走最短路径，不绕整周
+          "homing_velocity_deg_per_s": 10.0,
+          "homing_tolerance_deg": 1.0,
+          "homing_max_duration_s": 120.0,
+          "homing_min_duration_s": 0.5,
+          "homing_tracking_error_deg": 180.0,
+          "homing_position_margin_deg": 5.0
+        }
+      ]
+    }
+  ]
+}

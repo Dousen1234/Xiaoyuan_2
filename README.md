@@ -1,5 +1,21 @@
 # 钛虎关节模组 CAN 控制库（C++）
 
+> ## ⛔ 最高优先级约束：硬件禁动令
+>
+> **未经用户在当前对话中明确、逐条授权，禁止向任何硬件发送任何信息。**
+>
+> - 包括 CAN 的任何帧发送（含「只读」查询码 `0x04`/`0x08`/`0x0A`/`0x14`/`0x41`/`0x35`）、ID 扫描、临时 probe 脚本、`socket.send`
+> - 包括串口/RS485 对 `/dev/ttyUSB*` 的任何写入（编码器探测、读角度、设零位、写 Flash）
+> - 包括使能、解抱闸、位置/速度/力矩/电流指令、任何寄存器写入、`--execute`
+> - 「只读帧不算动硬件」**不是免责理由**，发帧即算动硬件
+>
+> **做任何尝试、验证、调试时，一律默认硬件未连接**：只走 `--simulate`、dry-run、单元测试、纯数据校验、代码审查。
+> 需要真实硬件反馈时，停下来请用户自己执行并把输出贴回。
+>
+> 授权仅对当次具体动作有效，不延续；拿不准时按「属于动硬件」处理，先问。
+>
+> 详见 [.github/copilot-instructions.md](.github/copilot-instructions.md) 与 [AGENTS.md](AGENTS.md)。
+
 基于 **Linux + 鲲弘 KH-UCANFDX6-Mini（USB-CANFD 六通道模块）** 的钛虎（Titan）关节模组 C++ 控制库。支持位置控制、单腿步态、编码器标零、刹车控制、CAN ID 管理、通信诊断、多总线多电机同步控制，以及运行数据日志记录与曲线绘图；所有电机调试工具整合为菜单式总入口 `taihu_motor_tools`。
 
 - **目标模组**：`CRA-RI50-60-PRO-2-81-B-2E-EC`（双编码器，减速比 81）；亦支持减速比 101 的模组
@@ -7,7 +23,7 @@
 - **上位机接口**：鲲弘 KH-UCANFDX6-Mini（Linux 下以标准 SocketCAN 接口 `can0`~`can5` 呈现，最多 6 路独立 CAN 总线）
 - **控制模式**：位置模式（双编码器 `262144 cnt = 360°`）
 - **工具入口**：`taihu_motor_tools`（菜单式电机工具总入口）、`kcanctl`（CAN 通道开关与波特率配置）
-- **运行数据**：记录到 `record/motor_log.csv`，可用 Python 脚本绘制曲线图
+- **运行数据**：记录到 `Data_logger/logs/motor/motor_log.csv`（固定文件名、每次运行覆盖），可用 `Draw/plot_motor_log.py` 绘制曲线图
 
 ---
 
@@ -48,7 +64,7 @@
 
 ### ④ API 与命令行
 
-- [核心 API](#核心-api) —— `CanFrame` / `CanInterface` / `JointModule`
+- [核心 API](#核心-api) —— `CanFrame` / `CanInterface` / `MotorController`
 - [工具函数 API（taihu_tools）](#工具函数-apitaihu_tools) —— 诊断 / 改 ID / 恢复出厂 / 标零 / 回零 / 读状态
 - [命令行工具](#命令行工具)
   - [`taihu_motor_tools`（工具总入口，菜单式）](#taihu_motor_tools工具总入口菜单式)
@@ -56,27 +72,22 @@
 
 ### ⑤ 示例程序
 
-- [`taihu_singleleg_step`（单腿步态，四电机）](#taihu_singleleg_step单腿步态四电机)
 - [`taihu_singleleg_step_xCAN`（多 CAN 总线单腿同步）](#taihu_singleleg_step_xcan多-can-总线单腿步态同步控制)
-- [`taihu_single_motorctl`（单电机交互式）](#taihu_single_motorctl单电机交互式控制)
 - [`taihu_single_motorctl_xCAN`（多总线电机同步）](#taihu_single_motorctl_xcan多-can-总线电机同步控制)
 - [`taihu_keyboardctl`（键盘控制单腿四电机）](#taihu_keyboardctl键盘交互式控制单腿四电机)
-- [`taihu_keyboardctl_ui`（Qt5 图形界面版）](#taihu_keyboardctl_ui图形界面版单腿四电机控制面板)
-- [`taihu_pd_leg`（单腿四关节纯 PD）](#taihu_pd_leg单腿四关节纯-pd-位置模式)
 
 ### ⑥ 传感器与外设
 
 - [扭矩传感器（坤维 HIT-V2.0 协议）](#扭矩传感器坤维-hit-v20-协议)
-  - [独立终端工具](#独立终端工具与任何主控制程序并行使用) / [ROS2 集成（opt-in）](#ros2-集成opt-in)
+  - [独立终端工具](#独立终端工具与任何主控制程序并行使用)
 - [MPT 磁编码器（金钢，RS485 接口）](#mpt-磁编码器金钢rs485-接口)
-  - [接线](#接线) / [USB 转 485 选型](#usb-转-485-选型) / [两台共总线操作流程（D 款）](#两台共总线操作流程d-款) / [独立终端工具](#独立终端工具) / [接入 CAN 总线网关](#把编码器接入-can-总线taihu_encoder_can_bridge-网关) / [ROS2 集成（独立节点）](#ros2-集成独立节点)
+  - [接线](#接线) / [USB 转 485 选型](#usb-转-485-选型) / [两台共总线操作流程（D 款）](#两台共总线操作流程d-款) / [独立终端工具](#独立终端工具) / [接入 CAN 总线网关](#把编码器接入-can-总线taihu_encoder_can_bridge-网关)
 
 ### ⑦ 日志、协议与排错
 
 - [日志与绘图](#日志与绘图) —— CSV 记录、[采样周期](#采样周期)、[绘制曲线图](#绘制曲线图)
 - [协议要点](#协议要点) —— 钛虎电机原生协议速查
 - [常见问题排查](#常见问题排查)
-- [ROS2 集成](#ros2-集成) —— [节点架构](#节点架构) / [使用流程](#使用流程)
 - [参考资料](#参考资料)
 
 ---
@@ -310,7 +321,7 @@ sudo ip link set can0 up
 sudo ip link set can0 down
 ```
 
-> 💡 本项目提供 `kcanctl` 工具（源码 `tools/kcanctl.c`，随 CMake 一起构建到 `build/kcanctl`），
+> 💡 本项目提供 `kcanctl` 工具（源码 `tests/kcanctl.c`，随 CMake 一起构建到 `build/kcanctl`），
 > 把上面 ②③④ 步封装成简单命令（在外部终端用 `sudo` 运行）：
 >
 > ```bash
@@ -422,14 +433,10 @@ cmake --build build
 
 | 可执行文件 | 类型 | 说明 |
 |-----------|------|------|
-| `taihu_singleleg_step` | 示例 | 四电机单腿步态控制 |
 | `taihu_singleleg_step_xCAN` | 示例 | 多 CAN 总线单腿步态同步控制（运行时输入步数 N 与总线数，每总线一条腿） |
-| `taihu_single_motorctl` | 示例 | 单电机交互式控制（位置/正弦） |
 | `taihu_single_motorctl_xCAN` | 示例 | 多 CAN 总线电机同步控制（每总线一线程，时序对齐） |
 | `walk_control_V1` | 示例 | **下位机：上位机关节位置流拆分 + 关节级命令控制**（ID 1~16 拆分到 `can0~can3` 各 4 电机，5ms 重发最新目标；另含 `move 1 J1 cw 90` 式语义命令 → 限位 → 平滑轨迹 → 到位确认，YPPY 构型） |
 | `taihu_keyboardctl` | 示例 | **键盘交互式控制单腿四电机**（↑↓ 按住转动松手即停，Ctrl+V/1~4/P 切换与查询） |
-| `taihu_pd_leg` | 示例 | **单腿四关节纯 PD 位置模式 demo**（200Hz 下发目标角，`hold` 姿态保持 / `goto a b c d [s]` 五次多项式平滑过渡，软限位+电流+掉线保护，急停抱闸） |
-| `taihu_keyboardctl_ui` | 示例 | `taihu_keyboardctl` 的 **Qt5 图形界面版**（按住按钮转动、自动刷新电机状态、急停；需 qtbase5-dev，未装自动跳过） |
 | `taihu_motor_tools` | 工具 | **工具总入口（菜单式）**：数字键选总线 + 数字键选工具（扫描/诊断/改ID/恢复出厂/标零/开刹车/低压阈值） |
 | `taihu_mpt_encoder` | 工具 | **MPT 磁编码器调试**（自动探测/设零位/改地址，RS485 总线，独立于 CAN） |
 | `taihu_encoder_can_bridge` | 工具 | **MPT 编码器→CAN 网关**（RS485 读数转 CAN 帧发到电机总线，共总线零冲突） |
@@ -450,13 +457,13 @@ sudo ./build/kcanctl up can1 1000000     # 多总线时按需打开其它通道
 ./build/kcanctl list                     # 查看各通道状态（普通用户可用）
 ```
 
-### 2. 运行 demo（单电机交互式控制）
+### 2. 运行 demo（单电机 MIT 控制）
 
 ```bash
-./build/taihu_single_motorctl   # 通道已 up 后普通用户即可运行
+./build/mit_motor_control --mode mit --can can0 --id 3 --kp 100 --kd 5   # 通道已 up 后普通用户即可运行
 ```
 
-交互输入电机 CAN ID 与减速比后选择模式：1 位置控制（五次多项式轨迹）／2 正弦轨迹测试。多总线多电机同步控制请用 `./build/taihu_single_motorctl_xCAN`。
+读 `Data_logger/trajectories/trajectory.csv` 逐步下发 MIT 帧；完整测试步骤见 [`docs/mit_motor_test.md`](docs/mit_motor_test.md)。多总线多电机同步控制请用 `./build/taihu_single_motorctl_xCAN`。
 
 ### 3. 标零（首次使用前）
 
@@ -487,54 +494,91 @@ python3 tools/up_walk_control_V1.py --can can4       # 另一终端：虚拟上�
 ```
 TaiHu_motor_control/
 ├── CMakeLists.txt
-├── include/taihu/               # 头文件
+├── Motorctl_CAN/                # 电机控制类（位置/速度/电流/MIT-PT 全模式）
+│   ├── motor_controller.h       #   电机控制类 MotorController（含 Config::pJoint()/yJoint()）
+│   ├── motor_controller.cpp
+│   ├── mit_protocol.h           #   CRA 3040/5060 八字节 MIT/PT 协议编解码
+│   ├── mit_protocol.cpp
+│   ├── trajectory_pack.h        #   轨迹打包类 TrajectoryPacker（16 关节轨迹 → CAN 帧）
+│   └── trajectory_pack.cpp
+├── MPTctl_BUS2CAN/              # MPT 磁编码器控制类
+│   ├── mpt_encoder.h            #   金钢 MPT RS485/BUS 编码器 MptEncoder
+│   └── mpt_encoder.cpp
+├── include/taihu/               # 基础设施头文件
 │   ├── can_interface.h          #   CAN 抽象接口 CanInterface / CanFrame
 │   ├── socket_can.h             #   SocketCAN 驱动（鲲弘 KH-UCANFDX6-Mini，can0~can5）
-│   ├── joint_module.h           #   关节模组控制类 JointModule
 │   ├── torque_sensor.h          #   坤维 HIT 扭矩传感器
-│   ├── mpt_encoder.h            #   金钢 MPT RS485/BUS 编码器
 │   ├── motor_logger.h           #   日志记录器 MotorLogger（CSV）
+│   ├── experiment_io.h          #   实验轨迹读写与固定路径覆盖工具
+│   ├── log_paths.h              #   Data_logger/ 固定路径约定（每次覆盖）
 │   ├── config.h                 #   全局配置（控制周期/采样周期等）
 │   └── taihu_tools.h            #   工具函数封装（诊断/标零/旋转等）
 ├── src/                         # 核心库实现
 │   ├── socket_can.cpp
-│   ├── joint_module.cpp
-│   ├── torque_sensor.cpp
-│   ├── mpt_encoder.cpp
+│   ├── taihu_tools.cpp
 │   ├── motor_logger.cpp
-│   └── taihu_tools.cpp
-├── docs/
-│   ├── api.md                   # 核心 C++ / ROS 2 API 参考
-│   └── manuals/                 # 厂家协议手册
-├── examples/                    # 示例程序
-│   ├── taihu_singleleg_step.cpp #   单腿步态（四电机，五次多项式轨迹）
-│   ├── taihu_singleleg_step_xCAN.cpp # 多总线单腿步态同步控制（每总线一条腿）
-│   ├── taihu_single_motorctl.cpp #  单电机交互式控制（位置/正弦）
+│   └── torque_sensor.cpp
+├── tests/                       # 所有带 main() 的控制与测试程序
+│   ├── taihu_singleleg_step_xCAN.cpp  # 多总线单腿步态同步控制（每总线一条腿）
 │   ├── taihu_single_motorctl_xCAN.cpp # 多总线电机同步控制（每总线一线程）
-│   ├── walk_control_V1.cpp     #   下位机：上位机 ID1~16 关节流拆分到 4 总线（+ 关节级语义命令）
-│   ├── taihu_keyboardctl.cpp    #   键盘交互式控制单腿四电机（按住转动松手即停）
-│   └── taihu_pd_leg.cpp         #   单腿四关节纯 PD 位置模式 demo（200Hz，hold/goto 命令）
-├── ui/                          # Qt5 图形界面程序
-│   └── taihu_keyboardctl_ui.cpp #   键盘控制 demo 的 GUI 版（worker 线程独占 CAN）
-├── launch_ui.sh                 # GUI 启动脚本（清 snap 环境，VS Code 终端用）
-├── tools/                       # 命令行工具入口 + 绘图/上位机脚本
-│   ├── taihu_motor_tools.cpp    #   工具总入口（菜单式，选总线+选工具）
-│   ├── taihu_torque_sensor.cpp  #   扭矩传感器独立查看工具
-│   ├── taihu_mpt_encoder.cpp    #   MPT 磁编码器独立调试工具（设零位/改地址）
-│   ├── taihu_encoder_can_bridge.cpp  #   MPT 编码器→CAN 软件网关
-│   ├── kcanctl.c                #   鲲弘 CAN 通道控制（打开/关闭/波特率）
-│   ├── up_walk_control_V1.py    #   上位机：读 step_make.xlsx，10Hz 发关节目标给下位机 walk_control_V1
+│   ├── walk_control_V1.cpp            # 下位机：ID1~16 关节流拆分到 4 总线
+│   ├── taihu_keyboardctl.cpp          # 键盘交互式控制单腿四电机
+│   ├── mit_motor_control.cpp          # 单电机 MIT/PT 八字节控制
+│   ├── generate_mit_trajectory.cpp    # MIT 轨迹生成
+│   ├── p_joint_mit_test_P1.cpp        # P1 关节端闭环测试（电机 + 编码器）
+│   ├── p_joint_mit_test_P2.cpp        # P2 关节端闭环测试（电机 + 编码器）
+│   ├── y_joint_mit_test_Y1.cpp        # Y1 关节端闭环测试（直驱，反馈只用电机 MIT 帧）
+│   ├── y_joint_mit_test_Y2.cpp        # Y2 关节端闭环测试（直驱，反馈只用电机 MIT 帧）
+│   ├── p_joint_mit_control.cpp        # P 关节 MIT 控制
+│   ├── y_joint_mit_control.cpp        # Y 关节 MIT 控制
+│   ├── taihu_motor_tools.cpp          # 工具总入口（菜单式）
+│   ├── taihu_motor_query.cpp          # 电机状态查询
+│   ├── taihu_motor_set_limits.cpp     # 低压阈值等参数设置
+│   ├── taihu_torque_sensor.cpp        # 扭矩传感器独立查看工具
+│   ├── taihu_mpt_encoder.cpp          # MPT 磁编码器独立调试工具（设零位/改地址）
+│   ├── taihu_encoder_can_bridge.cpp   # MPT 编码器→CAN 软件网关
+│   └── kcanctl.c                      # 鲲弘 CAN 通道控制（打开/关闭/波特率）
+├── Draw/                        # 绘图脚本
+│   ├── plot_motor_log.py        #   日志绘图（foot 步态 / mit 轨迹对比双模式）
+│   ├── plot_p_joint_test.py     #   P 关节闭环日志绘图（位置/速度/力矩/电机/状态五联图）
+│   ├── plot_y_joint_test.py     #   Y 关节闭环日志绘图（直驱，含力矩钳位占用率与电机速度门限）
+│   └── pic/                     #   绘图输出（不入库）
+├── Data_logger/                 # 运行数据（不入库）
+│   ├── trajectories/            #   MIT 轨迹（固定名，每次运行覆盖）
+│   ├── measurements/            #   MIT 真机测量日志（固定名，每次覆盖）
+│   ├── simulation/              #   MIT 仿真日志（固定名，每次覆盖）
+│   ├── logs/motor/              #   非 MIT 程序：motor_log_<总线名>.csv（每次覆盖）
+│   ├── logs/encoder/            #   编码器：encoder_log.csv、encoder_can_bridge.csv
+│   ├── logs/torque/             #   力矩传感器：torque_log.csv
+│   └── archive/                 #   历史数据归档
+├── tools/                       # 辅助脚本
+│   ├── up_walk_control_V1.py    #   上位机：读 step_make.xlsx，10Hz 发关节目标
 │   ├── gen_protocol_pdf.py      #   上位机协议 PDF（docs/step_protocol.pdf）生成器
-│   └── plot_motor_log.py        #   日志绘图脚本（Python + matplotlib）
-├── step_position/               # 上位机轨迹源（`tools/up_walk_control_V1.py` 读取）
-│   ├── step_make.xlsx           #   标准格式：Time (s) + L1_J1 … L4_J4（201 点 @0.1s = 10Hz，关节端 rad，正=ccw）
-│   └── step.xlsx                #   旧格式（表头 Joint N (rad)/(deg)），现已不再被脚本接受
-└── record/                      # 运行时生成的日志与图片（不入库）
-    ├── motor_log.csv            #   运行数据日志
-    ├── position.png             #   位置曲线
-    ├── velocity.png             #   速度曲线
-    ├── current.png              #   电流曲线
-    └── error.png                #   错误状态曲线
+│   ├── convert_yppy_to_step_make.py # 源轨迹 → step_make.xlsx
+│   ├── gen_friction_traj_P1.py  #   P1 辨识轨迹（16 段扫描 + 15 段驻留）
+│   ├── gen_friction_traj_P2.py  #   P2 辨识轨迹
+│   ├── gen_friction_traj_Y1.py  #   Y1 辨识轨迹（±60°，76.7 s）
+│   ├── gen_friction_traj_Y2.py  #   Y2 辨识轨迹（±45°，74.6 s）
+│   ├── gen_p2p_traj_P1.py       #   P1 对照轨迹（串联五次多项式）
+│   ├── gen_p2p_traj_P2.py       #   P2 对照轨迹（0→−90→0→+30→0，8/8/5/5 s）
+│   ├── gen_p2p_traj_Y1.py       #   Y1 对照轨迹（0→+72→0→−72→0，每段 6 s）
+│   ├── gen_p2p_traj_Y2.py       #   Y2 对照轨迹（0→+54→0→−54→0，每段 5 s）
+│   ├── compute_feedforward.py   #   由实测日志拟合前馈常数 A/B/C/Fc/b
+│   ├── joint_ff_ui.py           #   前馈辨识图形界面
+│   └── limit_test.py            #   限位测试脚本
+├── docs/
+│   ├── api.md                   # 核心 C++ API 参考
+│   ├── mit_motor_test.md        # 单电机 MIT/PT 测试步骤
+│   ├── p_joint_mit_test.md      # P 关节（电机 + 外部磁编码器）联调与调参
+│   ├── y_joint_mit_test.md      # Y 关节（直驱，仅电机内部反馈）联调与调参
+│   ├── joint_mit_controller.md  # 关节端 MIT 控制器封装说明
+│   ├── mpt_encoder_joint_test.md# MPT 磁编码器独立调试
+│   ├── UI说明书_前馈辨识.md     # joint_ff_ui.py 图形界面使用说明（P1/P2/Y1/Y2）
+│   ├── joint_params/            # 各关节已辨识的前馈常数记录（P1/P2/Y1/Y2）
+│   └── manuals/                 # 厂家协议手册
+└── step_position/               # 上位机轨迹源（`tools/up_walk_control_V1.py` 读取）
+    ├── step_make.xlsx           #   标准格式：Time (s) + L1_J1 … L4_J4
+    └── step.xlsx                #   旧格式（已不再被脚本接受）
 ```
 
 核心实现编译为静态库 `taihu_core`，示例与工具统一链接。
@@ -566,9 +610,13 @@ TaiHu_motor_control/
 实现类：
 - [`SocketCanInterface`](include/taihu/socket_can.h)（默认，Linux 原生 SocketCAN，即鲲弘 KH-UCANFDX6-Mini）
 
-### [`JointModule`](include/taihu/joint_module.h:22)（关节模组控制）
+### [`MotorController`](Motorctl_CAN/motor_controller.h)（电机控制）
 
-构造：`JointModule(CanInterface& can, uint32_t tx_id = 1, uint32_t rx_id = 1)`
+构造：`MotorController(CanInterface& can, uint32_t tx_id = 1, uint32_t rx_id = 1)`
+
+> 本类统一了位置 / 速度 / 电流 / MIT(PT) 四种控制模式。MIT 模式另提供
+> `loadTrajectory()`、`runMitTrajectory()` 与预设配置 `MotorController::Config::pJoint()` /
+> `yJoint()`，详见 [单电机 MIT 控制](#单电机-mitpt-八字节控制)。
 
 **基本控制**
 
@@ -744,32 +792,13 @@ sudo ./build/kcanctl fd can0 1000000 2000000  # 以 CAN FD 模式打开
 
 ## 示例程序
 
-### `taihu_singleleg_step`（单腿步态，四电机）
-
-```bash
-./build/taihu_singleleg_step
-```
-
-四个电机（ID=1、4 减速比 101；ID=2、3 减速比 81）按 **6 阶段单腿步态**运动，每阶段 `kStepSec`（默认 10s，总时长 60s）：
-
-| 阶段 | 动作 |
-|------|------|
-| 0 | 四电机回零并保持不动 |
-| 1 | ID1/4 不动；ID2 转 -180°，ID3 转 +360° |
-| 2 | ID2/3/4 不动；ID1 往复 0° → 60° → -60° → 0° |
-| 3 | ID1/4 不动；ID2/3 按与阶段 1 相反方向回零 |
-| 4 | ID1/2/3 不动；ID4 往复 0° → 90° → -90° → 0° |
-| 5 | 四电机回零并保持不动 |
-
-往复阶段在阶段内均分为 3 个子段（关键帧 0°/峰值/谷值/0°），相邻关键帧之间用**五次多项式**插值保证位置/速度/加速度连续、轨迹平滑。配置见 [`examples/taihu_singleleg_step.cpp`](examples/taihu_singleleg_step.cpp:44)。
-
 ### `taihu_singleleg_step_xCAN`（多 CAN 总线单腿步态同步控制）
 
 ```bash
 ./build/taihu_singleleg_step_xCAN
 ```
 
-在 `taihu_singleleg_step` 基础上扩展为**多总线 + 多步**版本：
+多总线 + 多步版本（每总线一条腿）：
 
 - **步态定义**：一步 = 3 个阶段（一步首尾姿态重合，多步之间衔接连续）：
 
@@ -790,22 +819,12 @@ sudo ./build/kcanctl fd can0 1000000 2000000  # 以 CAN FD 模式打开
   > 为什么快节奏要用纯 PD：五次多项式在 T 秒内走完 Δ 角度，峰值速度为 $1.875\Delta/T$、峰值加速度为 $5.77\Delta/T^2$。Δ=180°、T=1.0 s 时约 5.9 rad/s / 18 rad/s²（折算到减速比 81 的电机端约 4500 rpm），电机会进入速度/电流饱和而严重滞后；但定时模式只看时钟，到点就切阶段，于是出现"轨迹没走完就进下一阶段"。纯 PD 把推进依据从**时钟**换成**实测到位**，从根上消除这种参考跳变。代价是阶跃瞬间位置误差最大、转矩指令一步拉满（电流冲击/可能过冲），若实机上太猛可把 `kPdRampSec` 从 0 改成 0.1~0.2 s，参考会在该时间内线性爬到终点（仍只靠 PD 跟随）。
 
 - **运行时交互输入**：步数 N（1~1000，默认 1）、CAN 总线数量（1~6）；每条总线输入接口名（可输入 `can0` 或通道号 `0`，自动补全为 `canN`，默认 can0、can1、…）；
-- **节奏参数**：由源码开头的 [`kPhaseSec`](examples/taihu_singleleg_step_xCAN.cpp) 单一变量控制（默认 3.0 s）——定时模式下即每阶段实际时长；纯 PD 模式下为**每阶段最短停留时间**（保证阶段 0 的零位保持不被塌缩），实际时长 = `max(kPhaseSec, 到位所需时间)`；
+- **节奏参数**：由源码开头的 [`kPhaseSec`](tests/taihu_singleleg_step_xCAN.cpp) 单一变量控制（默认 3.0 s）——定时模式下即每阶段实际时长；纯 PD 模式下为**每阶段最短停留时间**（保证阶段 0 的零位保持不被塌缩），实际时长 = `max(kPhaseSec, 到位所需时间)`；
 - 每条总线挂**一条腿**（电机 ID 1~4，减速比 101/81/81/101），每条总线由独立线程组控制（发送/接收/记录各一个线程）：发送线程按 `kLoopPeriodMs`=5 ms 下发目标位置，接收线程按 100 ms 采样状态入队并负责到位判定，记录线程写 CSV。所有总线先完成准备（清错、设增益、开日志），再由主线程设定**统一起跑时刻**（就绪后 +300ms）对齐线程启动；
-- 日志按总线分文件：`record/motor_log_<接口名>.csv`（如 `record/motor_log_can0.csv`），绘图时作为输入传给 `tools/plot_motor_log.py`（文件名含 `_can` 会自动按本 demo 的步态模型画目标轨迹；走了多步时用 `--num-steps N` 指定，见[绘制曲线图](#绘制曲线图)）。**注意**：纯 PD 模式下每阶段实际时长是自适应的，绘图脚本用的是固定 `--phase-sec` 的名义时间轴，画出的目标曲线与实测会有相位差；要严格对拍请用定时模式。
+- 日志按总线分文件：`Data_logger/logs/motor/motor_log_<接口名>.csv`（如 `motor_log_can0.csv`），绘图时作为输入传给 `Draw/plot_motor_log.py`（文件名含 `_can` 会自动按本 demo 的步态模型画目标轨迹；走了多步时用 `--num-steps N` 指定，见[绘制曲线图](#绘制曲线图)）。**注意**：纯 PD 模式下每阶段实际时长是自适应的，绘图脚本用的是固定 `--phase-sec` 的名义时间轴，画出的目标曲线与实测会有相位差；要严格对拍请用定时模式。
 
 
 典型场景：can0、can1 各接一条四电机腿，两腿严格同步连走 N 步。
-
-### `taihu_single_motorctl`（单电机交互式控制）
-
-```bash
-./build/taihu_single_motorctl
-```
-
-交互式输入电机 CAN ID、减速比，然后选择模式：
-- **1 位置控制**：再输入目标角度（度）与完成时间（秒），用五次多项式轨迹在指定时间内平滑到达目标角度；
-- **2 正弦轨迹测试**：电机做正弦运动。
 
 ### `taihu_single_motorctl_xCAN`（多 CAN 总线电机同步控制）
 
@@ -813,12 +832,12 @@ sudo ./build/kcanctl fd can0 1000000 2000000  # 以 CAN FD 模式打开
 ./build/taihu_single_motorctl_xCAN
 ```
 
-在 `taihu_single_motorctl` 基础上扩展为**多总线版本**：
+多总线版本（每总线一线程、时序对齐）：
 
 - 交互输入 CAN 总线数量（1~6）；每条总线输入接口名（可输入 `can0` 或通道号 `0`，自动补全为 `canN`）、电机数量、各电机 CAN ID 与减速比；
-- 每条总线由**独立线程**控制，单电机控制方法与 `taihu_single_motorctl` 完全一致；
+- 每条总线由**独立线程**控制，单电机控制方法与该程序的位置/正弦模式完全一致；
 - 所有线程先完成准备（清错、设增益、读起始位置），再由主线程设定**统一起跑时刻**（就绪后 +300ms），各线程自旋等待到该时刻后**同时开始发指令**，保证跨总线时序对齐；
-- 控制模式与 `taihu_single_motorctl` 相同：1 位置控制（五次多项式轨迹，所有电机相同目标角度与时长）／2 正弦轨迹测试。
+- 控制模式：1 位置控制（五次多项式轨迹，所有电机相同目标角度与时长）／2 正弦轨迹测试。
 
 典型场景：can0、can1 各接一台电机，两电机严格同步转动同一角度。
 
@@ -872,7 +891,7 @@ sudo ./build/kcanctl fd can0 1000000 2000000  # 以 CAN FD 模式打开
 - **evdev 后端**（首选）：直接读 `/dev/input/event*`，能拿到真实的按下/松开事件，松手立即停止。需要当前用户在 `input` 组：`sudo usermod -aG input $USER` 后**注销重登**生效；
 - **终端 raw 模式**（回退，普通用户默认）：终端收不到「松开」事件，改用**按键自动重复**推断按住状态——按住方向键时终端持续发重复码维持转动，松手后约 150~200ms 内判定停止。功能完全相同，只是停机有轻微延迟。
 
-**安全参数**（在 [examples/taihu_keyboardctl.cpp](examples/taihu_keyboardctl.cpp:1) 文件开头调整）：
+**安全参数**（在 [tests/taihu_keyboardctl.cpp](tests/taihu_keyboardctl.cpp:1) 文件开头调整）：
 
 - `kApplyVelocityGains=false`：默认使用电机出厂速度环 PID，不额外下发增益（改为 `true` 可下发 `kVelocityKp/Ki/Kd`）；
 - `kBrakeOnRelease=false`：松手只把目标速度置 0、保持使能（不抱闸），避免频繁抱闸的机械冲击；改为 `true` 则松手立即 `0x02` 去使能抱闸；
@@ -880,75 +899,10 @@ sudo ./build/kcanctl fd can0 1000000 2000000  # 以 CAN FD 模式打开
 
 > 建议首次使用时把腿**悬空**或减小负载，从低转速（如 5 rpm）试起。
 
-### `taihu_keyboardctl_ui`（图形界面版：单腿四电机控制面板）
-
-```bash
-./launch_ui.sh          # VS Code（snap 版）终端里用这个
-./build/taihu_keyboardctl_ui   # 外部系统终端可直接运行
-```
-
-`taihu_keyboardctl` 的 **Qt5 图形界面版本**，功能与命令行版一一对应：
-
-| 命令行版 | 图形界面版 |
-|----------|-----------|
-| 启动输入 CAN 接口 | 顶部「连接」区下拉框（自动枚举 `can*`，未 up 的接口会给出提示）+ 连接按钮 |
-| `Ctrl+V` 改转速 | 「转速设定」数字框 + 滑块 + 快捷预设按钮（1/5/10/30/50/100/200 rpm） |
-| `Ctrl+1`~`4` 切电机 | 「电机选择」四个单选按钮（含减速比显示），或快捷键 `Ctrl+1`~`4` |
-| `↑`/`↓` 按住转动松手即停 | 「▲ 逆时针 / ▼ 顺时针」大按钮**按住转动**，或方向键 `↑`/`↓` |
-| `Ctrl+P` 查看电机信息 | 右侧「当前电机状态」面板：电压/电流/位置/速度/错误位，自动周期刷新 |
-| `q`/`Ctrl+C` 退出 | 关闭窗口 / Esc 急停 / 「■ 急停」按钮 |
-
-**线程模型**：所有 CAN 收发集中在独立的 `MotorWorker` 线程（10ms 心跳定时器），UI 线程绝不直接碰总线——运动命令（转速/电机/方向）通过原子变量传递，按下/松手在 10ms 内生效；状态快照经 Qt 信号回传。转动期间默认暂停状态读取（可勾选打开），保证心跳与松手即停的响应稳定。
-
-**安全设计（多重兜底）**：
-
-1. 按钮 `released()` / 键盘 keyRelease → 方向立即置 0；
-2. 看门狗定时器（80ms）：丢失 released 事件时按 `qApp->mouseButtons()` 强制停机；
-3. **窗口失焦自动停机**（防止用户切走窗口却还按着鼠标）；
-4. 急停按钮 / Esc / Ctrl+C → 全部电机速度置 0 并发 `0x02` 抱闸；
-5. 关闭窗口 → 全部电机停止并抱闸后线程安全退出；
-6. 转速上限 200 rpm，任何确认弹窗弹出前先停止运动。
-
-**snap 版 VS Code 注意**：其终端注入的环境变量会让 Qt 误加载 `/snap/core20` 里的旧 `libpthread` 而报 `symbol lookup error`。请用 [`launch_ui.sh`](launch_ui.sh:1) 启动（自动清理环境），或在外部系统终端直接运行 `./build/taihu_keyboardctl_ui`。
-
-> 构建需要 Qt5 Widgets（`sudo apt install qtbase5-dev`）。未安装时 CMake 自动跳过该目标，不影响其它程序构建。
-
-### `taihu_pd_leg`（单腿四关节纯 PD 位置模式）
-
-```bash
-sudo ./build/kcanctl up can0 1000000   # 外部终端先开通道
-./build/taihu_pd_leg                   # 默认 can0，可传参指定 canN
-```
-
-面向单腿 4 关节（ID 1~4，关节端减速比 101/162/162/101，与 `walk_control_V1` 构型一致）的**纯 PD 位置伺服** demo：电机内部位置环 KP=4000 / KD=60（启动时下发），上位机以 **200Hz** 周期流式发送目标角（`0x1E`），不含重力前馈——悬空时存在重力下垂稳态误差，属预期现象。
-
-| 命令 | 功能 |
-|------|------|
-| `hold` | 姿态保持：捕获当前实测姿态为目标，解抱闸进入 PD 伺服（验证刚度与下垂） |
-| `goto a b c d [s]` | 交互目标姿态：五次多项式平滑过渡到 4 个关节目标角（度），时长 s 默认 2.0s，到位后自动转保持 |
-| `pos` | 打印当前关节角 / 目标角 / 电流 |
-| `gains kp kd` | 运行时调整电机位置环 KP/KD |
-| `mon on\|off` | 1Hz 状态行滚动打印开关 |
-| `estop` | 急停：全部电机 `0x02` 抱闸并退出伺服 |
-| `help` / `quit`（`q`） | 帮助 / 退出（退出自动抱闸，Ctrl+C 同样抱闸） |
-
-**安全保护**（常量集中在 [examples/taihu_pd_leg.cpp](examples/taihu_pd_leg.cpp:1) 文件头）：
-
-- 目标角下发前钳位到软限位（J1 ±120°、J2 ±120°、J3 −60°~+180°、J4 ±90°；电机端等效 J1 ±120°、J2 ±240°、J3 −120°~+360°）；
-- 实测角越限 +3° 立即急停；电流 >8A 持续 0.5s 急停、>5A 告警；
-- 错误位 0.5s 巡检非零急停；连续 20 次读反馈失败（掉线/总线异常）急停；
-- 任何退出路径（quit / Ctrl+C / 保护触发）统一 `0x02` 抱闸。
-
-**日志**：`record/pd_leg_log.csv`（100ms 采样，关节端 rad + mA；注意 `plot_motor_log.py` 的步态叠加模型不适用于本 demo，仅用于查看曲线）。
-
-> 建议首次使用时把腿**悬空**：先 `hold` 观察保持刚度，再 `goto 0 30 60 0 3` 等小角度指令验证平滑过渡。
-
----
-
 ## walk_control_V1 使用指南
 
 > 四腿机器人**关节级命令控制** demo 的完整使用手册：上位机给出「哪条腿 · 哪个关节 · 什么方向 · 转多少度 · 用多久」的语义命令，程序自动完成 限位检查 → 五次多项式平滑轨迹 → 5ms 周期下发 → 到位确认。
-> 源码：[`examples/walk_control_V1.cpp`](examples/walk_control_V1.cpp)（构型、限位、增益等常量集中在文件头部）。速览见[示例程序](#示例程序)一章。
+> 源码：[`tests/walk_control_V1.cpp`](tests/walk_control_V1.cpp)（构型、限位、增益等常量集中在文件头部）。速览见[示例程序](#示例程序)一章。
 
 ### 1. 前置条件
 
@@ -1341,7 +1295,7 @@ python3 tools/convert_yppy_to_step_make.py --src <源文件> --dst <输出文件
 2. **单位统一**：只读 `Angles_rad` 表；`Angles_deg` 表会被拒绝（当成 rad 用会放大 57 倍）。
 3. **J1 限位饱和裁剪**：超出 ±120° 的点削平到 ±120°（源轨迹 Y1 峰值到 ±139.19°，不裁剪的话下位机会逐帧丢弃/钳位，J1 在 t≈11s 后一直卡在限位上）。裁剪点数会逐列打印，例如 `L1_J1 498 点`。
 
-> ⚠️ 裁剪后 J1 会**贴身贴在 ±120° 限位上**相当一部分时间——这是为了让轨迹能跑起来的折中方案，姿态与原设计不同。如果机械真的允许更大偏航，应改 `examples/walk_control_V1.cpp` 的 `kJointLimitDeg[0]`、`tools/up_walk_control_V1.py` 的 `JOINT_LIMIT_DEG[1]`、`3588_control/lower_control.cpp` 与本脚本四处（目前已统一为 ±120°）。
+> ⚠️ 裁剪后 J1 会**贴身贴在 ±120° 限位上**相当一部分时间——这是为了让轨迹能跑起来的折中方案，姿态与原设计不同。如果机械真的允许更大偏航，应改 `tests/walk_control_V1.cpp` 的 `kJointLimitDeg[0]`、`tools/up_walk_control_V1.py` 的 `JOINT_LIMIT_DEG[1]`、`3588_control/lower_control.cpp` 与本脚本四处（目前已统一为 ±120°）。
 
 ### 6. 四阶段运行流程
 
@@ -1435,7 +1389,7 @@ ip -details link show can4 | grep 'can state'   # 期望 ERROR-ACTIVE
 
 ## 日志与绘图
 
-运行示例时，会把各电机的状态（时间戳、位置、速度、电流、电压、错误）以 CSV 写入 [`record/motor_log.csv`](record/motor_log.csv:1)（覆盖模式，不入库）。多总线示例（`taihu_singleleg_step_xCAN`）按总线分文件：`record/motor_log_<接口名>.csv`。
+运行示例时，会把各电机的状态（时间戳、位置、速度、电流、电压、错误）以 CSV 写入 `Data_logger/logs/motor/motor_log.csv`（固定文件名、覆盖模式，不入库）。多总线示例（`taihu_singleleg_step_xCAN`）按总线分文件：`Data_logger/logs/motor/motor_log_<接口名>.csv`。
 
 ### 采样周期
 
@@ -1449,9 +1403,18 @@ ip -details link show can4 | grep 'can state'   # 期望 ERROR-ACTIVE
 ### 绘制曲线图
 
 ```bash
-python3 tools/plot_motor_log.py                    # 默认读 record/motor_log.csv，输出到 record/
-python3 tools/plot_motor_log.py record/motor_log.csv -o record
-python3 tools/plot_motor_log.py record/motor_log_can0.csv --num-steps 3   # xCAN 日志，运行时走了 3 步
+# 默认读 Data_logger/logs/motor/motor_log.csv，输出到 Draw/pic/
+python3 Draw/plot_motor_log.py
+# 显式指定日志与输出目录
+python3 Draw/plot_motor_log.py Data_logger/2025-11-17/motor_log.csv -o Draw/pic
+# xCAN 日志，运行时走了 3 步；也可用 --date 指定日期子目录
+python3 Draw/plot_motor_log.py --date 2025-11-17 --num-steps 3
+python3 Draw/plot_motor_log.py Data_logger/2025-11-17/motor_log_can0.csv --num-steps 3
+
+# MIT / PT 轨迹对比模式（固定日志，默认自动叠加轨迹）
+python3 Draw/plot_motor_log.py --kind mit
+python3 Draw/plot_motor_log.py Data_logger/measurements/mit_log.csv \
+    Data_logger/simulation/sim_log.csv --labels kp=300,kp=500
 ```
 
 依赖 `python3 + matplotlib`。生成 4 张图（横轴均为时间，不同电机 ID 用不同颜色区分）：
@@ -1461,19 +1424,25 @@ python3 tools/plot_motor_log.py record/motor_log_can0.csv --num-steps 3   # xCAN
 - `current.png`：电流曲线（含四电机**瞬时电流之和**曲线）
 - `error.png`：错误状态曲线
 
-位置图的目标轨迹支持两种步态模型（[`tools/plot_motor_log.py`](tools/plot_motor_log.py:47)）：
+位置图的目标轨迹支持两种步态模型（[`Draw/plot_motor_log.py`](Draw/plot_motor_log.py:47)）：
 
 | 模型 | 复现自 | 轨迹 | 默认阶段时长 |
 |------|--------|------|------------|
-| `singleleg` | `examples/taihu_singleleg_step.cpp` | 6 阶段单腿步态（与 `kStepSec` 对应） | 10 s |
-| `xcan` | `examples/taihu_singleleg_step_xCAN.cpp` | 一步 3 阶段（零位保持 / ID2,3 0°→+180° / +180°→0°）重复 N 步（与 `kPhaseSec`、运行时 N 对应） | 1 s（cpp 中 `kPhaseSec`；默认「到位即切换」模式下实际阶段 ≥ 1 s，必要时用 `--phase-sec`/`--total-sec` 覆盖） |
+| `singleleg` | 已删除的旧 demo（模型仍保留，可对拍历史日志） | 6 阶段单腿步态 | 10 s |
+| `xcan` | `tests/taihu_singleleg_step_xCAN.cpp` | 一步 3 阶段（零位保持 / ID2,3 0°→+180° / +180°→0°）重复 N 步（与 `kPhaseSec`、运行时 N 对应） | 1 s（cpp 中 `kPhaseSec`；默认「到位即切换」模式下实际阶段 ≥ 1 s，必要时用 `--phase-sec`/`--total-sec` 覆盖） |
 
 相关命令行参数：
 
 - `--gait {auto,singleleg,xcan}`：步态模型，默认 `auto`（文件名含 `_can` → xcan，否则 singleleg）；
 - `--num-steps N`：xcan 步数 N，须与运行时输入一致（默认 1）；
 - `--phase-sec 秒`：每阶段时长，改了 cpp 的 `kStepSec`/`kPhaseSec` 后同步传入；
-- `--total-sec 秒`：直接指定总时长（优先于阶段时长×阶段数）。
+- `--total-sec 秒`：直接指定总时长（优先于阶段时长×阶段数）；
+- `--kind {auto,foot,mit}`：日志类型，默认 `auto`（输入文件含 MIT 测量列 → mit；不带输入文件时优先 mit，无 MIT 日志才回退 foot）；
+- `-o/--output-dir DIR`：图片输出目录，默认 `Draw/pic/`；
+- `--labels A,B,C` / `--trajectory FILE`：MIT 模式下自定义曲线标签、叠加指令轨迹 CSV（缺省自动叠加 `Data_logger/trajectories/trajectory.csv`）。
+
+MIT 模式生成 4 张图：`mit_position.png` / `mit_velocity.png` / `mit_torque.png` / `mit_current.png`，
+实线为实测（`actual_*`）、同色虚线为指令（`command_*`）、黑色点线为轨迹文件（若提供）。
 
 ---
 
@@ -1526,47 +1495,6 @@ python3 tools/plot_motor_log.py record/motor_log_can0.csv --num-steps 3   # xCAN
 
 ---
 
-## ROS2 集成
-
-ROS2 Jazzy 功能包位于 `ros2_ws/src/taihu_ros2/`，**直接编译仓库根目录源码**（不复制代码，`taihu_core` 单一事实来源）。话题/服务/参数速查表与常见问题见 `ros2_ws/src/taihu_ros2/README.md`。
-
-### 节点架构
-
-| 节点 | 职责 |
-|------|------|
-| `taihu_motor_node` | 一条 CAN 总线 = 一条腿。独立 200Hz 控制线程（不占 ROS 执行器），`0x41` 三合一读电流/速度/位置，200Hz 发布 `sensor_msgs/JointState`；`~/enable` 前不下发任何指令（安全联锁），`~/stop` 或退出即抱闸 |
-| `taihu_gait_node` | 复用终端 demo 步态（3 阶段 × 五次多项式插值），发 `command_position` 给电机节点；`pause_after_swing=true` 时每步正摆后暂停，等 `~/resume` 放行（对应原「回车放行」） |
-
-### 使用流程
-
-```bash
-# 0. 外部终端打开 CAN（snap VS Code 不能 sudo）
-sudo ./build/kcanctl up can0 1000000
-
-# 1. 构建（仓库根目录下）
-cd ros2_ws && source /opt/ros/jazzy/setup.bash && colcon build --packages-select taihu_ros2
-
-# 2. 启动（每次开新终端都要 source）
-source install/setup.bash
-ros2 launch taihu_ros2 gait.launch.py can:=can0        # 可选 steps:=3 phase_sec:=3.0 pause:=false
-
-# 3. 另一终端（同样 source）：使能 → 跑步态 → 放行回摆
-ros2 service call /taihu_motor_node/enable std_srvs/srv/Trigger {}
-ros2 service call /taihu_gait_node/start_gait std_srvs/srv/Trigger {}
-ros2 service call /taihu_gait_node/resume std_srvs/srv/Trigger {}     # 正摆暂停时放行
-ros2 service call /taihu_gait_node/stop_gait std_srvs/srv/Trigger {}  # 停止步态
-ros2 service call /taihu_motor_node/stop std_srvs/srv/Trigger {}      # 紧急抱闸
-
-# 4. 观察
-ros2 topic echo /taihu_motor_node/joint_states
-ros2 topic echo /taihu_gait_node/gait_state
-```
-
-> ⚠️ 电机节点独占 CAN 接口：**不要同时运行终端 demo 和 ROS 节点**（两个进程抢同一 socket）。手动点动：`ros2 topic pub /taihu_motor_node/command_position sensor_msgs/msg/JointState "{position: [0.0, 0.5, 0.5, 0.0]}" -1`（先 `~/enable`）。
-> 扭矩传感器 ROS 集成：`ros2 launch taihu_ros2 gait.launch.py torque:=true` 发布 `~/torque` 话题（详见 ros2_ws/src/taihu_ros2/README.md）。
-
----
-
 ## 扭矩传感器（坤维 HIT-V2.0 协议）
 
 传感器与电机共用一条总线（can0，1Mbps），**完全独立、随时启停**：靠双向帧甄别互不干扰——传感器只认自己 Tx_ID（默认 `0x15`）的 7 字节帧，电机驱动只认电机 ID（1~4）的回复。不用传感器时总线零额外流量。
@@ -1591,19 +1519,9 @@ ros2 topic echo /taihu_gait_node/gait_state
 ./build/taihu_torque_sensor can0            # 可选第二、三参数：rx_id tx_id（默认 0x10 0x15）
 ```
 
-单键操作：`s` 开始 100Hz 连续输出 / `t` 停止 / `z` 零偏校准（100 样本）/ `w` 开关 CSV 日志（`record/torque_log.csv`）/ `q` 退出。运行时实时显示扭矩、原始值、桥压与采样率。
+单键操作：`s` 开始 100Hz 连续输出 / `t` 停止 / `z` 零偏校准（100 样本）/ `w` 开关 CSV 日志（`Data_logger/logs/torque/torque_log.csv`）/ `q` 退出。运行时实时显示扭矩、原始值、桥压与采样率。
 
-**与主控制程序的关系**：工具是独立进程，Linux 给每个 CAN raw socket 各投一份帧——终端 demo、ROS 节点、工具可同跑在各自进程里互不抢 socket；唯一约束是**别同时用两个"传感器客户端"**（工具 + ROS `torque:=true`），它们都会向传感器发 0x48 启动命令，会互相覆盖输出状态。
-
-### ROS2 集成（opt-in）
-
-```bash
-ros2 launch taihu_ros2 gait.launch.py torque:=true
-ros2 topic echo /taihu_motor_node/torque                    # std_msgs/Float64，单位 Nm
-ros2 service call /taihu_motor_node/torque_zero std_srvs/srv/Trigger {}   # 零偏校准
-```
-
-不设 `torque:=true` 时节点行为与之前完全一致（默认 `use_torque_sensor=false`）。
+**与主控制程序的关系**：工具是独立进程，Linux 给每个 CAN raw socket 各投一份帧——终端 demo 与工具可同跑在各自进程里互不抢 socket；唯一约束是**别同时用两个"传感器客户端"**（例如开两个终端 demo），它们都会向传感器发 0x48 启动命令，会互相覆盖输出状态。
 
 ---
 
@@ -1626,7 +1544,7 @@ ros2 service call /taihu_motor_node/torque_zero std_srvs/srv/Trigger {}   # 零�
 | 读位置 | R 款 `0x31`（返回 5 字节 `A2 A1 A0 S CRC`）；D 款操作类型 `00` 获取信息（返回 `S A0 A1 A2 CRC`） |
 | CRC-8 | 多项式 $x^8+x^7+x^4+x^2+x+1$（手册附 256 项查表） |
 | 设零位 | R 款 `0x31`/`0x30` 交替 ≥10 次；D 款操作 00/01 交替。**约 50ms 生效期内编码器不响应任何命令** |
-| 角度换算 | `angle = raw / 2^24 * 360`（度） |
+| 角度换算 | `angle = raw / 2^24 * 360`，再映射到 `(-180, 180]`（度） |
 
 状态字节 S：b7=错误（数据不可信）、b6=警告（数据仍有效）、b5~b0 状态位。
 
@@ -1661,7 +1579,7 @@ ros2 service call /taihu_motor_node/torque_zero std_srvs/srv/Trigger {}   # 零�
 
 1. **单台**接 USB 转 485（只接第一台），运行工具，按 `d` 改地址 → 输入 `5`；
 2. 断电，换**第二台**单接，运行工具，按 `d` → 输入 `6`；
-3. 两台并到同一对 A/B，运行工具指定地址列表（或 ROS 节点 `enc_addrs:="[5, 6]"`）即可区分。
+3. 两台并到同一对 A/B，运行工具指定地址列表即可区分。
 
 R 款两台**不能**共总线（无地址概念），需要两条独立总线/两个转接头。
 
@@ -1683,7 +1601,7 @@ R 款两台**不能**共总线（无地址概念），需要两条独立总线/�
 ./build/taihu_mpt_encoder /dev/ttyUSB0 2500000 5      # D 款已改地址 5
 ```
 
-单键操作：`z` 设零位 / `d` 改地址（D 款）/ `w` 开关 CSV 日志（`record/encoder_log.csv`）/ `q` 退出。实时显示角度、原始值、状态位、错误/警告、采样率。
+单键操作：`z` 设零位 / `d` 改地址（D 款）/ `w` 开关 CSV 日志（`Data_logger/logs/encoder/encoder_log.csv`）/ `q` 退出。实时显示角度、原始值、状态位、错误/警告、采样率。
 
 ### 把编码器接入 CAN 总线（taihu_encoder_can_bridge 网关）
 
@@ -1704,20 +1622,10 @@ MPT 编码器 ─RS485(2.5M)─ FT232H USB转485 ─┐
 
 | 帧 ID | 方向 | 长度 | 格式 |
 |---|---|---|---|
-| `0x20`（可参数化） | 网关→总线 | 8 | `[0]`=状态 S（b7 错误/b6 警告）；`[1..3]`=24 位原始值大端；`[4..7]`=角度 0.001° int32 大端 |
+| `0x20`（可参数化） | 网关→总线 | 8 | `[0]`=状态 S（b7 错误/b6 警告）；`[1..3]`=24 位原始值大端；`[4..7]`=角度 0.001°，int32 **补码**大端（-180000~180000 表示 -180°~+180°） |
 | `0x21`（可参数化） | 总线→网关 | ≥1 | `[0]=0x01` 触发设零位（`cansend can0 021#01`） |
 
 监听验证：`candump can0,020:7FF`（转动编码器看 `0x20` 帧变化）；第二台编码器再跑一个网关实例，用不同帧 ID（`... can0 200 0x28 0x29`）。网关也可订阅 `0x21` 命令帧远程设零位。与 `taihu_mpt_encoder` 查看工具不要同时读同一台编码器（两个主会重复发 0x31/0x64 争抢应答）。
-
-### ROS2 集成（独立节点）
-
-```bash
-ros2 run taihu_ros2 taihu_encoder_node --ros-args -p serial_port:=/dev/ttyUSB0 -p enc_addrs:="[5, 6]"
-ros2 topic echo /taihu_encoder_node/angle          # Float64MultiArray，单位度
-ros2 service call /taihu_encoder_node/zero std_srvs/srv/Trigger {}
-```
-
-话题/参数详见 `ros2_ws/src/taihu_ros2/README.md`。
 
 ---
 

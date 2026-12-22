@@ -1,0 +1,6 @@
+*** Target 'fingers_control' uses ARM-Compiler 'V6.23.0' which is not available.
+*** Please review the installed ARM Compiler Versions:
+   'Manage Project Items - Folders/Extensions' to manage ARM Compiler Versions.
+   'Options for Target - Target' to select an ARM Compiler Version for the target.
+*** Rebuild aborted.
+Build Time Elapsed:  00:00:00

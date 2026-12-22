@@ -3,7 +3,7 @@
 """
 @file    up_walk_control_V1.py
 @brief   上位机调试程序：读取 step_make.xlsx 的关节轨迹，以 10Hz 通过 CAN 发送给下位机
-         `examples/walk_control_V1`，由下位机拆分到 can0~can3 的 16 个电机执行。
+         `tests/walk_control_V1`，由下位机拆分到 can0~can3 的 16 个电机执行。
 
 轨迹文件格式（表头 L{腿}_J{关节}，单位 = 关节端 rad，正 = 逆时针 ccw）：
     Time (s) | L1_J1 L1_J2 L1_J3 L1_J4 | L2_J1 … | L3_J1 … | L4_J1 … L4_J4
@@ -63,7 +63,7 @@ import threading
 import time
 
 # =============================================================================
-# 协议常量（★ 必须与 examples/walk_control_V1.cpp 严格一致，改动需两边同步）
+# 协议常量（★ 必须与 tests/walk_control_V1.cpp 严格一致，改动需两边同步）
 # =============================================================================
 
 ANGLE_SCALE = 10000.0        # int32 定点标度：协议值 = 关节端角(rad) × 10000

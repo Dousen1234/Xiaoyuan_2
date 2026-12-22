@@ -22,6 +22,12 @@ bool SocketCanInterface::open(const char* device, int bitrate) {
     sock_ = ::socket(PF_CAN, SOCK_RAW, CAN_RAW);
     if (sock_ < 0) return false;
 
+    // 控制程序只应处理电机反馈，不能把自己发出的控制帧当成反馈帧。
+    // 关闭 SocketCAN 自发自收；这也避免同 ID 的 8 字节 MIT 指令被误解析。
+    const int recv_own = 0;
+    (void)::setsockopt(sock_, SOL_CAN_RAW, CAN_RAW_RECV_OWN_MSGS,
+                       &recv_own, sizeof(recv_own));
+
     struct ifreq ifr;
     std::memset(&ifr, 0, sizeof(ifr));
     std::strncpy(ifr.ifr_name, device, IFNAMSIZ - 1);

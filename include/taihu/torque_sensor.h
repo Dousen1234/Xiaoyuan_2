@@ -32,7 +32,7 @@ namespace taihu {
  * 作零偏（本类提供 startZeroCalib(n) 自动完成）。
  *
  * @note 该类与电机控制完全独立：内部只甄别 Tx_ID 的 7 字节数据帧，
- *       总线上其它节点（电机 1~4 等）的帧一律忽略；同样，JointModule
+ *       总线上其它节点（电机 1~4 等）的帧一律忽略；同样，MotorController
  *       的帧甄别也会忽略本传感器的帧。可与任意主控制程序共用一条 CAN 总线。
  */
 class TorqueSensor {

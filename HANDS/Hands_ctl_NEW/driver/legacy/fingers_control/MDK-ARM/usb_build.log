@@ -1,0 +1,196 @@
+*** Using Compiler 'V6.24', folder: 'D:\Program Files\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'fingers_control'
+../Core/Src/gpio.c(22): warning: In file included from...../Core/Inc\gpio.h(29): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling gpio.c...
+../USB_Device/App/usb_device.c(1): warning: In file included from...../USB_Device/App\usb_device.h(8): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usb_device.c...
+../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c(20): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Core/Inc\usbd_core.h(28): warning: In file included from...../USB_Device/Target\usbd_conf.h(33): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_core.c...
+../USB_Device/Target/usbd_conf.c(22): warning: In file included from...../Drivers/CMSIS/Device/ST/STM32H7xx/Include\stm32h7xx.h(282): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_conf.c...
+../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c(20): error: 'usbd_ioreq.h' file not found
+   20 | #include "usbd_ioreq.h"
+      |          ^~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_ioreq.c...
+../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c(59): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc\usbd_cdc.h(28): error: 'usbd_ioreq.h' file not found
+   28 | #include  "usbd_ioreq.h"
+      |           ^~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_cdc.c...
+../USB_Device/App/usbd_cdc_if.c(1): warning: In file included from...../USB_Device/App\usbd_cdc_if.h(8): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc\usbd_cdc.h(28): error: 'usbd_ioreq.h' file not found
+   28 | #include  "usbd_ioreq.h"
+      |           ^~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_cdc_if.c...
+../Core/Src/stm32h7xx_hal_msp.c(22): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_msp.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c(82): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_cortex.c...
+../Core/Src/stm32h7xx_it.c(21): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_it.c...
+../USB_Device/App/usbd_desc.c(22): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Core/Inc\usbd_core.h(28): warning: In file included from...../USB_Device/Target\usbd_conf.h(33): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_desc.c...
+../Core/Src/usart.c(21): warning: In file included from...../Core/Inc\usart.h(29): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usart.c...
+../Core/Src/tim.c(21): warning: In file included from...../Core/Inc\tim.h(29): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling tim.c...
+../Core/Src/main.c(20): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling main.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c(23): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_rcc_ex.c...
+../Application/Src/motor_control.c(6): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling motor_control.c...
+../Application/Src/console.c(10): warning: In file included from...../Core/Inc\usart.h(29): warning: In file included from...../Core/Inc\main.h(30): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling console.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c(87): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_flash.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c(85): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_flash_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c(67): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_rcc.c...
+../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c(20): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Core/Inc\usbd_ctlreq.h(28): warning: In file included from...../Middlewares/ST/STM32_USB_Device_Library/Core/Inc\usbd_def.h(28): warning: In file included from...../USB_Device/Target\usbd_conf.h(33): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling usbd_ctlreq.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c(107): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_gpio.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c(88): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_hsem.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c(51): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_dma_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c(95): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_dma.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c(150): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_mdma.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c(146): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_pwr.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c(153): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_pwr_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c(51): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_i2c_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c(36): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c(120): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_exti.c...
+armclang: error: no such file or directory: '../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd.c'
+armclang: error: no input files
+compiling stm32h7xx_hal_pcd.c...
+armclang: error: no such file or directory: '../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c'
+armclang: error: no input files
+compiling stm32h7xx_hal_pcd_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c(82): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_tim_ex.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c(323): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_i2c.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c(187): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_tim.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c(162): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_uart.c...
+../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c(44): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling stm32h7xx_hal_uart_ex.c...
+../Core/Src/system_stm32h7xx.c(47): warning: In file included from...../Drivers/CMSIS/Device/ST/STM32H7xx/Include\stm32h7xx.h(282): warning: In file included from...../Drivers/STM32H7xx_HAL_Driver/Inc\stm32h7xx_hal.h(29): warning: In file included from...../Core/Inc\stm32h7xx_hal_conf.h(487): error: 'stm32h7xx_hal_pcd.h' file not found
+  487 |  #include "stm32h7xx_hal_pcd.h"
+      |           ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+compiling system_stm32h7xx.c...
+"fingers_control\fingers_control.axf" - 41 Error(s), 0 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:02

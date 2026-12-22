@@ -523,7 +523,7 @@ story += [
     P("协议角度一律为<b>关节端</b>绝对角（弧度）。下位机内部换算："),
     code([
         "电机输出端角 = 关节角(rad) × kMotorRadPerJointRad × kJointDirSign",
-        "编码器 cnt  = 电机输出端角 / 2π × 262144 × 减速比（由 JointModule 完成）",
+        "编码器 cnt  = 电机输出端角 / 2π × 262144 × 减速比（由 MotorController 完成）",
         "  J1（Y 直驱）     ：×1     J2（P 锥齿轮1:2）：×2",
         "  J3（P 锥齿轮1:2）：×2     J4（Y 直驱）     ：×1",
         "  方向符号：kJointDirSign = {+1, +1, +1, +1}（正角=逆时针）",
@@ -1095,7 +1095,7 @@ story += [
         "#   → 启动时自动使能（解抱闸），终端打印：",
         "#     [腿1][使能] 抱闸已解除（4/4 电机应答），当前姿态已作为保持目标",
         "",
-        "# 2'. 脚本化启动（跳过交互提问，便于 systemd / ROS2 launch）",
+        "# 2'. 脚本化启动（跳过交互提问，便于 systemd / 脚本）",
         "./build/walk_control_V1 --legs all --host can4      # 等价于交互全选",
         "./build/walk_control_V1 --legs 1 --host can4        # 只启用腿1",
         "./build/walk_control_V1 --legs 1 --no-host          # 仅键盘命令",

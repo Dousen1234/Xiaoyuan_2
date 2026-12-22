@@ -6,7 +6,7 @@
 #include <string>
 
 #include "taihu/can_interface.h"
-#include "taihu/joint_module.h"
+#include "Motorctl_CAN/motor_controller.h"
 
 namespace taihu {
 
@@ -25,15 +25,15 @@ struct MotorConfig {
 };
 
 /**
- * @brief 初始化电机：根据配置创建并配置一个 JointModule。
+ * @brief 初始化电机：根据配置创建并配置一个 MotorController。
  *
  * 依据 MotorConfig 设置减速比与位置环增益，返回可用的电机对象。
  *
  * @param can CAN 接口实例
  * @param cfg 电机参数配置
- * @return 配置完成的 JointModule（unique_ptr 便于放入容器统一管理）
+ * @return 配置完成的 MotorController（unique_ptr 便于放入容器统一管理）
  */
-std::unique_ptr<JointModule> initMotor(CanInterface& can, const MotorConfig& cfg);
+std::unique_ptr<MotorController> initMotor(CanInterface& can, const MotorConfig& cfg);
 
 /**
  * @brief 电机运行状态快照，汇总 ID/位置/转速/电流/电压/错误。

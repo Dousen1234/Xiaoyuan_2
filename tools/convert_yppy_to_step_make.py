@@ -26,7 +26,7 @@ step_make 格式（step_make_V2.xlsx）。
    关节序：Y1→J1、P2→J2、P3→J3、Y4→J4。
 
 2) J1 限幅：源轨迹的 Y1（髋偏航）峰值到 ±139°，而本机 J1 是直驱、软件限位
-   ±120°（见 examples/walk_control_V1.cpp 的 kJointLimitDeg）。下位机对越限帧
+   ±120°（见 tests/walk_control_V1.cpp 的 kJointLimitDeg）。下位机对越限帧
    逐帧丢弃，不裁剪的话 J1 会在 t≈11 s 后一直卡在限位附近。这里按用户确认的
    方案**饱和裁剪**到 ±120°（超出的采样点削平在限位上，位置不变、时间不改）。
 
@@ -44,7 +44,7 @@ except ImportError:
     sys.exit("缺少 openpyxl，请先安装：pip3 install --user --break-system-packages openpyxl")
 
 # ---------------------------------------------------------------------------
-# 常量：与 examples/walk_control_V1.cpp / tools/up_walk_control_V1.py 保持一致
+# 常量：与 tests/walk_control_V1.cpp / tools/up_walk_control_V1.py 保持一致
 # ---------------------------------------------------------------------------
 
 #: 源文件前缀 → 下位机腿号（按现场接线：LF→L1、RF→L2、LR→L3、RR→L4）
