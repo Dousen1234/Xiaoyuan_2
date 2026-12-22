@@ -1,0 +1,147 @@
+{"event": "session", "utc": "2026-10-21T11:23:41.583445+00:00", "arguments": {"interface": "cxcanfd", "channel": "0", "bitrate": 1000000, "dll": "C:\\Users\\admin\\Downloads\\创芯科技_CANFD分析仪(Linux版)资料20260818(固件V2.11以上)\\二次开发库V1.23\\x64\\ControlCANFD.dll", "device_index": 0, "log": "E:\\霄元\\二期\\软件\\claws_control_1\\logs\\claw_20261021_192341_363_e939b495.jsonl", "claw_group": 1, "command": "params", "param_action": "show"}}
+{"t_s": 0.0, "direction": "tx", "id": 384, "extended": false, "data": "01910c0d00000028"}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e0", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 224}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 386, "extended": false, "data": "010003800000ff00", "feedback": {"sequence": 0, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e1", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 225}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e2", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 226}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 128, "extended": false, "data": "010003800000ff00", "feedback": {"sequence": 0, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 388, "extended": false, "data": "01910d0001000082"}
+{"t_s": 0.014999999999417923, "direction": "tx", "id": 384, "extended": false, "data": "01920c010000012d"}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 386, "extended": false, "data": "0191038000000000", "feedback": {"sequence": 145, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 388, "extended": false, "data": "01920101780000dc"}
+{"t_s": 0.014999999999417923, "direction": "tx", "id": 384, "extended": false, "data": "01930c02000001d1"}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 386, "extended": false, "data": "0192038000000000", "feedback": {"sequence": 146, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 388, "extended": false, "data": "0193020100000060"}
+{"t_s": 0.014999999999417923, "direction": "tx", "id": 384, "extended": false, "data": "01940c0300000183"}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 386, "extended": false, "data": "0193038000000000", "feedback": {"sequence": 147, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 388, "extended": false, "data": "01940301000000c5"}
+{"t_s": 0.014999999999417923, "direction": "tx", "id": 384, "extended": false, "data": "01950c0400000131"}
+{"t_s": 0.014999999999417923, "direction": "rx", "id": 386, "extended": false, "data": "0194038000000000", "feedback": {"sequence": 148, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e3", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 227}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "0195040196000055"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "01960c0500000166"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "0195038000000000", "feedback": {"sequence": 149, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "019605016400007e"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "01970c060000019a"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "0196038000000000", "feedback": {"sequence": 150, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "0197060164000086"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "01980c07000001c2"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "0197038000000000", "feedback": {"sequence": 151, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "0198070164000029"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "01990c11000001c8"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "0198038000000000", "feedback": {"sequence": 152, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "01991101840300a4"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "019a0c12000001b8"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "0199038000000000", "feedback": {"sequence": 153, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 388, "extended": false, "data": "019a1201b60300fb"}
+{"t_s": 0.031000000002677552, "direction": "tx", "id": 384, "extended": false, "data": "019b0c0e00000109"}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 386, "extended": false, "data": "019a038000000000", "feedback": {"sequence": 154, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 388, "extended": false, "data": "019b0e01840300ba"}
+{"t_s": 0.046999999991385266, "direction": "tx", "id": 384, "extended": false, "data": "019c0c08000001af"}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 386, "extended": false, "data": "019b038000000000", "feedback": {"sequence": 155, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e4", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 228}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 388, "extended": false, "data": "019c080102000005"}
+{"t_s": 0.046999999991385266, "direction": "tx", "id": 384, "extended": false, "data": "019d0c0900000174"}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 386, "extended": false, "data": "019c038000000000", "feedback": {"sequence": 156, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 388, "extended": false, "data": "019d0901900100be"}
+{"t_s": 0.046999999991385266, "direction": "tx", "id": 384, "extended": false, "data": "019e0c0100000205"}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 386, "extended": false, "data": "019d038000000000", "feedback": {"sequence": 157, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 388, "extended": false, "data": "019e010278000069"}
+{"t_s": 0.046999999991385266, "direction": "tx", "id": 384, "extended": false, "data": "019f0c02000002f9"}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 386, "extended": false, "data": "019e038000000000", "feedback": {"sequence": 158, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 388, "extended": false, "data": "019f0202000000d5"}
+{"t_s": 0.046999999991385266, "direction": "tx", "id": 384, "extended": false, "data": "01a00c030000029d"}
+{"t_s": 0.046999999991385266, "direction": "rx", "id": 386, "extended": false, "data": "019f038000000000", "feedback": {"sequence": 159, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 388, "extended": false, "data": "01a0030200000046"}
+{"t_s": 0.06199999999080319, "direction": "tx", "id": 384, "extended": false, "data": "01a10c040000022f"}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 386, "extended": false, "data": "01a0038000000000", "feedback": {"sequence": 160, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 388, "extended": false, "data": "01a10402960000d6"}
+{"t_s": 0.06199999999080319, "direction": "tx", "id": 384, "extended": false, "data": "01a20c0500000278"}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 386, "extended": false, "data": "01a1038000000000", "feedback": {"sequence": 161, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 388, "extended": false, "data": "01a20502640000fd"}
+{"t_s": 0.06199999999080319, "direction": "tx", "id": 384, "extended": false, "data": "01a30c0600000284"}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 386, "extended": false, "data": "01a2038000000000", "feedback": {"sequence": 162, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e5", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 229}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 388, "extended": false, "data": "01a3060264000005"}
+{"t_s": 0.06199999999080319, "direction": "tx", "id": 384, "extended": false, "data": "01a40c07000002d6"}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 386, "extended": false, "data": "01a3038000000000", "feedback": {"sequence": 163, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 388, "extended": false, "data": "01a40702640000a0"}
+{"t_s": 0.06199999999080319, "direction": "tx", "id": 384, "extended": false, "data": "01a50c11000002dc"}
+{"t_s": 0.06199999999080319, "direction": "rx", "id": 386, "extended": false, "data": "01a4038000000000", "feedback": {"sequence": 164, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01a51102e8030077"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01a60c12000002ac"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a5038000000000", "feedback": {"sequence": 165, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01a61202b6030072"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01a70c0e0000021d"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a6038000000000", "feedback": {"sequence": 166, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01a70e02c50300dc"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01a80c08000002b1"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a7038000000000", "feedback": {"sequence": 167, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01a8080202000086"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01a90c090000026a"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a8038000000000", "feedback": {"sequence": 168, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01a909029001003d"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01aa0c0100000321"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a9038000000000", "feedback": {"sequence": 169, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01a9038000000000", "feedback": {"sequence": 169, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e6", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 230}}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 388, "extended": false, "data": "01aa0103780000cd"}
+{"t_s": 0.07799999999406282, "direction": "tx", "id": 384, "extended": false, "data": "01ab0c02000003dd"}
+{"t_s": 0.07799999999406282, "direction": "rx", "id": 386, "extended": false, "data": "01aa038000000000", "feedback": {"sequence": 170, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 388, "extended": false, "data": "01ab020300000071"}
+{"t_s": 0.09399999999732245, "direction": "tx", "id": 384, "extended": false, "data": "01ac0c030000038f"}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01ab038000000000", "feedback": {"sequence": 171, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 388, "extended": false, "data": "01ac0303000000d4"}
+{"t_s": 0.09399999999732245, "direction": "tx", "id": 384, "extended": false, "data": "01ad0c040000033d"}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01ac038000000000", "feedback": {"sequence": 172, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 388, "extended": false, "data": "01ad040396000044"}
+{"t_s": 0.09399999999732245, "direction": "tx", "id": 384, "extended": false, "data": "01ae0c050000036a"}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01ad038000000000", "feedback": {"sequence": 173, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 388, "extended": false, "data": "01ae05036400006f"}
+{"t_s": 0.09399999999732245, "direction": "tx", "id": 384, "extended": false, "data": "01af0c0600000396"}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01ae038000000000", "feedback": {"sequence": 174, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 388, "extended": false, "data": "01af060364000097"}
+{"t_s": 0.09399999999732245, "direction": "tx", "id": 384, "extended": false, "data": "01b00c07000003da"}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01af038000000000", "feedback": {"sequence": 175, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b007036400002c"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b10c11000003d0"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b0038000000000", "feedback": {"sequence": 176, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e7", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 231}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b11103840300a1"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b20c12000003a0"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b1038000000000", "feedback": {"sequence": 177, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b21203b60300fe"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b30c0e00000311"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b2038000000000", "feedback": {"sequence": 178, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b30e03840300bf"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b40c08000003b7"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b3038000000000", "feedback": {"sequence": 179, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b4080302000000"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b50c090000036c"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b4038000000000", "feedback": {"sequence": 180, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 388, "extended": false, "data": "01b50903900100bb"}
+{"t_s": 0.10899999999674037, "direction": "tx", "id": 384, "extended": false, "data": "01b60c0a0000003b"}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 386, "extended": false, "data": "01b5038000000000", "feedback": {"sequence": 181, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.125, "direction": "rx", "id": 388, "extended": false, "data": "01b60a00840300f3"}
+{"t_s": 0.125, "direction": "tx", "id": 384, "extended": false, "data": "01b70c0b000000e0"}
+{"t_s": 0.125, "direction": "rx", "id": 386, "extended": false, "data": "01b6038000000000", "feedback": {"sequence": 182, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.125, "direction": "rx", "id": 388, "extended": false, "data": "01b70b00f401000f"}
+{"t_s": 0.125, "direction": "tx", "id": 384, "extended": false, "data": "01b80c0c000000d1"}
+{"t_s": 0.125, "direction": "rx", "id": 386, "extended": false, "data": "01b7038000000000", "feedback": {"sequence": 183, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.125, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.125, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000e8", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 232}}
+{"t_s": 0.125, "direction": "rx", "id": 388, "extended": false, "data": "01b80c00881300af"}
+{"t_s": 0.125, "direction": "tx", "id": 384, "extended": false, "data": "01b90c0f0000002d"}
+{"t_s": 0.125, "direction": "rx", "id": 386, "extended": false, "data": "01b8038000000000", "feedback": {"sequence": 184, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.125, "direction": "rx", "id": 388, "extended": false, "data": "01b90f00f4010039"}
+{"t_s": 0.125, "direction": "tx", "id": 384, "extended": false, "data": "01ba0c10000000aa"}
+{"t_s": 0.125, "direction": "rx", "id": 386, "extended": false, "data": "01b9038000000000", "feedback": {"sequence": 185, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.125, "direction": "rx", "id": 388, "extended": false, "data": "01ba10008813000f"}

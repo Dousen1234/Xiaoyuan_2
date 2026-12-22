@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "images": [
+    {
+      "filename": "KH-UCANFD-G2_PDA_REL-0x40000_8.8.0-260721.kpcfg",
+      "device_channels": 4,
+      "fw_version": "8.8.0",
+      "boot_compatible": "any"
+    }
+  ]
+}
+

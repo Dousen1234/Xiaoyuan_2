@@ -1,0 +1,41 @@
+# 构建产物
+/build/
+build_*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.a
+*.so
+*.ko
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+
+# 运行数据（固定名覆盖，不进版本库）
+/data_logger/*.csv
+/data_logger/logs/
+/data_logger/measurements/
+/data_logger/simulation/
+/data_logger/trajectories/
+/data_logger/archive/
+/dry_run/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# 临时
+*.tmp
+*.bak
+*.orig

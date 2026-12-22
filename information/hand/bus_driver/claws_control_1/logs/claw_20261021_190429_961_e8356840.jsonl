@@ -1,0 +1,11 @@
+{"event": "session", "utc": "2026-10-21T11:04:30.172727+00:00", "arguments": {"interface": "cxcanfd", "channel": "0", "bitrate": 1000000, "dll": "C:\\Users\\admin\\Downloads\\创芯科技_CANFD分析仪(Linux版)资料20260818(固件V2.11以上)\\二次开发库V1.23\\x64\\ControlCANFD.dll", "device_index": 0, "log": "E:\\霄元\\二期\\软件\\claws_control_1\\logs\\claw_20261021_190429_961_e8356840.jsonl", "claw_group": 1, "command": "params", "param_action": "show"}}
+{"t_s": 0.0, "direction": "tx", "id": 384, "extended": false, "data": "01e30c0d000000c8"}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000d8", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 216}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000d9", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 217}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 386, "extended": false, "data": "015e03800000ff00", "feedback": {"sequence": 94, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000da", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 218}}
+{"t_s": 0.0, "direction": "rx", "id": 128, "extended": false, "data": "015e03800000ff00", "feedback": {"sequence": 94, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.0, "direction": "rx", "id": 388, "extended": false, "data": "01e30d00020000ee"}

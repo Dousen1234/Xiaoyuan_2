@@ -1,0 +1,13 @@
+{"event": "session", "utc": "2026-10-21T11:23:41.989130+00:00", "arguments": {"interface": "cxcanfd", "channel": "0", "bitrate": 1000000, "dll": "C:\\Users\\admin\\Downloads\\创芯科技_CANFD分析仪(Linux版)资料20260818(固件V2.11以上)\\二次开发库V1.23\\x64\\ControlCANFD.dll", "device_index": 0, "log": "E:\\霄元\\二期\\软件\\claws_control_1\\logs\\claw_20261021_192341_778_5e35cf4c.jsonl", "claw_group": 1, "command": "clear"}}
+{"t_s": 0.0, "direction": "tx", "id": 384, "extended": false, "data": "012703000000000e"}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000f1", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 241}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000f4", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 244}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 386, "extended": false, "data": "01ba038000001900", "feedback": {"sequence": 186, "state": 3, "fault_mask": 128, "synchronization_error_deg": 0.0, "command_age_ms": 250, "result": 0, "target_reached": false}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000f5", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 245}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "0103000000000000", "feedback": {"state": 3, "angles_deg": [0.0, 0.0, 0.0]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01050305000000f6", "feedback": {"hall_codes": [5, 3, 5], "duty_permille": [0, 0, 0], "counter": 246}}
+{"t_s": 0.0, "direction": "rx", "id": 386, "extended": false, "data": "0127000000000000", "feedback": {"sequence": 39, "state": 0, "fault_mask": 0, "synchronization_error_deg": 0.0, "command_age_ms": 0, "result": 0, "target_reached": false}}

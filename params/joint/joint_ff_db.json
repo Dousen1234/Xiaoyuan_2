@@ -1,0 +1,234 @@
+{
+  "can0_id2": {
+    "label": "P1",
+    "can": "can0",
+    "motor_id": 2,
+    "measured_at": "2026-12-01 20:00:41",
+    "constants": {
+      "ff_A": 0.21495781778280937,
+      "ff_B": 7.3017924917806445,
+      "ff_C": 0.01490864855098557,
+      "ff_Fc": 4.449999301565798,
+      "ff_b": 5.901419327904243
+    },
+    "kp_joint": 180.0,
+    "kd_joint": 10.0,
+    "fit_quality": {
+      "rms_G_nm": 0.21608012218601172,
+      "rms_F_nm": 0.081530887713766,
+      "bins": 30,
+      "plateaus": 6,
+      "samples": 34620,
+      "duration_s": 173.09505646800002,
+      "pd_check_rms_nm": 6.884363886455045e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/p_joint_mit_test_log_P1.csv",
+      "trajectory": "data_logger/trajectories/p_joint_trajectory_P1.csv",
+      "compute_json": "params/joint/compute_result_can0_id2_20261201-200040.json"
+    }
+  },
+  "can0_id3": {
+    "label": "P2",
+    "can": "can0",
+    "motor_id": 3,
+    "measured_at": "2026-12-01 19:29:39",
+    "constants": {
+      "ff_A": 0.5591692349261266,
+      "ff_B": 1.1054099531437407,
+      "ff_C": -0.026243043653717324,
+      "ff_Fc": 2.0802090648891687,
+      "ff_b": 4.095285785632714
+    },
+    "kp_joint": 120.0,
+    "kd_joint": 7.0,
+    "fit_quality": {
+      "rms_G_nm": 0.04410823167006114,
+      "rms_F_nm": 0.058075755290910566,
+      "bins": 29,
+      "plateaus": 8,
+      "samples": 45610,
+      "duration_s": 228.045140372,
+      "pd_check_rms_nm": 4.6348437014140186e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/p_joint_mit_test_log_P2.csv",
+      "trajectory": "data_logger/trajectories/p_joint_trajectory_P2.csv",
+      "compute_json": "params/joint/compute_result_can0_id3_20261201-192826.json"
+    }
+  },
+  "can0_id1": {
+    "label": "Y1",
+    "can": "can0",
+    "motor_id": 1,
+    "measured_at": "2026-12-01 19:23:12",
+    "constants": {
+      "ff_A": 0.012816941610178299,
+      "ff_B": 0.0041706314998563275,
+      "ff_C": -0.011908658379433437,
+      "ff_Fc": 0.28330703704201804,
+      "ff_b": 0.16578132978068208
+    },
+    "kp_joint": 60.0,
+    "kd_joint": 3.0,
+    "fit_quality": {
+      "rms_G_nm": 0.017552771960030168,
+      "rms_F_nm": 0.007975919914331246,
+      "bins": 24,
+      "plateaus": 4,
+      "samples": 15344,
+      "duration_s": 76.715251484,
+      "pd_check_rms_nm": 2.248609238339106e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/y_joint_mit_test_log_Y1.csv",
+      "trajectory": "data_logger/trajectories/y_joint_trajectory_Y1.csv",
+      "compute_json": "params/joint/compute_result_can0_id1_20261201-192311.json"
+    }
+  },
+  "can0_id4": {
+    "label": "Y2",
+    "can": "can0",
+    "motor_id": 4,
+    "measured_at": "2026-12-01 19:21:06",
+    "constants": {
+      "ff_A": -0.020113904290829557,
+      "ff_B": 0.029439715867073276,
+      "ff_C": 0.026511063346449575,
+      "ff_Fc": 0.3211712921885005,
+      "ff_b": 0.9764990168783105
+    },
+    "kp_joint": 40.0,
+    "kd_joint": 2.0,
+    "fit_quality": {
+      "rms_G_nm": 0.027626473272675478,
+      "rms_F_nm": 0.023633214947672676,
+      "bins": 18,
+      "plateaus": 4,
+      "samples": 14929,
+      "duration_s": 74.640077753,
+      "pd_check_rms_nm": 1.4737550435013935e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/y_joint_mit_test_log_Y2.csv",
+      "trajectory": "data_logger/trajectories/y_joint_trajectory_Y2.csv",
+      "compute_json": "params/joint/compute_result_can0_id4_20261201-192105.json"
+    }
+  },
+  "can1_id4": {
+    "label": "Y2",
+    "can": "can1",
+    "motor_id": 4,
+    "measured_at": "2026-12-01 20:05:19",
+    "constants": {
+      "ff_A": 0.05486275287992769,
+      "ff_B": 0.0057372425840538765,
+      "ff_C": -0.04123221638513179,
+      "ff_Fc": 0.376354122314321,
+      "ff_b": 0.5691733571670137
+    },
+    "kp_joint": 40.0,
+    "kd_joint": 2.0,
+    "fit_quality": {
+      "rms_G_nm": 0.02231683360943899,
+      "rms_F_nm": 0.008878094390000774,
+      "bins": 18,
+      "plateaus": 4,
+      "samples": 14929,
+      "duration_s": 74.640082563,
+      "pd_check_rms_nm": 1.4824740285941397e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/y_joint_mit_test_log_Y2.csv",
+      "trajectory": "data_logger/trajectories/y_joint_trajectory_Y2.csv",
+      "compute_json": "params/joint/compute_result_can1_id4_20261201-200516.json"
+    }
+  },
+  "can1_id1": {
+    "label": "Y1",
+    "can": "can1",
+    "motor_id": 1,
+    "measured_at": "2026-12-01 20:07:38",
+    "constants": {
+      "ff_A": 0.0021656922531443305,
+      "ff_B": 0.005964702048374199,
+      "ff_C": 0.001938292501381008,
+      "ff_Fc": 0.33868794309275946,
+      "ff_b": 0.3974034945120691
+    },
+    "kp_joint": 60.0,
+    "kd_joint": 3.0,
+    "fit_quality": {
+      "rms_G_nm": 0.017885930325655615,
+      "rms_F_nm": 0.0012640613112875332,
+      "bins": 24,
+      "plateaus": 4,
+      "samples": 15344,
+      "duration_s": 76.71502883000001,
+      "pd_check_rms_nm": 2.2293108033844903e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/y_joint_mit_test_log_Y1.csv",
+      "trajectory": "data_logger/trajectories/y_joint_trajectory_Y1.csv",
+      "compute_json": "params/joint/compute_result_can1_id1_20261201-200737.json"
+    }
+  },
+  "can1_id3": {
+    "label": "P2",
+    "can": "can1",
+    "motor_id": 3,
+    "measured_at": "2026-12-01 20:12:11",
+    "constants": {
+      "ff_A": 0.7052192421946136,
+      "ff_B": 1.6620292624670507,
+      "ff_C": 0.07427442025808094,
+      "ff_Fc": 2.1487432832609072,
+      "ff_b": 3.876413739184299
+    },
+    "kp_joint": 120.0,
+    "kd_joint": 7.0,
+    "fit_quality": {
+      "rms_G_nm": 0.0792892234616684,
+      "rms_F_nm": 0.054886302005355624,
+      "bins": 29,
+      "plateaus": 8,
+      "samples": 45610,
+      "duration_s": 228.045006104,
+      "pd_check_rms_nm": 4.646044765243714e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/p_joint_mit_test_log_P2.csv",
+      "trajectory": "data_logger/trajectories/p_joint_trajectory_P2.csv",
+      "compute_json": "params/joint/compute_result_can1_id3_20261201-201209.json"
+    }
+  },
+  "can1_id2": {
+    "label": "P1",
+    "can": "can1",
+    "motor_id": 2,
+    "measured_at": "2026-12-01 20:16:38",
+    "constants": {
+      "ff_A": 0.4637657709809397,
+      "ff_B": 7.517129745731308,
+      "ff_C": -0.04085392452235844,
+      "ff_Fc": 4.119088764338116,
+      "ff_b": 4.237472348608905
+    },
+    "kp_joint": 180.0,
+    "kd_joint": 10.0,
+    "fit_quality": {
+      "rms_G_nm": 0.17838969846606,
+      "rms_F_nm": 0.1405998148456562,
+      "bins": 30,
+      "plateaus": 6,
+      "samples": 34620,
+      "duration_s": 173.095049489,
+      "pd_check_rms_nm": 6.900606939283562e-08
+    },
+    "sources": {
+      "log": "data_logger/measurements/p_joint_mit_test_log_P1.csv",
+      "trajectory": "data_logger/trajectories/p_joint_trajectory_P1.csv",
+      "compute_json": "params/joint/compute_result_can1_id2_20261201-201637.json"
+    }
+  }
+}

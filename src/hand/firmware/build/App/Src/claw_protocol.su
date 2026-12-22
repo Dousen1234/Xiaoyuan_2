@@ -1,0 +1,3 @@
+App/Src/claw_protocol.c:17:9:ClawProtocol_Crc8	8	static
+App/Src/claw_protocol.c:40:6:ClawProtocol_DecodeCommand	16	static
+App/Src/claw_protocol.c:63:6:ClawProtocol_EncodeCommand	8	static

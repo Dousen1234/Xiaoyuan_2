@@ -1,0 +1,2 @@
+App/Src/claw_can_config.c:11:6:ClawCanConfig_Init	0	static
+App/Src/claw_can_config.c:19:6:ClawCanConfig_SetBase	40	static

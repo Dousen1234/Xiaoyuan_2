@@ -1,0 +1,917 @@
+{"event": "session", "utc": "2026-10-21T11:27:46.910693+00:00", "arguments": {"interface": "cxcanfd", "channel": "0", "bitrate": 1000000, "dll": "C:\\Users\\admin\\Downloads\\创芯科技_CANFD分析仪(Linux版)资料20260818(固件V2.11以上)\\二次开发库V1.23\\x64\\ControlCANFD.dll", "device_index": 0, "log": "E:\\霄元\\二期\\软件\\claws_control_1\\logs\\claw_20261021_192746_699_1a30f395.jsonl", "claw_group": 1, "command": "grip", "clear": true}}
+{"t_s": 0.0, "direction": "tx", "id": 384, "extended": false, "data": "01e1030000000077"}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "010325ff2fd496fe", "feedback": {"state": 3, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.0, "direction": "rx", "id": 386, "extended": false, "data": "01f00380f52aff00", "feedback": {"sequence": 240, "state": 3, "fault_mask": 128, "synchronization_error_deg": 109.97, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000ca", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 202}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "010325ff2fd496fe", "feedback": {"state": 3, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000cb", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 203}}
+{"t_s": 0.0, "direction": "rx", "id": 385, "extended": false, "data": "010325ff2fd496fe", "feedback": {"state": 3, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.0, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000cc", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 204}}
+{"t_s": 0.0, "direction": "rx", "id": 128, "extended": false, "data": "01f00380f52aff00", "feedback": {"sequence": 240, "state": 3, "fault_mask": 128, "synchronization_error_deg": 109.97, "command_age_ms": 2550, "result": 0, "target_reached": false}}
+{"t_s": 0.0, "direction": "rx", "id": 386, "extended": false, "data": "01e10000f52a0000", "feedback": {"sequence": 225, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.01600000000325963, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.01600000000325963, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000cd", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 205}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.031000000002677552, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000ce", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 206}}
+{"t_s": 0.04700000000593718, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.04700000000593718, "direction": "rx", "id": 386, "extended": false, "data": "01e10000f52a0400", "feedback": {"sequence": 225, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 40, "result": 0, "target_reached": false}}
+{"t_s": 0.04700000000593718, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000cf", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 207}}
+{"t_s": 0.07800000000861473, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.07800000000861473, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d0", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 208}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.09399999999732245, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d1", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 209}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.10899999999674037, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d2", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 210}}
+{"t_s": 0.125, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.125, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d3", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 211}}
+{"t_s": 0.15600000000267755, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.15600000000267755, "direction": "rx", "id": 386, "extended": false, "data": "01e10000f52a0e00", "feedback": {"sequence": 225, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 140, "result": 0, "target_reached": false}}
+{"t_s": 0.15600000000267755, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d4", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 212}}
+{"t_s": 0.17200000000593718, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.17200000000593718, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d5", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 213}}
+{"t_s": 0.1870000000053551, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.1870000000053551, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d6", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 214}}
+{"t_s": 0.20300000000861473, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.20300000000861473, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d7", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 215}}
+{"t_s": 0.23399999999674037, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.23399999999674037, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d8", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 216}}
+{"t_s": 0.25, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.25, "direction": "rx", "id": 386, "extended": false, "data": "01e10000f52a1800", "feedback": {"sequence": 225, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 240, "result": 0, "target_reached": false}}
+{"t_s": 0.25, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000d9", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 217}}
+{"t_s": 0.26600000000325963, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.26600000000325963, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000da", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 218}}
+{"t_s": 0.2970000000059372, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.2970000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000db", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 219}}
+{"t_s": 0.3120000000053551, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.3120000000053551, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000dc", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 220}}
+{"t_s": 0.32800000000861473, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.32800000000861473, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000dd", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 221}}
+{"t_s": 0.34399999999732245, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.34399999999732245, "direction": "rx", "id": 386, "extended": false, "data": "01e10000f52a2200", "feedback": {"sequence": 225, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 340, "result": 0, "target_reached": false}}
+{"t_s": 0.34399999999732245, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000de", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 222}}
+{"t_s": 0.375, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.375, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000df", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 223}}
+{"t_s": 0.39100000000325963, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.39100000000325963, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000e0", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 224}}
+{"t_s": 0.40600000000267755, "direction": "rx", "id": 385, "extended": false, "data": "010025ff2fd496fe", "feedback": {"state": 0, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.40600000000267755, "direction": "tx", "id": 384, "extended": false, "data": "01e20d00000000ab"}
+{"t_s": 0.40600000000267755, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 0.40600000000267755, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000e1", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 225}}
+{"t_s": 0.40600000000267755, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0000", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 0.4220000000059372, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd496fe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.62]}}
+{"t_s": 0.4220000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01040103000000e2", "feedback": {"hall_codes": [4, 1, 3], "duty_permille": [0, 0, 0], "counter": 226}}
+{"t_s": 0.45300000000861473, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.45300000000861473, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0300", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 0.45300000000861473, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e3", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 227}}
+{"t_s": 0.46899999999732245, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.46899999999732245, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e4", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 228}}
+{"t_s": 0.48399999999674037, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.48399999999674037, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e5", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 229}}
+{"t_s": 0.5160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.5160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e6", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 230}}
+{"t_s": 0.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e7", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 231}}
+{"t_s": 0.5470000000059372, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.5470000000059372, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0d00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 0.5470000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e8", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 232}}
+{"t_s": 0.5780000000086147, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.5780000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919e9", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 233}}
+{"t_s": 0.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919ea", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 234}}
+{"t_s": 0.6089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.6089999999967404, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 0.6089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919eb", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 235}}
+{"t_s": 0.625, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.625, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919ec", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 236}}
+{"t_s": 0.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0400", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 40, "result": 0, "target_reached": false}}
+{"t_s": 0.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919ed", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 237}}
+{"t_s": 0.6720000000059372, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.6720000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919ee", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 238}}
+{"t_s": 0.6870000000053551, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.6870000000053551, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919ef", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 239}}
+{"t_s": 0.7189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.7189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f0", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 240}}
+{"t_s": 0.7339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.7339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f1", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 241}}
+{"t_s": 0.75, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.75, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0e00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 140, "result": 0, "target_reached": false}}
+{"t_s": 0.75, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f2", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 242}}
+{"t_s": 0.7660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.7660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f3", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 243}}
+{"t_s": 0.7970000000059372, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.7970000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f4", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 244}}
+{"t_s": 0.8120000000053551, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.8120000000053551, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 0.8120000000053551, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f5", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 245}}
+{"t_s": 0.8280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "010125ff2fd49ffe", "feedback": {"state": 1, "angles_deg": [-2.19, -112.17, -3.53]}}
+{"t_s": 0.8280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01040101191919f6", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [100, 100, 100], "counter": 246}}
+{"t_s": 0.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "010155ff5fd4c5fe", "feedback": {"state": 1, "angles_deg": [-1.71, -111.69, -3.15]}}
+{"t_s": 0.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20100f52a0300", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 0.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050302e1f1e1f7", "feedback": {"hall_codes": [5, 3, 2], "duty_permille": [900, 964, 900], "counter": 247}}
+{"t_s": 0.875, "direction": "rx", "id": 385, "extended": false, "data": "010126003bd58eff", "feedback": {"state": 1, "angles_deg": [0.38, -109.49, -1.14]}}
+{"t_s": 0.875, "direction": "rx", "id": 387, "extended": false, "data": "01030205e1f1e1f8", "feedback": {"hall_codes": [3, 2, 5], "duty_permille": [900, 964, 900], "counter": 248}}
+{"t_s": 0.8910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "010114013cd68500", "feedback": {"state": 1, "angles_deg": [2.76, -106.92, 1.33]}}
+{"t_s": 0.8910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010506e1f1e1f9", "feedback": {"hall_codes": [1, 5, 6], "duty_permille": [900, 964, 900], "counter": 249}}
+{"t_s": 0.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01010d0235d78701", "feedback": {"state": 1, "angles_deg": [5.25, -104.43, 3.91]}}
+{"t_s": 0.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040201e1f1e1fa", "feedback": {"hall_codes": [4, 2, 1], "duty_permille": [900, 964, 900], "counter": 250}}
+{"t_s": 0.9370000000053551, "direction": "rx", "id": 385, "extended": false, "data": "0101f20240d88902", "feedback": {"state": 1, "angles_deg": [7.54, -101.76, 6.49]}}
+{"t_s": 0.9370000000053551, "direction": "rx", "id": 387, "extended": false, "data": "01040506e1f1e1fb", "feedback": {"hall_codes": [4, 5, 6], "duty_permille": [900, 964, 900], "counter": 251}}
+{"t_s": 0.9530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0101d7034bd98103", "feedback": {"state": 1, "angles_deg": [9.83, -99.09, 8.97]}}
+{"t_s": 0.9530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20100962a0d00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.02, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 0.9530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060301e1f1e1fc", "feedback": {"hall_codes": [6, 3, 1], "duty_permille": [900, 964, 900], "counter": 252}}
+{"t_s": 0.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101cf0456da8304", "feedback": {"state": 1, "angles_deg": [12.31, -96.42, 11.55]}}
+{"t_s": 0.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01020604e1f1e1fd", "feedback": {"hall_codes": [2, 6, 4], "duty_permille": [900, 964, 900], "counter": 253}}
+{"t_s": 0.9839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0101c70558db8405", "feedback": {"state": 1, "angles_deg": [14.79, -93.84, 14.12]}}
+{"t_s": 0.9839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010103e1f1e1fe", "feedback": {"hall_codes": [1, 1, 3], "duty_permille": [900, 964, 900], "counter": 254}}
+{"t_s": 1.0160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0101bf0650dc7d06", "feedback": {"state": 1, "angles_deg": [17.27, -91.36, 16.61]}}
+{"t_s": 1.0160000000032596, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 1.0160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01040405e1f1e1ff", "feedback": {"hall_codes": [4, 4, 5], "duty_permille": [900, 964, 900], "counter": 255}}
+{"t_s": 1.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101a5075cdd7e07", "feedback": {"state": 1, "angles_deg": [19.57, -88.68, 19.18]}}
+{"t_s": 1.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040102e1f1e100", "feedback": {"hall_codes": [4, 1, 2], "duty_permille": [900, 964, 900], "counter": 0}}
+{"t_s": 1.0470000000059372, "direction": "rx", "id": 385, "extended": false, "data": "0101930867de8008", "feedback": {"state": 1, "angles_deg": [21.95, -86.01, 21.76]}}
+{"t_s": 1.0470000000059372, "direction": "rx", "id": 386, "extended": false, "data": "01e201002d2a0300", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 107.97, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 1.0470000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01060205e1f1e101", "feedback": {"hall_codes": [6, 2, 5], "duty_permille": [900, 964, 900], "counter": 1}}
+{"t_s": 1.0780000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0101820972df7809", "feedback": {"state": 1, "angles_deg": [24.34, -83.34, 24.24]}}
+{"t_s": 1.0780000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01020406e1f1e102", "feedback": {"hall_codes": [2, 4, 6], "duty_permille": [900, 964, 900], "counter": 2}}
+{"t_s": 1.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01017a0a6be0710a", "feedback": {"state": 1, "angles_deg": [26.82, -80.85, 26.73]}}
+{"t_s": 1.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010203e1f1e103", "feedback": {"hall_codes": [1, 2, 3], "duty_permille": [900, 964, 900], "counter": 3}}
+{"t_s": 1.1089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0101720b6ce1720b", "feedback": {"state": 1, "angles_deg": [29.3, -78.28, 29.3]}}
+{"t_s": 1.1089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01040504e1f1e104", "feedback": {"hall_codes": [4, 5, 4], "duty_permille": [900, 964, 900], "counter": 4}}
+{"t_s": 1.125, "direction": "rx", "id": 385, "extended": false, "data": "0101570c78e26b0c", "feedback": {"state": 1, "angles_deg": [31.59, -75.6, 31.79]}}
+{"t_s": 1.125, "direction": "rx", "id": 387, "extended": false, "data": "01040302e1f1e105", "feedback": {"hall_codes": [4, 3, 2], "duty_permille": [900, 964, 900], "counter": 5}}
+{"t_s": 1.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101330d83e3630d", "feedback": {"state": 1, "angles_deg": [33.79, -72.93, 34.27]}}
+{"t_s": 1.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20100e0290d00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 107.2, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 1.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01050601e1f1e106", "feedback": {"hall_codes": [5, 6, 1], "duty_permille": [900, 964, 900], "counter": 6}}
+{"t_s": 1.1720000000059372, "direction": "rx", "id": 385, "extended": false, "data": "01012b0e8ee45b0e", "feedback": {"state": 1, "angles_deg": [36.27, -70.26, 36.75]}}
+{"t_s": 1.1720000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01060504e1f1e107", "feedback": {"hall_codes": [6, 5, 4], "duty_permille": [900, 964, 900], "counter": 7}}
+{"t_s": 1.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101230f86e5530f", "feedback": {"state": 1, "angles_deg": [38.75, -67.78, 39.23]}}
+{"t_s": 1.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030602e1f1e108", "feedback": {"hall_codes": [3, 6, 2], "duty_permille": [900, 964, 900], "counter": 8}}
+{"t_s": 1.2030000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0101121088e65510", "feedback": {"state": 1, "angles_deg": [41.14, -65.2, 41.81]}}
+{"t_s": 1.2030000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010105e1f1e109", "feedback": {"hall_codes": [1, 1, 5], "duty_permille": [900, 964, 900], "counter": 9}}
+{"t_s": 1.2339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0101db1093e74d11", "feedback": {"state": 1, "angles_deg": [43.15, -62.53, 44.29]}}
+{"t_s": 1.2339999999967404, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 1.2339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060206e1f1e10a", "feedback": {"hall_codes": [6, 2, 6], "duty_permille": [900, 964, 900], "counter": 10}}
+{"t_s": 1.25, "direction": "rx", "id": 385, "extended": false, "data": "01019a119fe84f12", "feedback": {"state": 1, "angles_deg": [45.06, -59.85, 46.87]}}
+{"t_s": 1.25, "direction": "rx", "id": 386, "extended": false, "data": "01e20100b1290100", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 106.73, "command_age_ms": 10, "result": 0, "target_reached": false}}
+{"t_s": 1.25, "direction": "rx", "id": 387, "extended": false, "data": "01030401e1f1e10b", "feedback": {"hall_codes": [3, 4, 1], "duty_permille": [900, 964, 900], "counter": 11}}
+{"t_s": 1.2660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01017f12a1e94713", "feedback": {"state": 1, "angles_deg": [47.35, -57.27, 49.35]}}
+{"t_s": 1.2660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01030304e1f1e10c", "feedback": {"hall_codes": [3, 3, 4], "duty_permille": [900, 964, 900], "counter": 12}}
+{"t_s": 1.2970000000059372, "direction": "rx", "id": 385, "extended": false, "data": "01016d1399ea4914", "feedback": {"state": 1, "angles_deg": [49.73, -54.79, 51.93]}}
+{"t_s": 1.2970000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01010503e1f1e10d", "feedback": {"hall_codes": [1, 5, 3], "duty_permille": [900, 964, 900], "counter": 13}}
+{"t_s": 1.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01015214a4eb4115", "feedback": {"state": 1, "angles_deg": [52.02, -52.12, 54.41]}}
+{"t_s": 1.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010305e1f1e10e", "feedback": {"hall_codes": [1, 3, 5], "duty_permille": [900, 964, 900], "counter": 14}}
+{"t_s": 1.3280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01011b15a6ec4316", "feedback": {"state": 1, "angles_deg": [54.03, -49.54, 56.99]}}
+{"t_s": 1.3280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060402e1f1e10f", "feedback": {"hall_codes": [6, 4, 2], "duty_permille": [900, 964, 900], "counter": 15}}
+{"t_s": 1.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101c715b1ed3b17", "feedback": {"state": 1, "angles_deg": [55.75, -46.87, 59.47]}}
+{"t_s": 1.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e201008a290b00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 106.34, "command_age_ms": 110, "result": 0, "target_reached": false}}
+{"t_s": 1.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060101e1f1e110", "feedback": {"hall_codes": [6, 1, 1], "duty_permille": [900, 964, 900], "counter": 16}}
+{"t_s": 1.375, "direction": "rx", "id": 385, "extended": false, "data": "01018616a9ee3318", "feedback": {"state": 1, "angles_deg": [57.66, -44.39, 61.95]}}
+{"t_s": 1.375, "direction": "rx", "id": 387, "extended": false, "data": "01030404e1f1e111", "feedback": {"hall_codes": [3, 4, 4], "duty_permille": [900, 964, 900], "counter": 17}}
+{"t_s": 1.3910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01016b17abef3519", "feedback": {"state": 1, "angles_deg": [59.95, -41.81, 64.53]}}
+{"t_s": 1.3910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01030303e1f1e112", "feedback": {"hall_codes": [3, 3, 3], "duty_permille": [900, 964, 900], "counter": 18}}
+{"t_s": 1.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01015018b6f0371a", "feedback": {"state": 1, "angles_deg": [62.24, -39.14, 67.11]}}
+{"t_s": 1.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030604e1f1e113", "feedback": {"hall_codes": [3, 6, 4], "duty_permille": [900, 964, 900], "counter": 19}}
+{"t_s": 1.4220000000059372, "direction": "rx", "id": 385, "extended": false, "data": "01013519c2f12f1b", "feedback": {"state": 1, "angles_deg": [64.53, -36.46, 69.59]}}
+{"t_s": 1.4220000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01030502e1f1e114", "feedback": {"hall_codes": [3, 5, 2], "duty_permille": [900, 964, 900], "counter": 20}}
+{"t_s": 1.4530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0101ea19c3f2271c", "feedback": {"state": 1, "angles_deg": [66.34, -33.89, 72.07]}}
+{"t_s": 1.4530000000086147, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 1.4530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e2010064291500", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 105.96, "command_age_ms": 210, "result": 0, "target_reached": false}}
+{"t_s": 1.4530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010201e1f1e115", "feedback": {"hall_codes": [1, 2, 1], "duty_permille": [900, 964, 900], "counter": 21}}
+{"t_s": 1.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101961abcf3291d", "feedback": {"state": 1, "angles_deg": [68.06, -31.4, 74.65]}}
+{"t_s": 1.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010106e1f1e116", "feedback": {"hall_codes": [1, 1, 6], "duty_permille": [900, 964, 900], "counter": 22}}
+{"t_s": 1.4839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01015f1bbdf4211e", "feedback": {"state": 1, "angles_deg": [70.07, -28.83, 77.13]}}
+{"t_s": 1.4839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060603e1f1e117", "feedback": {"hall_codes": [6, 6, 3], "duty_permille": [900, 964, 900], "counter": 23}}
+{"t_s": 1.5160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0101441cc9f5191f", "feedback": {"state": 1, "angles_deg": [72.36, -26.15, 79.61]}}
+{"t_s": 1.5160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01060505e1f1e118", "feedback": {"hall_codes": [6, 5, 5], "duty_permille": [900, 964, 900], "counter": 24}}
+{"t_s": 1.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01011f1dcaf61b20", "feedback": {"state": 1, "angles_deg": [74.55, -23.58, 82.19]}}
+{"t_s": 1.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040302e1f1e119", "feedback": {"hall_codes": [4, 3, 2], "duty_permille": [900, 964, 900], "counter": 25}}
+{"t_s": 1.5470000000059372, "direction": "rx", "id": 385, "extended": false, "data": "0101fb1dccf71321", "feedback": {"state": 1, "angles_deg": [76.75, -21.0, 84.67]}}
+{"t_s": 1.5470000000059372, "direction": "rx", "id": 386, "extended": false, "data": "01e2010048290a00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 105.68, "command_age_ms": 100, "result": 0, "target_reached": false}}
+{"t_s": 1.5470000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01050501e1f1e11a", "feedback": {"hall_codes": [5, 5, 1], "duty_permille": [900, 964, 900], "counter": 26}}
+{"t_s": 1.562000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101ba1ec4f80c22", "feedback": {"state": 1, "angles_deg": [78.66, -18.52, 87.16]}}
+{"t_s": 1.562000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060604e1f1e11b", "feedback": {"hall_codes": [6, 6, 4], "duty_permille": [900, 964, 900], "counter": 27}}
+{"t_s": 1.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101791fd0f90423", "feedback": {"state": 1, "angles_deg": [80.57, -15.84, 89.64]}}
+{"t_s": 1.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030502e1f1e11c", "feedback": {"hall_codes": [3, 5, 2], "duty_permille": [900, 964, 900], "counter": 28}}
+{"t_s": 1.6089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01015420c8fafc23", "feedback": {"state": 1, "angles_deg": [82.76, -13.36, 92.12]}}
+{"t_s": 1.6089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01020201e1f1e11d", "feedback": {"hall_codes": [2, 2, 1], "duty_permille": [900, 964, 900], "counter": 29}}
+{"t_s": 1.625, "direction": "rx", "id": 385, "extended": false, "data": "01014321c0fbeb24", "feedback": {"state": 1, "angles_deg": [85.15, -10.88, 94.51]}}
+{"t_s": 1.625, "direction": "rx", "id": 387, "extended": false, "data": "01030305e1f1e11e", "feedback": {"hall_codes": [3, 3, 5], "duty_permille": [900, 964, 900], "counter": 30}}
+{"t_s": 1.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01011f22a5fcd025", "feedback": {"state": 1, "angles_deg": [87.35, -8.59, 96.8]}}
+{"t_s": 1.6560000000026776, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 1.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e201002b291400", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 105.39, "command_age_ms": 200, "result": 0, "target_reached": false}}
+{"t_s": 1.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01020305e1f1e11f", "feedback": {"hall_codes": [2, 3, 5], "duty_permille": [900, 964, 900], "counter": 31}}
+{"t_s": 1.6720000000059372, "direction": "rx", "id": 385, "extended": false, "data": "0101fa226efd9826", "feedback": {"state": 1, "angles_deg": [89.54, -6.58, 98.8]}}
+{"t_s": 1.6720000000059372, "direction": "rx", "id": 387, "extended": false, "data": "01060402e1f1e120", "feedback": {"hall_codes": [6, 4, 2], "duty_permille": [900, 964, 900], "counter": 32}}
+{"t_s": 1.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101b92306fe3127", "feedback": {"state": 1, "angles_deg": [91.45, -5.06, 100.33]}}
+{"t_s": 1.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030104e1f1e121", "feedback": {"hall_codes": [3, 1, 4], "duty_permille": [900, 964, 900], "counter": 33}}
+{"t_s": 1.7189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01018b2479fea427", "feedback": {"state": 1, "angles_deg": [93.55, -3.91, 101.48]}}
+{"t_s": 1.7189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060104e1f1e122", "feedback": {"hall_codes": [6, 1, 4], "duty_permille": [900, 964, 900], "counter": 34}}
+{"t_s": 1.7339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01017025c5fef027", "feedback": {"state": 1, "angles_deg": [95.84, -3.15, 102.24]}}
+{"t_s": 1.7339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060402e1f1e123", "feedback": {"hall_codes": [6, 4, 2], "duty_permille": [900, 964, 900], "counter": 35}}
+{"t_s": 1.75, "direction": "rx", "id": 385, "extended": false, "data": "01015526ecfe2928", "feedback": {"state": 1, "angles_deg": [98.13, -2.76, 102.81]}}
+{"t_s": 1.75, "direction": "rx", "id": 386, "extended": false, "data": "01e201003e290900", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 105.58, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 1.75, "direction": "rx", "id": 387, "extended": false, "data": "01060102e1f1e124", "feedback": {"hall_codes": [6, 1, 2], "duty_permille": [900, 964, 900], "counter": 36}}
+{"t_s": 1.7660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0101442708ff4f28", "feedback": {"state": 1, "angles_deg": [100.52, -2.48, 103.19]}}
+{"t_s": 1.7660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01020604e1f1e125", "feedback": {"hall_codes": [2, 6, 4], "duty_permille": [900, 964, 900], "counter": 37}}
+{"t_s": 1.7810000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101162812ff6228", "feedback": {"state": 1, "angles_deg": [102.62, -2.38, 103.38]}}
+{"t_s": 1.7810000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01040202e1f1e126", "feedback": {"hall_codes": [4, 2, 2], "duty_permille": [900, 964, 900], "counter": 38}}
+{"t_s": 1.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101e8281bff6c28", "feedback": {"state": 1, "angles_deg": [104.72, -2.29, 103.48]}}
+{"t_s": 1.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010303e1f1e127", "feedback": {"hall_codes": [1, 3, 3], "duty_permille": [900, 964, 900], "counter": 39}}
+{"t_s": 1.8280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01019d291bff6c28", "feedback": {"state": 1, "angles_deg": [106.53, -2.29, 103.48]}}
+{"t_s": 1.8280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1f1e128", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 964, 900], "counter": 40}}
+{"t_s": 1.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101492a1bff6c28", "feedback": {"state": 1, "angles_deg": [108.25, -2.29, 103.48]}}
+{"t_s": 1.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e201002e2b1300", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 110.54, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 1.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1f1e129", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 964, 900], "counter": 41}}
+{"t_s": 1.875, "direction": "rx", "id": 385, "extended": false, "data": "0101cf2a1bff6c28", "feedback": {"state": 1, "angles_deg": [109.59, -2.29, 103.48]}}
+{"t_s": 1.875, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 1.875, "direction": "rx", "id": 387, "extended": false, "data": "01060303e1f1e12a", "feedback": {"hall_codes": [6, 3, 3], "duty_permille": [900, 964, 900], "counter": 42}}
+{"t_s": 1.8910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0101422b1bff6c28", "feedback": {"state": 1, "angles_deg": [110.74, -2.29, 103.48]}}
+{"t_s": 1.8910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01060303e1f1e12b", "feedback": {"hall_codes": [6, 3, 3], "duty_permille": [900, 964, 900], "counter": 43}}
+{"t_s": 1.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101972b1bff6c28", "feedback": {"state": 1, "angles_deg": [111.59, -2.29, 103.48]}}
+{"t_s": 1.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010303e1f1e12c", "feedback": {"hall_codes": [1, 3, 3], "duty_permille": [900, 964, 900], "counter": 44}}
+{"t_s": 1.937000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101d12b25ff6c28", "feedback": {"state": 1, "angles_deg": [112.17, -2.19, 103.48]}}
+{"t_s": 1.937000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010103e1f1e12d", "feedback": {"hall_codes": [1, 1, 3], "duty_permille": [900, 964, 900], "counter": 45}}
+{"t_s": 1.9530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0101f72b42ff6c28", "feedback": {"state": 1, "angles_deg": [112.55, -1.9, 103.48]}}
+{"t_s": 1.9530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20100b62c0700", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.46, "command_age_ms": 70, "result": 0, "target_reached": false}}
+{"t_s": 1.9530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01020603e1f1e12e", "feedback": {"hall_codes": [2, 6, 3], "duty_permille": [900, 964, 900], "counter": 46}}
+{"t_s": 1.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01010a2c5eff6c28", "feedback": {"state": 1, "angles_deg": [112.74, -1.62, 103.48]}}
+{"t_s": 1.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010103e1f1e12f", "feedback": {"hall_codes": [1, 1, 3], "duty_permille": [900, 964, 900], "counter": 47}}
+{"t_s": 1.9839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0101272c68ff6c28", "feedback": {"state": 1, "angles_deg": [113.03, -1.52, 103.48]}}
+{"t_s": 1.9839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060403e1f1e130", "feedback": {"hall_codes": [6, 4, 3], "duty_permille": [900, 964, 900], "counter": 48}}
+{"t_s": 2.0160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0101302c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.12, -1.33, 103.48]}}
+{"t_s": 2.0160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01020603e1f1e131", "feedback": {"hall_codes": [2, 6, 3], "duty_permille": [900, 964, 900], "counter": 49}}
+{"t_s": 2.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e132", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 50}}
+{"t_s": 2.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20100bf2c1100", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 170, "result": 0, "target_reached": false}}
+{"t_s": 2.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e133", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 51}}
+{"t_s": 2.0780000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.0780000000086147, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.0780000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e134", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 52}}
+{"t_s": 2.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e135", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 53}}
+{"t_s": 2.1089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.1089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e136", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 54}}
+{"t_s": 2.125, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.125, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e137", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 55}}
+{"t_s": 2.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20100bf2c0700", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 70, "result": 0, "target_reached": false}}
+{"t_s": 2.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e138", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 56}}
+{"t_s": 2.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e139", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 57}}
+{"t_s": 2.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13a", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 58}}
+{"t_s": 2.2030000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.2030000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13b", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 59}}
+{"t_s": 2.2339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.2339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13c", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 60}}
+{"t_s": 2.25, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.25, "direction": "rx", "id": 386, "extended": false, "data": "01e20100bf2c1100", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 170, "result": 0, "target_reached": false}}
+{"t_s": 2.25, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13d", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 61}}
+{"t_s": 2.2660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.2660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13e", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 62}}
+{"t_s": 2.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.297000000005937, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1e13f", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 900], "counter": 63}}
+{"t_s": 2.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed40", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 64}}
+{"t_s": 2.3280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.3280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed41", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 65}}
+{"t_s": 2.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20100bf2c0500", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 2.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed42", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 66}}
+{"t_s": 2.375, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.375, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed43", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 67}}
+{"t_s": 2.3910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.3910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed44", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 68}}
+{"t_s": 2.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed45", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 69}}
+{"t_s": 2.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed46", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 70}}
+{"t_s": 2.4530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.4530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20100bf2c0f00", "feedback": {"sequence": 226, "state": 1, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 2.4530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed47", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 71}}
+{"t_s": 2.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed48", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 72}}
+{"t_s": 2.4839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.4839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1f1ed49", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 964, 948], "counter": 73}}
+{"t_s": 2.5160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01013a2c7bff6c28", "feedback": {"state": 1, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.5160000000032596, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.5160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01030603e1eded4a", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [900, 948, 948], "counter": 74}}
+{"t_s": 2.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01023a2c7bff6c28", "feedback": {"state": 2, "angles_deg": [113.22, -1.33, 103.48]}}
+{"t_s": 2.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603ededed4b", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [948, 948, 948], "counter": 75}}
+{"t_s": 2.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01024d2c8eff7628", "feedback": {"state": 2, "angles_deg": [113.41, -1.14, 103.58]}}
+{"t_s": 2.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200bf2c0300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.55, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 2.547000000005937, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01050301ededed4c", "feedback": {"hall_codes": [5, 3, 1], "duty_permille": [948, 948, 948], "counter": 76}}
+{"t_s": 2.562000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102692c97ff7628", "feedback": {"state": 2, "angles_deg": [113.69, -1.05, 103.58]}}
+{"t_s": 2.562000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01020101ededed4d", "feedback": {"hall_codes": [2, 1, 1], "duty_permille": [948, 948, 948], "counter": 77}}
+{"t_s": 2.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed4e", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 78}}
+{"t_s": 2.6089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.6089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed4f", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 79}}
+{"t_s": 2.625, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.625, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed50", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 80}}
+{"t_s": 2.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c0900", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 2.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed51", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 81}}
+{"t_s": 2.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed52", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 82}}
+{"t_s": 2.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed53", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 83}}
+{"t_s": 2.7189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.7189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed54", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 84}}
+{"t_s": 2.7339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.7339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed55", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 85}}
+{"t_s": 2.75, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.75, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.75, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c1300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 2.75, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed56", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 86}}
+{"t_s": 2.7660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.7660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed57", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 87}}
+{"t_s": 2.797000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.797000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed58", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 88}}
+{"t_s": 2.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed59", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 89}}
+{"t_s": 2.8280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.8280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5a", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 90}}
+{"t_s": 2.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c0900", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 2.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5b", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 91}}
+{"t_s": 2.875, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.875, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5c", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 92}}
+{"t_s": 2.8910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.8910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5d", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 93}}
+{"t_s": 2.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5e", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 94}}
+{"t_s": 2.937000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.937000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed5f", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 95}}
+{"t_s": 2.9530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.9530000000086147, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 2.9530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c1300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 2.9530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed60", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 96}}
+{"t_s": 2.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed61", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 97}}
+{"t_s": 2.9839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 2.9839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed62", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 98}}
+{"t_s": 3.0160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.0160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed63", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 99}}
+{"t_s": 3.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed64", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 100}}
+{"t_s": 3.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c0900", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 3.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed65", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 101}}
+{"t_s": 3.0780000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.0780000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed66", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 102}}
+{"t_s": 3.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed67", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 103}}
+{"t_s": 3.1089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.1089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed68", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 104}}
+{"t_s": 3.125, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.125, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed69", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 105}}
+{"t_s": 3.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.1560000000026776, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 3.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c1300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 3.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6a", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 106}}
+{"t_s": 3.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6b", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 107}}
+{"t_s": 3.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6c", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 108}}
+{"t_s": 3.2030000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.2030000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6d", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 109}}
+{"t_s": 3.2339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.2339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6e", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 110}}
+{"t_s": 3.25, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.25, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c0900", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 3.25, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed6f", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 111}}
+{"t_s": 3.2660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.2660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed70", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 112}}
+{"t_s": 3.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed71", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 113}}
+{"t_s": 3.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed72", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 114}}
+{"t_s": 3.3280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.3280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed73", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 115}}
+{"t_s": 3.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c1300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 3.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed74", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 116}}
+{"t_s": 3.375, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.375, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 3.375, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed75", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 117}}
+{"t_s": 3.3910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.3910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed76", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 118}}
+{"t_s": 3.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed77", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 119}}
+{"t_s": 3.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed78", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 120}}
+{"t_s": 3.4530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.4530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20200e62c0800", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 114.94, "command_age_ms": 80, "result": 0, "target_reached": false}}
+{"t_s": 3.4530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed79", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 121}}
+{"t_s": 3.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed7a", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 122}}
+{"t_s": 3.4839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.4839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed7b", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 123}}
+{"t_s": 3.5160000000032596, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff7628", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.58]}}
+{"t_s": 3.5160000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01010101ededed7c", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [948, 948, 948], "counter": 124}}
+{"t_s": 3.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01027d2c97ff6c28", "feedback": {"state": 2, "angles_deg": [113.89, -1.05, 103.48]}}
+{"t_s": 3.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "010101030000007d", "feedback": {"hall_codes": [1, 1, 3], "duty_permille": [0, 0, 0], "counter": 125}}
+{"t_s": 3.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102902ca1ff7628", "feedback": {"state": 2, "angles_deg": [114.08, -0.95, 103.58]}}
+{"t_s": 3.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c1200", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 180, "result": 0, "target_reached": false}}
+{"t_s": 3.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01040501ededed7e", "feedback": {"hall_codes": [4, 5, 1], "duty_permille": [948, 948, 948], "counter": 126}}
+{"t_s": 3.5780000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.5780000000086147, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 3.5780000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed7f", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 127}}
+{"t_s": 3.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed80", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 128}}
+{"t_s": 3.6089999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.6089999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed81", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 129}}
+{"t_s": 3.625, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.625, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed82", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 130}}
+{"t_s": 3.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0700", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 70, "result": 0, "target_reached": false}}
+{"t_s": 3.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed83", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 131}}
+{"t_s": 3.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed84", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 132}}
+{"t_s": 3.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed85", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 133}}
+{"t_s": 3.7030000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.7030000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed86", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 134}}
+{"t_s": 3.7339999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.7339999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed87", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 135}}
+{"t_s": 3.75, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.75, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c1100", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 170, "result": 0, "target_reached": false}}
+{"t_s": 3.75, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed88", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 136}}
+{"t_s": 3.7660000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.7660000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed89", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 137}}
+{"t_s": 3.7810000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.7810000000026776, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 3.7810000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8a", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 138}}
+{"t_s": 3.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8b", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 139}}
+{"t_s": 3.8280000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.8280000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8c", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 140}}
+{"t_s": 3.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0600", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 60, "result": 0, "target_reached": false}}
+{"t_s": 3.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8d", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 141}}
+{"t_s": 3.875, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.875, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8e", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 142}}
+{"t_s": 3.8910000000032596, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.8910000000032596, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed8f", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 143}}
+{"t_s": 3.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed90", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 144}}
+{"t_s": 3.937000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.937000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed91", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 145}}
+{"t_s": 3.9530000000086147, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.9530000000086147, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c1000", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 160, "result": 0, "target_reached": false}}
+{"t_s": 3.9530000000086147, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed92", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 146}}
+{"t_s": 3.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed93", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 147}}
+{"t_s": 3.9839999999967404, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 3.9839999999967404, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 3.9839999999967404, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed94", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 148}}
+{"t_s": 4.01600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.01600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed95", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 149}}
+{"t_s": 4.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed96", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 150}}
+{"t_s": 4.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0500", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 4.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed97", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 151}}
+{"t_s": 4.078000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.078000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed98", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 152}}
+{"t_s": 4.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed99", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 153}}
+{"t_s": 4.10899999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.10899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9a", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 154}}
+{"t_s": 4.125, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.125, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9b", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 155}}
+{"t_s": 4.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0f00", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 4.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9c", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 156}}
+{"t_s": 4.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9d", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 157}}
+{"t_s": 4.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.187000000005355, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 4.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9e", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 158}}
+{"t_s": 4.203000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.203000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01060401ededed9f", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 159}}
+{"t_s": 4.23399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.23399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa0", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 160}}
+{"t_s": 4.25, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.25, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0500", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 4.25, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa1", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 161}}
+{"t_s": 4.26600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.26600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa2", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 162}}
+{"t_s": 4.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa3", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 163}}
+{"t_s": 4.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa4", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 164}}
+{"t_s": 4.328000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.328000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa5", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 165}}
+{"t_s": 4.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0f00", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 4.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa6", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 166}}
+{"t_s": 4.375, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.375, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa7", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 167}}
+{"t_s": 4.39100000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.39100000000326, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 4.39100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa8", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 168}}
+{"t_s": 4.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededa9", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 169}}
+{"t_s": 4.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededaa", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 170}}
+{"t_s": 4.453000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.453000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e20200ef2c0500", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.03, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 4.453000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededab", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 171}}
+{"t_s": 4.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededac", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 172}}
+{"t_s": 4.48399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.48399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededad", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 173}}
+{"t_s": 4.51600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102992cabff7628", "feedback": {"state": 2, "angles_deg": [114.17, -0.85, 103.58]}}
+{"t_s": 4.51600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01060401edededae", "feedback": {"hall_codes": [6, 4, 1], "duty_permille": [948, 948, 948], "counter": 174}}
+{"t_s": 4.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102992ca1ff6c28", "feedback": {"state": 2, "angles_deg": [114.17, -0.95, 103.48]}}
+{"t_s": 4.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060503000000af", "feedback": {"hall_codes": [6, 5, 3], "duty_permille": [0, 0, 0], "counter": 175}}
+{"t_s": 4.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c0f00", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 4.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb0", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 176}}
+{"t_s": 4.562000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.562000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb1", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 177}}
+{"t_s": 4.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.5939999999973224, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 4.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb2", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 178}}
+{"t_s": 4.60899999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.60899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb3", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 179}}
+{"t_s": 4.625, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.625, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb4", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 180}}
+{"t_s": 4.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c0600", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 60, "result": 0, "target_reached": false}}
+{"t_s": 4.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb5", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 181}}
+{"t_s": 4.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb6", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 182}}
+{"t_s": 4.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb7", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 183}}
+{"t_s": 4.703000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.703000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb8", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 184}}
+{"t_s": 4.73399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.73399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededb9", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 185}}
+{"t_s": 4.75, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.75, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c1000", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 160, "result": 0, "target_reached": false}}
+{"t_s": 4.75, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededba", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 186}}
+{"t_s": 4.76600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.76600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededbb", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 187}}
+{"t_s": 4.797000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.797000000005937, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 4.797000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededbc", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 188}}
+{"t_s": 4.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededbd", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 189}}
+{"t_s": 4.828000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.828000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededbe", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 190}}
+{"t_s": 4.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c0500", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 4.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededbf", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 191}}
+{"t_s": 4.875, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.875, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc0", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 192}}
+{"t_s": 4.89100000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.89100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc1", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 193}}
+{"t_s": 4.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc2", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 194}}
+{"t_s": 4.937000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.937000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc3", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 195}}
+{"t_s": 4.953000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.953000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c0f00", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 4.953000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc4", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 196}}
+{"t_s": 4.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc5", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 197}}
+{"t_s": 4.98399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 4.98399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc6", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 198}}
+{"t_s": 5.01600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 5.01600000000326, "direction": "tx", "id": 384, "extended": false, "data": "01e20500000000dc"}
+{"t_s": 5.01600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc7", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 199}}
+{"t_s": 5.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 5.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc8", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 200}}
+{"t_s": 5.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 5.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e20200f92c0300", "feedback": {"sequence": 226, "state": 2, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 5.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededc9", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 201}}
+{"t_s": 5.062000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 5.062000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededca", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 202}}
+{"t_s": 5.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0102ac2cb4ff7628", "feedback": {"state": 2, "angles_deg": [114.36, -0.76, 103.58]}}
+{"t_s": 5.0939999999973224, "direction": "tx", "id": 384, "extended": false, "data": "01e3020000000091"}
+{"t_s": 5.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030601edededcb", "feedback": {"hall_codes": [3, 6, 1], "duty_permille": [948, 948, 948], "counter": 203}}
+{"t_s": 5.0939999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c0000", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 5.10899999999674, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.10899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000cc", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 204}}
+{"t_s": 5.125, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.125, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000cd", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 205}}
+{"t_s": 5.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c0500", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 5.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ce", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 206}}
+{"t_s": 5.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000cf", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 207}}
+{"t_s": 5.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d0", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 208}}
+{"t_s": 5.203000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.203000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d1", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 209}}
+{"t_s": 5.23399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.23399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d2", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 210}}
+{"t_s": 5.25, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.25, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c0f00", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 5.25, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d3", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 211}}
+{"t_s": 5.26600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.26600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d4", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 212}}
+{"t_s": 5.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d5", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 213}}
+{"t_s": 5.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d6", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 214}}
+{"t_s": 5.328000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.328000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d7", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 215}}
+{"t_s": 5.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c1900", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 250, "result": 0, "target_reached": false}}
+{"t_s": 5.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d8", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 216}}
+{"t_s": 5.375, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.375, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000d9", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 217}}
+{"t_s": 5.39100000000326, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.39100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000da", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 218}}
+{"t_s": 5.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000db", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 219}}
+{"t_s": 5.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000dc", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 220}}
+{"t_s": 5.453000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.453000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c2300", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 350, "result": 0, "target_reached": false}}
+{"t_s": 5.453000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000dd", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 221}}
+{"t_s": 5.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000de", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 222}}
+{"t_s": 5.48399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.48399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000df", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 223}}
+{"t_s": 5.51600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.51600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e0", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 224}}
+{"t_s": 5.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e1", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 225}}
+{"t_s": 5.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c2d00", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 450, "result": 0, "target_reached": false}}
+{"t_s": 5.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e2", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 226}}
+{"t_s": 5.562000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.562000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e3", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 227}}
+{"t_s": 5.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e4", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 228}}
+{"t_s": 5.60899999999674, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.60899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e5", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 229}}
+{"t_s": 5.625, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.625, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e6", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 230}}
+{"t_s": 5.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c3700", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 550, "result": 0, "target_reached": false}}
+{"t_s": 5.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e7", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 231}}
+{"t_s": 5.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e8", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 232}}
+{"t_s": 5.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000e9", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 233}}
+{"t_s": 5.703000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.703000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ea", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 234}}
+{"t_s": 5.73399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.73399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000eb", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 235}}
+{"t_s": 5.75, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.75, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c4100", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 650, "result": 0, "target_reached": false}}
+{"t_s": 5.75, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ec", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 236}}
+{"t_s": 5.76600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.76600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ed", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 237}}
+{"t_s": 5.797000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.797000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ee", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 238}}
+{"t_s": 5.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000ef", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 239}}
+{"t_s": 5.828000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.828000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f0", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 240}}
+{"t_s": 5.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e30000f92c4b00", "feedback": {"sequence": 227, "state": 0, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 750, "result": 0, "target_reached": false}}
+{"t_s": 5.85899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f1", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 241}}
+{"t_s": 5.875, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.875, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f2", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 242}}
+{"t_s": 5.89100000000326, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.89100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f3", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 243}}
+{"t_s": 5.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f4", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 244}}
+{"t_s": 5.937000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0100ac2cb4ff6c28", "feedback": {"state": 0, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.937000000005355, "direction": "tx", "id": 384, "extended": false, "data": "01e40a0000000029"}
+{"t_s": 5.937000000005355, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 5.937000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f5", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 245}}
+{"t_s": 5.937000000005355, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f92c0000", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 0, "result": 0, "target_reached": false}}
+{"t_s": 5.953000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0101ac2cb4ff6c28", "feedback": {"state": 1, "angles_deg": [114.36, -0.76, 103.48]}}
+{"t_s": 5.953000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f92c0100", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 115.13, "command_age_ms": 10, "result": 0, "target_reached": false}}
+{"t_s": 5.953000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030603000000f6", "feedback": {"hall_codes": [3, 6, 3], "duty_permille": [0, 0, 0], "counter": 246}}
+{"t_s": 5.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101862c84ff4628", "feedback": {"state": 1, "angles_deg": [113.98, -1.24, 103.1]}}
+{"t_s": 5.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050205e1fae1f7", "feedback": {"hall_codes": [5, 2, 5], "duty_permille": [900, 1000, 900], "counter": 247}}
+{"t_s": 5.98399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0101c72b9ffe7d27", "feedback": {"state": 1, "angles_deg": [112.07, -3.53, 101.09]}}
+{"t_s": 5.98399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01030202e1fae1f8", "feedback": {"hall_codes": [3, 2, 2], "duty_permille": [900, 1000, 900], "counter": 248}}
+{"t_s": 6.01600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0101f52a94fda226", "feedback": {"state": 1, "angles_deg": [109.97, -6.2, 98.9]}}
+{"t_s": 6.01600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01050103e1fae1f9", "feedback": {"hall_codes": [5, 1, 3], "duty_permille": [900, 1000, 900], "counter": 249}}
+{"t_s": 6.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101062a7ffcaa25", "feedback": {"state": 1, "angles_deg": [107.58, -8.97, 96.42]}}
+{"t_s": 6.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010506e1fae1fa", "feedback": {"hall_codes": [1, 5, 6], "duty_permille": [900, 1000, 900], "counter": 250}}
+{"t_s": 6.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01010e2974fbb124", "feedback": {"state": 1, "angles_deg": [105.1, -11.64, 93.93]}}
+{"t_s": 6.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e401009b2d0b00", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 116.75, "command_age_ms": 110, "result": 0, "target_reached": false}}
+{"t_s": 6.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01020605e1fae1fb", "feedback": {"hall_codes": [2, 6, 5], "duty_permille": [900, 1000, 900], "counter": 251}}
+{"t_s": 6.062000000005355, "direction": "rx", "id": 385, "extended": false, "data": "010120285ffab923", "feedback": {"state": 1, "angles_deg": [102.72, -14.41, 91.45]}}
+{"t_s": 6.062000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060203e1fae1fc", "feedback": {"hall_codes": [6, 2, 3], "duty_permille": [900, 1000, 900], "counter": 252}}
+{"t_s": 6.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "010144274af9b722", "feedback": {"state": 1, "angles_deg": [100.52, -17.18, 88.87]}}
+{"t_s": 6.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01020304e1fae1fd", "feedback": {"hall_codes": [2, 3, 4], "duty_permille": [900, 1000, 900], "counter": 253}}
+{"t_s": 6.10899999999674, "direction": "rx", "id": 385, "extended": false, "data": "010155262cf8bf21", "feedback": {"state": 1, "angles_deg": [98.13, -20.04, 86.39]}}
+{"t_s": 6.10899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060301e1fae1fe", "feedback": {"hall_codes": [6, 3, 1], "duty_permille": [900, 1000, 900], "counter": 254}}
+{"t_s": 6.125, "direction": "rx", "id": 385, "extended": false, "data": "01015d2520f7bd20", "feedback": {"state": 1, "angles_deg": [95.65, -22.72, 83.81]}}
+{"t_s": 6.125, "direction": "rx", "id": 387, "extended": false, "data": "01050506e1fae1ff", "feedback": {"hall_codes": [5, 5, 6], "duty_permille": [900, 1000, 900], "counter": 255}}
+{"t_s": 6.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101652415f6c51f", "feedback": {"state": 1, "angles_deg": [93.17, -25.39, 81.33]}}
+{"t_s": 6.1560000000026776, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 6.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e401005a2e1500", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 118.66, "command_age_ms": 210, "result": 0, "target_reached": false}}
+{"t_s": 6.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030405e1fae100", "feedback": {"hall_codes": [3, 4, 5], "duty_permille": [900, 1000, 900], "counter": 0}}
+{"t_s": 6.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01017623f7f4cd1e", "feedback": {"state": 1, "angles_deg": [90.78, -28.25, 78.85]}}
+{"t_s": 6.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01020603e1fae101", "feedback": {"hall_codes": [2, 6, 3], "duty_permille": [900, 1000, 900], "counter": 1}}
+{"t_s": 6.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01019b22d8f3cb1d", "feedback": {"state": 1, "angles_deg": [88.59, -31.12, 76.27]}}
+{"t_s": 6.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030604e1fae102", "feedback": {"hall_codes": [3, 6, 4], "duty_permille": [900, 1000, 900], "counter": 2}}
+{"t_s": 6.2189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101b621cdf2d31c", "feedback": {"state": 1, "angles_deg": [86.3, -33.79, 73.79]}}
+{"t_s": 6.2189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030301e1fae103", "feedback": {"hall_codes": [3, 3, 1], "duty_permille": [900, 1000, 900], "counter": 3}}
+{"t_s": 6.23399999999674, "direction": "rx", "id": 385, "extended": false, "data": "0101bd20c2f1d11b", "feedback": {"state": 1, "angles_deg": [83.81, -36.46, 71.21]}}
+{"t_s": 6.23399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060506e1fae104", "feedback": {"hall_codes": [6, 5, 6], "duty_permille": [900, 1000, 900], "counter": 4}}
+{"t_s": 6.25, "direction": "rx", "id": 385, "extended": false, "data": "0101c51fa3f0e31a", "feedback": {"state": 1, "angles_deg": [81.33, -39.33, 68.83]}}
+{"t_s": 6.25, "direction": "rx", "id": 386, "extended": false, "data": "01e40100222f0900", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 120.66, "command_age_ms": 90, "result": 0, "target_reached": false}}
+{"t_s": 6.25, "direction": "rx", "id": 387, "extended": false, "data": "01050504e1fae105", "feedback": {"hall_codes": [5, 5, 4], "duty_permille": [900, 1000, 900], "counter": 5}}
+{"t_s": 6.26600000000326, "direction": "rx", "id": 385, "extended": false, "data": "0101e01e8eefea19", "feedback": {"state": 1, "angles_deg": [79.04, -42.1, 66.34]}}
+{"t_s": 6.26600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01050401e1fae106", "feedback": {"hall_codes": [5, 4, 1], "duty_permille": [900, 1000, 900], "counter": 6}}
+{"t_s": 6.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01010e1e70eef218", "feedback": {"state": 1, "angles_deg": [76.94, -44.96, 63.86]}}
+{"t_s": 6.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01060402e1fae107", "feedback": {"hall_codes": [6, 4, 2], "duty_permille": [900, 1000, 900], "counter": 7}}
+{"t_s": 6.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101321d6eedfa17", "feedback": {"state": 1, "angles_deg": [74.74, -47.54, 61.38]}}
+{"t_s": 6.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01020304e1fae108", "feedback": {"hall_codes": [2, 3, 4], "duty_permille": [900, 1000, 900], "counter": 8}}
+{"t_s": 6.328000000008615, "direction": "rx", "id": 385, "extended": false, "data": "01013a1c59ec0217", "feedback": {"state": 1, "angles_deg": [72.26, -50.31, 58.9]}}
+{"t_s": 6.328000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01040101e1fae109", "feedback": {"hall_codes": [4, 1, 1], "duty_permille": [900, 1000, 900], "counter": 9}}
+{"t_s": 6.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101421b3beb1d16", "feedback": {"state": 1, "angles_deg": [69.78, -53.17, 56.61]}}
+{"t_s": 6.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e4010007301300", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 122.95, "command_age_ms": 190, "result": 0, "target_reached": false}}
+{"t_s": 6.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01010101e1fae10a", "feedback": {"hall_codes": [1, 1, 1], "duty_permille": [900, 1000, 900], "counter": 10}}
+{"t_s": 6.375, "direction": "rx", "id": 385, "extended": false, "data": "01015d1a26ea2e15", "feedback": {"state": 1, "angles_deg": [67.49, -55.94, 54.22]}}
+{"t_s": 6.375, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 6.375, "direction": "rx", "id": 387, "extended": false, "data": "01010503e1fae10b", "feedback": {"hall_codes": [1, 5, 3], "duty_permille": [900, 1000, 900], "counter": 11}}
+{"t_s": 6.39100000000326, "direction": "rx", "id": 385, "extended": false, "data": "010194191be94914", "feedback": {"state": 1, "angles_deg": [65.48, -58.61, 51.93]}}
+{"t_s": 6.39100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01060603e1fae10c", "feedback": {"hall_codes": [6, 6, 3], "duty_permille": [900, 1000, 900], "counter": 12}}
+{"t_s": 6.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101b91810e85a13", "feedback": {"state": 1, "angles_deg": [63.29, -61.28, 49.54]}}
+{"t_s": 6.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01020302e1fae10d", "feedback": {"hall_codes": [2, 3, 2], "duty_permille": [900, 1000, 900], "counter": 13}}
+{"t_s": 6.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101ca17fbe66c12", "feedback": {"state": 1, "angles_deg": [60.9, -64.05, 47.16]}}
+{"t_s": 6.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060106e1fae10e", "feedback": {"hall_codes": [6, 1, 6], "duty_permille": [900, 1000, 900], "counter": 14}}
+{"t_s": 6.453000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0101d216dce59011", "feedback": {"state": 1, "angles_deg": [58.42, -66.92, 44.96]}}
+{"t_s": 6.453000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f6300700", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 125.34, "command_age_ms": 70, "result": 0, "target_reached": false}}
+{"t_s": 6.453000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01050102e1fae10f", "feedback": {"hall_codes": [5, 1, 2], "duty_permille": [900, 1000, 900], "counter": 15}}
+{"t_s": 6.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101ed15d1e4b410", "feedback": {"state": 1, "angles_deg": [56.13, -69.59, 42.76]}}
+{"t_s": 6.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050403e1fae110", "feedback": {"hall_codes": [5, 4, 3], "duty_permille": [900, 1000, 900], "counter": 16}}
+{"t_s": 6.48399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01012415c6e3d90f", "feedback": {"state": 1, "angles_deg": [54.12, -72.26, 40.57]}}
+{"t_s": 6.48399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01020201e1fae111", "feedback": {"hall_codes": [2, 2, 1], "duty_permille": [900, 1000, 900], "counter": 17}}
+{"t_s": 6.51600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01015214b1e2fd0e", "feedback": {"state": 1, "angles_deg": [52.02, -75.03, 38.37]}}
+{"t_s": 6.51600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01010305e1fae112", "feedback": {"hall_codes": [1, 3, 5], "duty_permille": [900, 1000, 900], "counter": 18}}
+{"t_s": 6.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01016d1392e10f0e", "feedback": {"state": 1, "angles_deg": [49.73, -77.9, 35.99]}}
+{"t_s": 6.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01010301e1fae113", "feedback": {"hall_codes": [1, 3, 1], "duty_permille": [900, 1000, 900], "counter": 19}}
+{"t_s": 6.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01017f127ee0330d", "feedback": {"state": 1, "angles_deg": [47.35, -80.66, 33.79]}}
+{"t_s": 6.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e4010001321100", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 128.01, "command_age_ms": 170, "result": 0, "target_reached": false}}
+{"t_s": 6.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030105e1fae114", "feedback": {"hall_codes": [3, 1, 5], "duty_permille": [900, 1000, 900], "counter": 20}}
+{"t_s": 6.562000000005355, "direction": "rx", "id": 385, "extended": false, "data": "010186117cdf570c", "feedback": {"state": 1, "angles_deg": [44.86, -83.24, 31.59]}}
+{"t_s": 6.562000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01060404e1fae115", "feedback": {"hall_codes": [6, 4, 4], "duty_permille": [900, 1000, 900], "counter": 21}}
+{"t_s": 6.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101ab1067de720b", "feedback": {"state": 1, "angles_deg": [42.67, -86.01, 29.3]}}
+{"t_s": 6.5939999999973224, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 6.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01020204e1fae116", "feedback": {"hall_codes": [2, 2, 4], "duty_permille": [900, 1000, 900], "counter": 22}}
+{"t_s": 6.60899999999674, "direction": "rx", "id": 385, "extended": false, "data": "0101e20f49dd840a", "feedback": {"state": 1, "angles_deg": [40.66, -88.87, 26.92]}}
+{"t_s": 6.60899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01050205e1fae117", "feedback": {"hall_codes": [5, 2, 5], "duty_permille": [900, 1000, 900], "counter": 23}}
+{"t_s": 6.625, "direction": "rx", "id": 385, "extended": false, "data": "0101f40e34dc8b09", "feedback": {"state": 1, "angles_deg": [38.28, -91.64, 24.43]}}
+{"t_s": 6.625, "direction": "rx", "id": 387, "extended": false, "data": "01010303e1fae118", "feedback": {"hall_codes": [1, 3, 3], "duty_permille": [900, 1000, 900], "counter": 24}}
+{"t_s": 6.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101fc0d1fdb8a08", "feedback": {"state": 1, "angles_deg": [35.8, -94.41, 21.86]}}
+{"t_s": 6.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e40100dd320500", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 130.21, "command_age_ms": 50, "result": 0, "target_reached": false}}
+{"t_s": 6.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01020104e1fae119", "feedback": {"hall_codes": [2, 1, 4], "duty_permille": [900, 1000, 900], "counter": 25}}
+{"t_s": 6.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0101030d14da9107", "feedback": {"state": 1, "angles_deg": [33.31, -97.08, 19.37]}}
+{"t_s": 6.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01040401e1fae11a", "feedback": {"hall_codes": [4, 4, 1], "duty_permille": [900, 1000, 900], "counter": 26}}
+{"t_s": 6.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01011e0cf5d89906", "feedback": {"state": 1, "angles_deg": [31.02, -99.95, 16.89]}}
+{"t_s": 6.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01040406e1fae11b", "feedback": {"hall_codes": [4, 4, 6], "duty_permille": [900, 1000, 900], "counter": 27}}
+{"t_s": 6.7189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101390be0d79805", "feedback": {"state": 1, "angles_deg": [28.73, -102.72, 14.32]}}
+{"t_s": 6.7189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01040605e1fae11c", "feedback": {"hall_codes": [4, 6, 5], "duty_permille": [900, 1000, 900], "counter": 28}}
+{"t_s": 6.73399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01014a0ac2d69f04", "feedback": {"state": 1, "angles_deg": [26.34, -105.58, 11.83]}}
+{"t_s": 6.73399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01050603e1fae11d", "feedback": {"hall_codes": [5, 6, 3], "duty_permille": [900, 1000, 900], "counter": 29}}
+{"t_s": 6.75, "direction": "rx", "id": 385, "extended": false, "data": "01015209c0d59e03", "feedback": {"state": 1, "angles_deg": [23.86, -108.16, 9.26]}}
+{"t_s": 6.75, "direction": "rx", "id": 386, "extended": false, "data": "01e4010092330f00", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 132.02, "command_age_ms": 150, "result": 0, "target_reached": false}}
+{"t_s": 6.75, "direction": "rx", "id": 387, "extended": false, "data": "01030104e1fae11e", "feedback": {"hall_codes": [3, 1, 4], "duty_permille": [900, 1000, 900], "counter": 30}}
+{"t_s": 6.76600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01016408e5d4a502", "feedback": {"state": 1, "angles_deg": [21.48, -110.35, 6.77]}}
+{"t_s": 6.76600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01020501e1fae11f", "feedback": {"hall_codes": [2, 5, 1], "duty_permille": [900, 1000, 900], "counter": 31}}
+{"t_s": 6.7810000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101750755d4ad01", "feedback": {"state": 1, "angles_deg": [19.09, -111.79, 4.29]}}
+{"t_s": 6.7810000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01060202e1fae120", "feedback": {"hall_codes": [6, 2, 2], "duty_permille": [900, 1000, 900], "counter": 32}}
+{"t_s": 6.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "0101a30626d4be00", "feedback": {"state": 1, "angles_deg": [16.99, -112.26, 1.9]}}
+{"t_s": 6.812000000005355, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 6.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01030306e1fae121", "feedback": {"hall_codes": [3, 3, 6], "duty_permille": [900, 1000, 900], "counter": 33}}
+{"t_s": 6.828000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0101be0526d4f7ff", "feedback": {"state": 1, "angles_deg": [14.7, -112.26, -0.09]}}
+{"t_s": 6.828000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01030301e1fae122", "feedback": {"hall_codes": [3, 3, 1], "duty_permille": [900, 1000, 900], "counter": 34}}
+{"t_s": 6.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101d90426d44bff", "feedback": {"state": 1, "angles_deg": [12.41, -112.26, -1.81]}}
+{"t_s": 6.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e40100b3300300", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 124.67, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 6.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01030301e1fae123", "feedback": {"hall_codes": [3, 3, 1], "duty_permille": [900, 1000, 900], "counter": 35}}
+{"t_s": 6.875, "direction": "rx", "id": 385, "extended": false, "data": "0101ea0326d4d9fe", "feedback": {"state": 1, "angles_deg": [10.02, -112.26, -2.95]}}
+{"t_s": 6.875, "direction": "rx", "id": 387, "extended": false, "data": "01020301e1fae124", "feedback": {"hall_codes": [2, 3, 1], "duty_permille": [900, 1000, 900], "counter": 36}}
+{"t_s": 6.89100000000326, "direction": "rx", "id": 385, "extended": false, "data": "01010e0326d49ffe", "feedback": {"state": 1, "angles_deg": [7.82, -112.26, -3.53]}}
+{"t_s": 6.89100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01030301e1fae125", "feedback": {"hall_codes": [3, 3, 1], "duty_permille": [900, 1000, 900], "counter": 37}}
+{"t_s": 6.9060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "0101290226d496fe", "feedback": {"state": 1, "angles_deg": [5.53, -112.26, -3.62]}}
+{"t_s": 6.9060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01030303e1fae126", "feedback": {"hall_codes": [3, 3, 3], "duty_permille": [900, 1000, 900], "counter": 38}}
+{"t_s": 6.922000000005937, "direction": "rx", "id": 385, "extended": false, "data": "0101440126d496fe", "feedback": {"state": 1, "angles_deg": [3.24, -112.26, -3.62]}}
+{"t_s": 6.922000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01030303e1fae127", "feedback": {"hall_codes": [3, 3, 3], "duty_permille": [900, 1000, 900], "counter": 39}}
+{"t_s": 6.953000000008615, "direction": "rx", "id": 385, "extended": false, "data": "0101690026d496fe", "feedback": {"state": 1, "angles_deg": [1.05, -112.26, -3.62]}}
+{"t_s": 6.953000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e40100432c0d00", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 113.31, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 6.953000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01010303e1fae128", "feedback": {"hall_codes": [1, 3, 3], "duty_permille": [900, 1000, 900], "counter": 40}}
+{"t_s": 6.9689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "0101a1ff26d496fe", "feedback": {"state": 1, "angles_deg": [-0.95, -112.26, -3.62]}}
+{"t_s": 6.9689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01060303e1fae129", "feedback": {"hall_codes": [6, 3, 3], "duty_permille": [900, 1000, 900], "counter": 41}}
+{"t_s": 6.98399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01012eff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.1, -112.26, -3.62]}}
+{"t_s": 6.98399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01060303e1fae12a", "feedback": {"hall_codes": [6, 3, 3], "duty_permille": [900, 1000, 900], "counter": 42}}
+{"t_s": 7.01600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.01600000000326, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 7.01600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae12b", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 43}}
+{"t_s": 7.0310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.0310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae12c", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 44}}
+{"t_s": 7.047000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.047000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f52a0300", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 7.047000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae12d", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 45}}
+{"t_s": 7.062000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.062000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae12e", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 46}}
+{"t_s": 7.0939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.0939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae12f", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 47}}
+{"t_s": 7.10899999999674, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.10899999999674, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae130", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 48}}
+{"t_s": 7.125, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.125, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae131", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 49}}
+{"t_s": 7.1560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.1560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f52a0d00", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 7.1560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae132", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 50}}
+{"t_s": 7.172000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.172000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae133", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 51}}
+{"t_s": 7.187000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.187000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae134", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 52}}
+{"t_s": 7.2189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.2189999999973224, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 7.2189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae135", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 53}}
+{"t_s": 7.23399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.23399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae136", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 54}}
+{"t_s": 7.25, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.25, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f52a0300", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 30, "result": 0, "target_reached": false}}
+{"t_s": 7.25, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae137", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 55}}
+{"t_s": 7.26600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.26600000000326, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae138", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 56}}
+{"t_s": 7.297000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.297000000005937, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1fae139", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 1000, 900], "counter": 57}}
+{"t_s": 7.312000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.312000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100e13a", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 900], "counter": 58}}
+{"t_s": 7.328000000008615, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.328000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100e13b", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 900], "counter": 59}}
+{"t_s": 7.3439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.3439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f52a0d00", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 130, "result": 0, "target_reached": false}}
+{"t_s": 7.3439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100e13c", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 900], "counter": 60}}
+{"t_s": 7.375, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.375, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100e13d", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 900], "counter": 61}}
+{"t_s": 7.39100000000326, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.39100000000326, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100e13e", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 900], "counter": 62}}
+{"t_s": 7.4060000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.4060000000026776, "direction": "rx", "id": 387, "extended": false, "data": "01050303e100003f", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 0], "counter": 63}}
+{"t_s": 7.437000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.437000000005355, "direction": "tx", "id": 384, "extended": false, "data": "01e4050000000055"}
+{"t_s": 7.437000000005355, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1000040", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 0], "counter": 64}}
+{"t_s": 7.453000000008615, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.453000000008615, "direction": "rx", "id": 386, "extended": false, "data": "01e40100f52a0100", "feedback": {"sequence": 228, "state": 1, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 10, "result": 0, "target_reached": false}}
+{"t_s": 7.453000000008615, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1000041", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 0], "counter": 65}}
+{"t_s": 7.4689999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.4689999999973224, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1000042", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 0], "counter": 66}}
+{"t_s": 7.48399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01011bff26d496fe", "feedback": {"state": 1, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.48399999999674, "direction": "rx", "id": 387, "extended": false, "data": "01050303e1000043", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [900, 0, 0], "counter": 67}}
+{"t_s": 7.51600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.51600000000326, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000044", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 68}}
+{"t_s": 7.5310000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.5310000000026776, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000045", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 69}}
+{"t_s": 7.547000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.547000000005937, "direction": "rx", "id": 386, "extended": false, "data": "01e40000f52a0b00", "feedback": {"sequence": 228, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 110, "result": 0, "target_reached": false}}
+{"t_s": 7.547000000005937, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000046", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 70}}
+{"t_s": 7.578000000008615, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.578000000008615, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000047", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 71}}
+{"t_s": 7.5939999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.5939999999973224, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000048", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 72}}
+{"t_s": 7.60899999999674, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.60899999999674, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000049", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 73}}
+{"t_s": 7.625, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.625, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004a", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 74}}
+{"t_s": 7.6560000000026776, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.6560000000026776, "direction": "rx", "id": 386, "extended": false, "data": "01e40000f52a1500", "feedback": {"sequence": 228, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 210, "result": 0, "target_reached": false}}
+{"t_s": 7.6560000000026776, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004b", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 75}}
+{"t_s": 7.672000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.672000000005937, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004c", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 76}}
+{"t_s": 7.687000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.687000000005355, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004d", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 77}}
+{"t_s": 7.7189999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.7189999999973224, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004e", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 78}}
+{"t_s": 7.73399999999674, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.73399999999674, "direction": "rx", "id": 387, "extended": false, "data": "010503030000004f", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 79}}
+{"t_s": 7.75, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.75, "direction": "rx", "id": 386, "extended": false, "data": "01e40000f52a1f00", "feedback": {"sequence": 228, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 310, "result": 0, "target_reached": false}}
+{"t_s": 7.75, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000050", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 80}}
+{"t_s": 7.76600000000326, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.76600000000326, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000051", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 81}}
+{"t_s": 7.797000000005937, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.797000000005937, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000052", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 82}}
+{"t_s": 7.812000000005355, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.812000000005355, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000053", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 83}}
+{"t_s": 7.828000000008615, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.828000000008615, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000054", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 84}}
+{"t_s": 7.8439999999973224, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.8439999999973224, "direction": "rx", "id": 386, "extended": false, "data": "01e40000f52a2900", "feedback": {"sequence": 228, "state": 0, "fault_mask": 0, "synchronization_error_deg": 109.97, "command_age_ms": 410, "result": 0, "target_reached": false}}
+{"t_s": 7.8439999999973224, "direction": "rx", "id": 387, "extended": false, "data": "0105030300000055", "feedback": {"hall_codes": [5, 3, 3], "duty_permille": [0, 0, 0], "counter": 85}}
+{"t_s": 7.875, "direction": "rx", "id": 385, "extended": false, "data": "01001bff26d496fe", "feedback": {"state": 0, "angles_deg": [-2.29, -112.26, -3.62]}}
+{"t_s": 7.875, "direction": "tx", "id": 384, "extended": false, "data": "01e5020000000018"}
+{"t_s": 7.875, "direction": "tx", "id": 384, "extended": false, "data": "01e60200000000d2"}
