@@ -41,6 +41,178 @@ static void testKinematics() {
     std::printf("[kinematics] %d 可达点，最大闭环残差 %.3e mm\n", ok, worst);
 }
 
+// ── URDF 共线几何（planar）IK/FK 往返 + 纵向过零 ──
+static void testUrdfKinematics() {
+    const LegGeometry gm = urdfGeometry();
+    CHECK(gm.planar, "urdfGeometry 应为 planar");
+    CHECK(std::abs(gm.L4 - 232.91) < 1e-9 && std::abs(gm.L1 - 130.0) < 1e-9 &&
+          std::abs(gm.L2 - 257.0) < 1e-9, "URDF 共线几何 L1/L2/L4 不符");
+    std::mt19937 rng(7);
+    // s∈[−250,250]（含过零）、z∈[500,600]：尺蠖工作域包络
+    std::uniform_real_distribution<double> us(-250.0, 250.0);
+    std::uniform_real_distribution<double> uz(500.0, 600.0);
+    double worst = 0.0;
+    int ok = 0;
+    for (int n = 0; n < 5000; ++n) {
+        Vec3 f{0.0, -us(rng), uz(rng)};
+        double q[3];
+        if (!legInverse(gm, f, q)) continue;
+        CHECK(q[0] == 0.0, "planar IK q1 应恒 0");
+        const Vec3 back = legForward(gm, q);
+        worst = std::max(worst, std::hypot(back.y - f.y, back.z - f.z));
+        ++ok;
+    }
+    CHECK(ok > 4500, "planar IK 可达率过低 %d/5000", ok);
+    CHECK(worst < 1e-9, "planar IK/FK 闭环残差 %.3e mm", worst);
+    std::printf("[urdf-kin] %d 可达点，最大闭环残差 %.3e mm\n", ok, worst);
+}
+
+// ── planar 雅可比：纵向过零（s=0）不奇异 + 数值导数对照 ──
+static void testPlanarJacobian() {
+    const LegGeometry gm = urdfGeometry();
+    // ① s=0（足端在髋正下方）：旧 3×3 det 含因子 s 会误判奇异；
+    //    planar 2×2 det 与 s 无关，必须可解且 dq1≡0。
+    double q0[3];
+    CHECK(legInverse(gm, Vec3{0.0, 0.0, 560.0}, q0), "s=0 点不可达");
+    double J[9], dq[3];
+    legJacobian(gm, q0, J);
+    CHECK(legJointVel(J, Vec3{0.0, -80.0, 0.0}, dq), "s=0 过零被误判奇异");
+    CHECK(dq[0] == 0.0, "planar dq1 应恒 0");
+    // ② J[7]（∂z/∂q2）与数值导数对照：历史公式 cos/sin 项混用曾使
+    //    det 错号（−1197 vs +45478）→ v_ref 放大发散（run3 实证）。
+    const double h = 1e-6;
+    double worst = 0.0;
+    for (double s = -175.0; s <= 175.0; s += 25.0) {
+        double q[3];
+        if (!legInverse(gm, Vec3{0.0, -s, 580.0}, q)) continue;
+        legJacobian(gm, q, J);
+        for (int col = 1; col <= 2; ++col) {
+            double qp[3] = {q[0], q[1], q[2]};
+            qp[col] += h;
+            const Vec3 fp = legForward(gm, qp);
+            qp[col] -= 2.0 * h;
+            const Vec3 fm = legForward(gm, qp);
+            const double dy = (fp.y - fm.y) / (2.0 * h);
+            const double dz = (fp.z - fm.z) / (2.0 * h);
+            worst = std::max(worst, std::abs(J[3 + col] - dy));
+            worst = std::max(worst, std::abs(J[6 + col] - dz));
+        }
+        // ③ 速度映射闭环：J·dq 应还原足端速度
+        const Vec3 v{0.0, -80.0, 5.0};
+        CHECK(legJointVel(J, v, dq), "s=%.0f 速度映射奇异", s);
+        const double ey = J[4] * dq[1] + J[5] * dq[2] - v.y;
+        const double ez = J[7] * dq[1] + J[8] * dq[2] - v.z;
+        CHECK(std::hypot(ey, ez) < 1e-9, "s=%.0f J·dq 残差 %.3e", s,
+              std::hypot(ey, ez));
+    }
+    CHECK(worst < 1e-4, "planar 雅可比 vs 数值导数残差 %.3e mm/rad", worst);
+    std::printf("[planar-jac] 过零可解，数值导数最大残差 %.3e mm/rad\n", worst);
+}
+
+// ── 尺蠖定相 + grip_hold 保持窗周期（URDF 路径运动学侧）──
+// 初始位形取 s0={117.5,−22.5}（z=580）验证定相机制：tA0=0.71875s、
+// offB=1.75s（相对偏移）。注意后端 start 实际摆 s0={±D1}={±70}
+// （运行时 tA0=1.3125s）；offB=(sA−sB)/v 对两组初值同为 1.75s。
+// 每周期 4 个 0.5s 全局保持窗 → 墙钟周期 = Tc+2·Thand = 9.75s；
+// 窗内目标钉窗边界、恒 Hold。
+static void testInchwormGripHold() {
+    GaitConfig gc;
+    gc.inchworm = true;
+    gc.grip_hold = true;
+    gc.profile = inchwormProfile();
+    gc.y_rail = 0.0;
+    gc.z_rail = 580.0;
+    gc.lift = 5.0;
+    const LegGeometry gm = urdfGeometry();
+    const SpeedProfile& p = gc.profile;
+    CHECK(std::abs(p.T_fix - 4.375) < 1e-9 && std::abs(p.T_c - 7.75) < 1e-9,
+          "inchworm Tfix/Tc 不符");
+    GaitSolver gs;
+    gs.configure(gc, gm);
+    State s;
+    const double s0[2] = {117.5, -22.5};   // −y 投影（定相机制测试初值）
+    for (int leg = 0; leg < kNumLegs; ++leg) {
+        double q[3];
+        CHECK(legInverse(gm, Vec3{0.0, -s0[leg], 580.0}, q),
+              "尺蠖起点不可达 leg%d", leg);
+        for (int j = 0; j < 4; ++j) {
+            s.q[leg * kJointsPerLeg + j] = (j < 3) ? q[j] : 0.0;
+            s.fb_valid[leg * kJointsPerLeg + j] = true;
+        }
+        s.grip[leg].phase = GripPhase::Closed;
+        s.grip[leg].confirmed = true;
+    }
+    gs.pushTask({TaskId::Walk, 1});
+    DynOut d;
+    const double dt = 0.005;
+    const double tA0 = (p.S_mm - s0[0]) / p.v_mm_s;
+    const double offB_expect = (s0[0] - s0[1]) / p.v_mm_s;   // 1.75s
+    bool phase_seeded = false, grip_hold_ok = true, window_pin_ok = true;
+    bool offB_ok = true, lift_ok = true;
+    double wall[4] = {0.0, 0.0, 0.0, 0.0};   // 完成 1..3 周期的墙钟
+    Vec3 pin_target[2];
+    bool pinning = false;
+    const int n = static_cast<int>(35.0 / dt);
+    for (int k = 0; k < n; ++k) {
+        const GaitOut g = gs.step(s, d, dt);
+        const double wall_t = (k + 1) * dt;
+        if (gs.completedCycles() >= 1 && gs.completedCycles() <= 3 &&
+            wall[gs.completedCycles()] == 0.0)
+            wall[gs.completedCycles()] = wall_t;
+        // 首拍：Idle→Walk 立即生效 + 定相 tA0 + 推进一拍
+        if (k == 0) {
+            phase_seeded = std::abs(g.cycle_time_s - (tA0 + dt)) < 1e-9;
+        }
+        if (g.grip_cmd[0] != GripCmd::Hold || g.grip_cmd[1] != GripCmd::Hold)
+            grip_hold_ok = false;
+        if (g.phase_frozen) {
+            if (!pinning) {
+                pinning = true;
+                pin_target[0] = g.foot_target[0];
+                pin_target[1] = g.foot_target[1];
+            } else {
+                for (int leg = 0; leg < kNumLegs; ++leg)
+                    if (std::hypot(g.foot_target[leg].y - pin_target[leg].y,
+                                   g.foot_target[leg].z - pin_target[leg].z)
+                        > 1e-9)
+                        window_pin_ok = false;
+            }
+        } else {
+            pinning = false;
+            // offB 反解：B 支撑相 f.y = −(S−v·tB) → tB=(S+f.y)/v
+            if (!g.support[1] && g.foot_vel[1].y > 0.0) {
+                // B 支撑（vel.y=+v）：tB=(S+f.y)/v，offB=fmod(tB−tA, Tc)
+                const double tB = (p.S_mm + g.foot_target[1].y) / p.v_mm_s;
+                double off = std::fmod(tB - g.cycle_time_s, p.T_c);
+                if (off < 0.0) off += p.T_c;
+                if (std::abs(off - offB_expect) > 1e-6) offB_ok = false;
+            }
+            // lift 朝机体（−z）：z ≤ z_rail，最低 z_rail−lift
+            for (int leg = 0; leg < kNumLegs; ++leg)
+                if (g.foot_target[leg].z > gc.z_rail + 1e-9 ||
+                    g.foot_target[leg].z < gc.z_rail - gc.lift - 1e-9)
+                    lift_ok = false;
+        }
+        if (gs.completedCycles() >= 3 && wall[3] > 0.0) break;
+    }
+    CHECK(phase_seeded, "尺蠖定相失败（tA0=%.5f）", tA0);
+    CHECK(grip_hold_ok, "grip_hold 应恒 Hold");
+    CHECK(window_pin_ok, "保持窗内目标未钉住");
+    CHECK(offB_ok, "offB != %.5f（相对偏移）", offB_expect);
+    CHECK(lift_ok, "lift 方向/幅值越界");
+    CHECK(gs.completedCycles() >= 3, "尺蠖 3 周期未完成（%d）",
+          gs.completedCycles());
+    // 墙钟周期 = Tc+2·Thand=9.75s（4 个 0.5s 窗）；首周期含 blend 余量
+    const double wc_expect = p.T_c + 2.0 * p.T_hand_s;
+    for (int c = 2; c <= 3; ++c) {
+        const double wc = wall[c] - wall[c - 1];
+        CHECK(std::abs(wc - wc_expect) < 0.02,
+              "周期%d 墙钟 %.4f != %.4f", c, wc, wc_expect);
+    }
+    std::printf("[inchworm] 定相 tA0=%.5f offB=%.2f 墙钟周期 %.3f/%.3f s\n",
+                tA0, offB_expect, wall[2] - wall[1], wall[3] - wall[2]);
+}
+
 // ── V1 设计点 ──
 static void testProfile() {
     const auto p1 = makeProfile(1);
@@ -282,6 +454,9 @@ static void testGripOptimistic(double T_pred, double scale, double delay,
 
 int main() {
     testKinematics();
+    testUrdfKinematics();
+    testPlanarJacobian();
+    testInchwormGripHold();
     testProfile();
     testSwingTrajectory();
     testClosedLoopSim(1);

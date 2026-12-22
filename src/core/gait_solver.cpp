@@ -33,6 +33,28 @@ void GaitSolver::configure(const GaitConfig& cfg, const LegGeometry& geom) {
 Vec3 GaitSolver::nominalFoot(int leg, double t, Vec3& vel) const {
     const SpeedProfile& p = cfg_.profile;
     const double S = p.S_mm;
+    if (cfg_.inchworm) {
+        // 尺蠖直线：x≡0，沿 −y 轨道。支撑 +S→−S（机体沿 −y 前进）；
+        // 飞行回摆 −S→+S；lift 朝机体（−z）。与 scan_signed.py 锁定公式
+        // 一致：f.y = −(旧 x 轨迹)，vel.y = −(旧 vel.x)。
+        Vec3 f;
+        f.x = 0.0;
+        if (t < p.T_fix) {
+            f.y = -(S - p.v_mm_s * t);
+            f.z = cfg_.z_rail;
+            vel = {0.0, p.v_mm_s, 0.0};
+        } else {
+            const double u = (t - p.T_fix) / p.T_fly;
+            f.y = S - 2.0 * S * s5(u);
+            const double su = std::sin(kPi * u);
+            f.z = cfg_.z_rail - cfg_.lift * su * su;
+            vel.x = 0.0;
+            vel.y = -2.0 * S * ds5(u) / p.T_fly;
+            vel.z = -cfg_.lift * kPi * std::sin(2.0 * kPi * u) / p.T_fly;
+        }
+        (void)leg;
+        return f;
+    }
     Vec3 f;
     f.y = cfg_.y_rail;
     if (t < p.T_fix) {
@@ -57,13 +79,33 @@ Vec3 GaitSolver::nominalFoot(int leg, double t, Vec3& vel) const {
     return f;
 }
 
+double GaitSolver::phaseOffsetB() const {
+    const SpeedProfile& p = cfg_.profile;
+    // 支撑相坐标：旧路径 x = S−v·t；inchworm −y = S−v·t（f.y=−x）
+    const double c = cfg_.inchworm ? -walk_seed_[1].y : walk_seed_[1].x;
+    if (c <= p.S_mm && c >= -p.S_mm && p.v_mm_s > 0.0) {
+        const double tB0 = (p.S_mm - c) / p.v_mm_s;
+        if (cfg_.inchworm) {
+            // inchworm 的 t_cycle_ 已定相到 A 实测支撑时刻 tA0（seeded_），
+            // 偏移须取相对值 tB0−tA0，否则 B 相位整体超前 tA0。
+            const double cA = -walk_seed_[0].y;
+            double off = tB0;
+            if (cA <= p.S_mm && cA >= -p.S_mm)
+                off = tB0 - (p.S_mm - cA) / p.v_mm_s;
+            off = std::fmod(off, p.T_c);
+            if (off < 0.0) off += p.T_c;
+            return off;
+        }
+        return tB0;
+    }
+    return 0.5 * p.T_c;
+}
+
 // 段切换守卫（先夹后松）：任一腿即将失去支撑（双支撑→单支撑）时，
 // 接替支撑腿必须已夹持确认，否则冻结相位等待。
 bool GaitSolver::gripGuardOk(const State& s, double t_next) const {
     const SpeedProfile& p = cfg_.profile;
-    double offB = 0.5 * p.T_c;
-    if (walk_seed_[1].x <= p.S_mm && walk_seed_[1].x >= -p.S_mm && p.v_mm_s > 0.0)
-        offB = (p.S_mm - walk_seed_[1].x) / p.v_mm_s;
+    const double offB = phaseOffsetB();
     const double tB_now = std::fmod(t_cycle_ + offB, p.T_c);
     const double tB_next = std::fmod(t_next + offB, p.T_c);
     const bool supA_now = t_cycle_ < p.T_fix;
@@ -111,6 +153,10 @@ void GaitSolver::beginWalk(const State& s) {
     t_cycle_ = 0.0;
     cycles_done_ = 0;
     phase_frozen_ = false;
+    hand_active_ = false;
+    hand_timer_ = 0.0;
+    for (int leg = 0; leg < kNumLegs; ++leg)
+        hand_done_[leg][0] = hand_done_[leg][1] = false;
     hold_release_t_ = cfg_.hold_release_s;   // 起动不因解冻等待卡住
     seeded_ = false;   // 等反馈有效后用真实足端重定相位种子
 }
@@ -198,6 +244,14 @@ GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
                 blend_from_[leg] = legForward(geom_, q);
                 walk_seed_[leg] = blend_from_[leg];
             }
+            if (cfg_.inchworm) {
+                // inchworm 初始位形不在名义 t=0（s_A=+S）：用 A 实测支撑
+                // 坐标反解 tA0 并定相 t_cycle_，否则名义目标与锚点差
+                // (S−s_A) → P1 饱和、基座被拖、Y1 极限环（首跑实证）。
+                const double cA = -walk_seed_[0].y;
+                if (cA <= p.S_mm && cA >= -p.S_mm && p.v_mm_s > 0.0)
+                    t_cycle_ = (p.S_mm - cA) / p.v_mm_s;
+            }
             seeded_ = true;
         }
     }
@@ -230,29 +284,74 @@ GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
         hold_release_t_ += dt;
     }
 
+    // ── grip_hold 手爪替身保持窗（inchworm）：任一腿进入飞行相两端窗
+    // （[Tfix,Tfix+half) 松开 / [Tc−half,Tc) 重夹）→ 全局冻结 half 秒，
+    // 全关节保持姿态（用户指定的夹/松耗时模拟），计时到点放行；每窗每
+    // 周期只消费一次。名义相位时序不变，墙钟周期 = Tc+4·half = Tc+2·Thand。
+    if (cfg_.grip_hold && !prev_dyn.hold_request && !blending_) {
+        const double half = 0.5 * p.T_hand_s;
+        if (hand_active_) {
+            hand_timer_ += dt;
+            if (hand_timer_ >= half) hand_active_ = false;
+        } else if (!phase_frozen_) {
+            const double tB_chk = std::fmod(t_cycle_ + phaseOffsetB(), p.T_c);
+            const double tl[2] = {t_cycle_, tB_chk};
+            for (int leg = 0; leg < kNumLegs && !hand_active_; ++leg) {
+                if (tl[leg] >= p.T_fix && tl[leg] < p.T_fix + half &&
+                    !hand_done_[leg][0]) {
+                    hand_done_[leg][0] = true;
+                    hand_active_ = true;
+                    hand_timer_ = 0.0;
+                } else if (tl[leg] >= p.T_c - half && !hand_done_[leg][1]) {
+                    hand_done_[leg][1] = true;
+                    hand_active_ = true;
+                    hand_timer_ = 0.0;
+                }
+            }
+            if (hand_active_) {
+                // 窗边界名义足端几乎静止（s5 端点速度 0），直接钉名义值
+                for (int leg = 0; leg < kNumLegs; ++leg) {
+                    Vec3 vv;
+                    hold_foot_[leg] = nominalFoot(leg, tl[leg], vv);
+                }
+                hold_captured_ = true;
+            }
+        }
+    }
+
     // ── ③ 相位推进：时间为主；守卫失败冻结，条件恢复自动解冻 ──
     double t_next = t_cycle_ + dt;
     if (t_next >= p.T_c) t_next -= p.T_c;
-    if (!gripGuardOk(s, t_next)) {
+    // grip_hold 窗内先夹后松由全局保持保证（接替腿保持夹持），守卫旁路
+    const bool guard_ok = cfg_.grip_hold || gripGuardOk(s, t_next);
+    if (!guard_ok || (cfg_.grip_hold && hand_active_)) {
         phase_frozen_ = true;
         hold_release_t_ = 0.0;
     } else if (phase_frozen_ && !prev_dyn.hold_request &&
-               hold_release_t_ >= cfg_.hold_release_s) {
+               hold_release_t_ >= (cfg_.grip_hold ? 0.0 : cfg_.hold_release_s)) {
         // 仅在冻结→解冻的转换沿触发一次。缺少 phase_frozen_ 守卫会让
         // 此分支每拍重触发，blend_t_ 每拍清零 → w≈0 → 目标永久钉死
         // （B9/B10/B12 原地踏步的共同根因）。
         phase_frozen_ = false;
-        // 不重定相位种子：重定会把支撑目标钉在锚点处，浮动基座失去
-        // 推进力 → 原地踏步（B10 实证）。保持名义时间相位，解冻后由
-        // 软起动混合把目标从实测足端平滑拉回名义轨迹，消除参考跳变。
-        for (int leg = 0; leg < kNumLegs; ++leg)
-            blend_from_[leg] = hold_foot_[leg];
-        blending_ = true;
-        blend_t_ = 0.0;
+        if (!cfg_.grip_hold) {
+            // 不重定相位种子：重定会把支撑目标钉在锚点处，浮动基座失去
+            // 推进力 → 原地踏步（B10 实证）。保持名义时间相位，解冻后由
+            // 软起动混合把目标从实测足端平滑拉回名义轨迹，消除参考跳变。
+            for (int leg = 0; leg < kNumLegs; ++leg)
+                blend_from_[leg] = hold_foot_[leg];
+            blending_ = true;
+            blend_t_ = 0.0;
+        }
+        // grip_hold 手爪替身窗：冻结期间 t_cycle 停走、hold_foot 钉在窗边界
+        // 名义值，解冻拍名义轨迹与保持值连续（s5 端点速度 0）→ 无需混合，
+        // 直接恢复名义。若此处重触发 1s 混合，会把飞行参考钉在窗边界附近
+        // 缓慢爬升，摆动腿实际跟不上 → 误差治理器把 q_ref 拖住 → 失稳。
     }
     if (!phase_frozen_) {
         if (t_cycle_ + dt >= p.T_c) {
             ++cycles_done_;
+            for (int leg = 0; leg < kNumLegs; ++leg)
+                hand_done_[leg][0] = hand_done_[leg][1] = false;
             if (has_pending_) {          // 周期边界应用锁存任务
                 applyTask(pending_task_, s);
                 has_pending_ = false;
@@ -280,9 +379,7 @@ GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
     // ── ④ 段判定 + 足端目标 + 手爪指令 ──
     const double tA = t_cycle_;
     // B 相位偏移：由起动时 B 实测足端反解支撑相时刻（种子），标称半周期是其特例
-    double offB = 0.5 * p.T_c;
-    if (walk_seed_[1].x <= p.S_mm && walk_seed_[1].x >= -p.S_mm && p.v_mm_s > 0.0)
-        offB = (p.S_mm - walk_seed_[1].x) / p.v_mm_s;
+    const double offB = phaseOffsetB();
     const double tB = std::fmod(t_cycle_ + offB, p.T_c);
     const double t_leg[kNumLegs] = {tA, tB};
     const bool flyA = tA >= p.T_fix, flyB = tB >= p.T_fix;
@@ -375,6 +472,12 @@ GaitOut GaitSolver::step(const State& s, const DynOut& prev_dyn, double dt) {
             out.grip_cmd[leg] = (ready || t >= p.T_c - 0.05)
                                     ? GripCmd::Close : GripCmd::Hold;
         }
+    }
+
+    // ── grip_hold 手爪替身：不发爪指令（恒 Hold）。夹/松由保持窗模拟，
+    // 后端按 support 边沿切锚（见 MujocoBackend）。──
+    if (cfg_.grip_hold) {
+        out.grip_cmd[0] = out.grip_cmd[1] = GripCmd::Hold;
     }
 
     // ── 乐观模式防活锁：机构物理在途时不打断、不重排 ──

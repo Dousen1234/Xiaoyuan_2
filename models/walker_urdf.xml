@@ -1,0 +1,119 @@
+<mujoco model="walker_urdf">
+  <!-- 由 tools/gen_mjcf_urdf.py 生成，勿手改；源=行进系统-投产版-urdf_calibrated.urdf -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/><headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3"/></visual>
+  <default>
+    <joint armature="0" limited="true"/>
+    <geom contype="0" conaffinity="0" density="0"/>
+    <equality solref="0.002 1" solimp="0.99 0.999 0.0001"/>
+  </default>
+  <asset>
+    <material name="legA" rgba="0.25 0.55 0.9 1"/>
+    <material name="legB" rgba="0.9 0.55 0.25 1"/>
+    <material name="rail" rgba="0.55 0.55 0.55 1"/>
+    <material name="anchor" rgba="0.2 0.8 0.3 1"/>
+    <mesh name="base_link" file="../URDF/行进系统-投产版-urdf/meshes/base_link.STL"/>
+    <mesh name="L_M" file="../URDF/行进系统-投产版-urdf/meshes/L_M.STL"/>
+    <mesh name="L_A_Y1" file="../URDF/行进系统-投产版-urdf/meshes/L_A_Y1.STL"/>
+    <mesh name="L_A_P1" file="../URDF/行进系统-投产版-urdf/meshes/L_A_P1.STL"/>
+    <mesh name="L_A_P2" file="../URDF/行进系统-投产版-urdf/meshes/L_A_P2.STL"/>
+    <mesh name="L_A_Y2" file="../URDF/行进系统-投产版-urdf/meshes/L_A_Y2.STL"/>
+    <mesh name="L_A_H" file="../URDF/行进系统-投产版-urdf/meshes/L_A_H.STL"/>
+    <mesh name="L_B_Y1" file="../URDF/行进系统-投产版-urdf/meshes/L_B_Y1.STL"/>
+    <mesh name="L_B_P1" file="../URDF/行进系统-投产版-urdf/meshes/L_B_P1.STL"/>
+    <mesh name="L_B_P2" file="../URDF/行进系统-投产版-urdf/meshes/L_B_P2.STL"/>
+    <mesh name="L_B_Y2" file="../URDF/行进系统-投产版-urdf/meshes/L_B_Y2.STL"/>
+    <mesh name="L_B_H" file="../URDF/行进系统-投产版-urdf/meshes/L_B_H.STL"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -1.5 2" dir="0 0.5 -1"/>
+    <geom name="floor" type="plane" size="4 4 0.05" pos="0 0 -0.90" rgba="0.85 0.85 0.85 1" contype="0" conaffinity="0"/>
+    <geom name="rail" type="capsule" fromto="-3.000 0 -0.610 3.000 0 -0.610" size="0.008" material="rail"/>
+    <geom name="board" type="box" size="2.5000 0.0125 0.1000" pos="0.9000 0 -0.7100" rgba="0.35 0.55 0.30 1" contype="0" conaffinity="0"/>
+    <body name="base" pos="0 0 0">
+      <joint name="base_x" type="slide" axis="1 0 0" range="-3.000 3.000" armature="4.000" damping="0" frictionloss="0"/>
+      <inertial pos="-5.55111512e-17 1.73472348e-17 -0.00351574134" mass="0.1054238" fullinertia="0.00011080051 0.00011080051 0.000220444671 -9.96910966e-20 -1.6241255e-20 -4.3634692e-20"/>
+      <geom name="base_vis" type="mesh" mesh="base_link" density="0" contype="0" conaffinity="0" group="1"/>
+      <geom name="base_box" type="box" size="0.09 0.09 0.015" pos="0 0 -0.005" rgba="0.3 0.3 0.35 1"/>
+      <body name="L_M" pos="0 0 -0.011">
+        <joint name="J_M" type="hinge" axis="0 0 1" range="-0.0001 0.0001" armature="0.01" damping="10"/>
+        <inertial pos="-3.74700271e-16 2.81025203e-16 -0.027212097" mass="0.260649063" fullinertia="0.000115274517 0.000307514111 0.000300955574 -3.17420235e-11 4.17163727e-20 2.43359182e-20"/>
+        <geom name="lm_vis" type="mesh" mesh="L_M" density="0" contype="0" conaffinity="0" group="1"/>
+        <geom name="lm_box" type="box" size="0.24 0.03 0.01" pos="0 0 -0.027" rgba="0.35 0.35 0.4 1"/>
+        <body name="L_A_Y1" pos="0.225 0 -0.019">
+          <joint name="A_Y1" type="hinge" axis="0 0 -1" range="-2.2689 2.2689" armature="0.002500" damping="0.198938" frictionloss="0.283307"/>
+          <inertial pos="-4.6260289e-07 0.0008710757 -0.0611615561" mass="0.0530398473" fullinertia="6.44626225e-05 5.92670436e-05 2.36141589e-05 -8.45751232e-10 -4.63438126e-09 -2.88348027e-06"/>
+          <geom name="L_A_Y1_vis" type="mesh" mesh="L_A_Y1" density="0" contype="0" conaffinity="0" group="1"/>
+          <geom name="A_l0" type="capsule" fromto="0 0 0 0 0 -0.13" size="0.016" material="legA" group="2"/>
+          <body name="L_A_P1" pos="0 0 -0.13">
+            <joint name="A_P1" type="hinge" axis="0 -1 0" range="-1.9199 1.9199" armature="0.000000" damping="4.358566" frictionloss="3.950840"/>
+            <inertial pos="1.49225427e-09 0.00021121228 -0.233165057" mass="1.55132633" fullinertia="0.00476296045 0.00472383502 0.000179216649 -2.94981458e-11 8.37049177e-08 -4.00155875e-05"/>
+            <geom name="L_A_P1_vis" type="mesh" mesh="L_A_P1" density="0" contype="0" conaffinity="0" group="1"/>
+            <geom name="A_l1" type="capsule" fromto="0 0 0 0 0 -0.257" size="0.022" material="legA" group="2"/>
+            <body name="L_A_P2" pos="0 0 -0.257">
+              <joint name="A_P2" type="hinge" axis="0 -1 0" range="-2.9671 0.8727" armature="0.000000" damping="2.980637" frictionloss="1.783293"/>
+              <inertial pos="0.0688190112 8.13676132e-05 -0.0978833545" mass="0.567149304" fullinertia="0.000227820934 0.000251906723 5.99368695e-05 -2.1856623e-06 1.45729779e-05 -5.04161414e-07"/>
+              <geom name="L_A_P2_vis" type="mesh" mesh="L_A_P2" density="0" contype="0" conaffinity="0" group="1"/>
+              <geom name="A_l2" type="capsule" fromto="0 0 0 0.07 0 -0.10391" size="0.016" material="legA" group="2"/>
+              <body name="L_A_Y2" pos="0.07 0 -0.10391">
+                <joint name="A_Y2" type="hinge" axis="0 0 1" range="-2.2689 2.2689" armature="0.001250" damping="0.359693" frictionloss="0.337879"/>
+                <inertial pos="-1.53702326e-07 0.00290716075 -0.122809663" mass="0.24972619" fullinertia="0.000431765229 0.000451941674 4.41689616e-05 -1.12358918e-11 2.882162e-09 -2.18620246e-05"/>
+                <geom name="L_A_Y2_vis" type="mesh" mesh="L_A_Y2" density="0" contype="0" conaffinity="0" group="1"/>
+                <geom name="A_l3" type="capsule" fromto="0 0 0 0 0 -0.129" size="0.016" material="legA" group="2"/>
+                <site name="A_tip" pos="0 0 -0.129" size="0.012" rgba="1 0.2 0.2 1"/>
+                <geom name="A_hand" type="sphere" size="0.01" pos="5.55111512e-17 -0.0051 -0.124633252" mass="0.000480847279" rgba="0.2 0.8 0.3 1" group="2"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="L_B_Y1" pos="-0.225 0 -0.019">
+          <joint name="B_Y1" type="hinge" axis="0 0 1" range="-2.2689 2.2689" armature="0.002500" damping="0.198938" frictionloss="0.283307"/>
+          <inertial pos="4.6260289e-07 -0.0008710757 -0.0611615561" mass="0.0530398473" fullinertia="6.44626225e-05 5.92670436e-05 2.36141589e-05 -8.45751232e-10 4.63438126e-09 2.88348027e-06"/>
+          <geom name="L_B_Y1_vis" type="mesh" mesh="L_B_Y1" density="0" contype="0" conaffinity="0" group="1"/>
+          <geom name="B_l0" type="capsule" fromto="0 0 0 0 0 -0.13" size="0.016" material="legB" group="2"/>
+          <body name="L_B_P1" pos="0 0 -0.13">
+            <joint name="B_P1" type="hinge" axis="0 -1 0" range="-1.9199 1.9199" armature="0.000000" damping="4.358566" frictionloss="3.950840"/>
+            <inertial pos="-1.38620439e-08 2.18570478e-05 -0.238455953" mass="1.51690747" fullinertia="0.00333705858 0.00329561566 0.000176008078 -2.66405446e-11 -8.18353993e-08 -3.64577881e-06"/>
+            <geom name="L_B_P1_vis" type="mesh" mesh="L_B_P1" density="0" contype="0" conaffinity="0" group="1"/>
+            <geom name="B_l1" type="capsule" fromto="0 0 0 0 0 -0.257" size="0.022" material="legB" group="2"/>
+            <body name="L_B_P2" pos="0 0 -0.257">
+              <joint name="B_P2" type="hinge" axis="0 -1 0" range="-2.9671 0.8727" armature="0.000000" damping="2.980637" frictionloss="1.783293"/>
+              <inertial pos="-0.0688190112 -8.13676132e-05 -0.0978833545" mass="0.567149304" fullinertia="0.000227820934 0.000251906723 5.99368695e-05 -2.1856623e-06 -1.45729779e-05 5.04161414e-07"/>
+              <geom name="L_B_P2_vis" type="mesh" mesh="L_B_P2" density="0" contype="0" conaffinity="0" group="1"/>
+              <geom name="B_l2" type="capsule" fromto="0 0 0 -0.07 0 -0.10391" size="0.016" material="legB" group="2"/>
+              <body name="L_B_Y2" pos="0.07 0 -0.10391">
+                <joint name="B_Y2" type="hinge" axis="0 0 -1" range="-2.2689 2.2689" armature="0.001250" damping="0.359693" frictionloss="0.337879"/>
+                <inertial pos="1.53702317e-07 -0.00290716075 -0.122809663" mass="0.24972619" fullinertia="0.000431765228 0.000451941674 4.41689616e-05 -1.12363439e-11 -2.8821615e-09 2.18620246e-05"/>
+                <geom name="L_B_Y2_vis" type="mesh" mesh="L_B_Y2" density="0" contype="0" conaffinity="0" group="1"/>
+                <geom name="B_l3" type="capsule" fromto="0 0 0 0 0 -0.129" size="0.016" material="legB" group="2"/>
+                <site name="B_tip" pos="0 0 -0.129" size="0.012" rgba="1 0.2 0.2 1"/>
+                <geom name="B_hand" type="sphere" size="0.01" pos="0 0.0051 -0.124633252" mass="0.000480847279" rgba="0.2 0.8 0.3 1" group="2"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="A_grip" mocap="true" pos="0.295 0 -0.64991">
+      <geom type="sphere" size="0.014" material="anchor"/>
+    </body>
+    <body name="B_grip" mocap="true" pos="-0.155 0 -0.64991">
+      <geom type="sphere" size="0.014" material="anchor"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="m_A_Y1" joint="A_Y1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_P1" joint="A_P1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_P2" joint="A_P2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_A_Y2" joint="A_Y2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_Y1" joint="B_Y1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_P1" joint="B_P1" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_P2" joint="B_P2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+    <motor name="m_B_Y2" joint="B_Y2" gear="1" ctrlrange="-30 30" forcerange="-30 30"/>
+  </actuator>
+  <equality>
+    <connect name="w_A_grip" body1="A_grip" body2="L_A_Y2" anchor="0 0 0" active="false"/>
+    <connect name="w_B_grip" body1="B_grip" body2="L_B_Y2" anchor="0 0 0" active="false"/>
+  </equality>
+</mujoco>

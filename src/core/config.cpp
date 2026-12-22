@@ -39,6 +39,16 @@ double estimateGravityTorqueMotor(int joint_index_in_leg, bool is_p) {
 
 } // namespace
 
+SpeedProfile inchwormProfile() {
+    SpeedProfile p;
+    p.level = 1;                  // 沿用 V1 档名（任务/日志口径）
+    p.v_mm_s = 80.0;
+    p.S_mm = 175.0;
+    p.T_hand_s = 1.0;             // 手爪替身：全关节保持窗（用户锁定）
+    p.derive();                   // Tfix=4.375 Tfly=3.375 Tc=7.75 D=0.5645
+    return p;
+}
+
 SpeedProfile makeProfile(int level) {
     SpeedProfile p;
     p.level = level;
@@ -131,8 +141,10 @@ void loadJointParams(const std::string& path, AppConfig& cfg) {
             jc.max_fb_current_a = num(j, "max_feedback_current_a", 0.0);
             jc.max_fb_torque_motor = num(j, "max_feedback_motor_torque_nm", 0.0);
             jc.max_fb_speed_motor = num(j, "max_feedback_motor_speed_rad_s", 9.0);
-            jc.q_min = num(j, "joint_position_min_deg", -170.0) * kDeg;
-            jc.q_max = num(j, "joint_position_max_deg", 170.0) * kDeg;
+            // 缺省值取全关节最紧软限位（P1 ±110°，2026-12-06 用户统一口径），
+            // 字段缺失时宁可保守拒绝也不放宽；正常路径 params 每关节都有显式值。
+            jc.q_min = num(j, "joint_position_min_deg", -110.0) * kDeg;
+            jc.q_max = num(j, "joint_position_max_deg", 110.0) * kDeg;
             jc.max_tracking_error = num(j, "max_tracking_error_deg", 10.0) * kDeg;
             jc.motor_fb_timeout_s = num(j, "motor_feedback_timeout_s", 0.15);
             jc.enc_direction = num(j, "encoder_direction", 1.0);
@@ -174,6 +186,43 @@ void loadJointParams(const std::string& path, AppConfig& cfg) {
             cfg.sim.grav_C[i] = jc.ff_C * 1.05;
         }
     }
+}
+
+void applyUrdfMode(AppConfig& cfg) {
+    if (!cfg.dyn_urdf) return;
+    cfg.geom = urdfGeometry();
+    // 锁定设计点（用户确认）：z=580 y=0 lift=5（朝机体 −z）v=80 S=175 Thand=1
+    cfg.gait.inchworm = true;
+    cfg.gait.grip_hold = true;
+    cfg.gait.profile = inchwormProfile();
+    cfg.gait.y_rail = 0.0;
+    cfg.gait.z_rail = 580.0;
+    cfg.gait.lift = 5.0;
+    // e_gate 重算：URDF 多体重力在工作域包络（P1∈[-40,10]° P2∈[10,40]°）
+    // 关节端 max|g| P1=0.585 / P2=0.359 N·m → 电机端 0.30 / 0.36。
+    // 旧经验 τ_grav=3.66/1.0 是旧几何长臂大负载口径，URDF 模型下严重
+    // 高估（会把 e_gate 压小触发不必要治理）。
+    static const double kGravMotorUrdf[kJointsPerLeg] = {0.0, 0.30, 0.36, 0.0};
+    // 齿隙混合模型的负载侧惯量口径：URDF 真连杆惯量已在 MJCF 多体里，
+    // sc.J_joint 只承担"撞齿单质量预测"的等效标量。旧 0.15 kg·m² 是
+    // 长腿大负载口径，URDF 腿（整腿 1.28kg）严重高估 → 撞齿动量合并
+    // 会吞掉过多速度。按 URDF 下游连杆绕轴粗估：P1≈0.026 / P2≈0.008。
+    // 电机侧 Jm=0.25·J（沿用现有比例），待辨识后替换。
+    static const double kJLoadUrdf[kJointsPerLeg] = {0.01, 0.026, 0.008, 0.005};
+    for (int leg = 0; leg < kNumLegs; ++leg) {
+        for (int k = 0; k < kJointsPerLeg; ++k) {
+            const int i = leg * kJointsPerLeg + k;
+            JointConfig& jc = cfg.legs[leg].joints[k];
+            jc.e_gate = (0.8 * jc.R * jc.tau_clamp_motor -
+                         jc.R * kGravMotorUrdf[k]) / jc.kp;
+            if (jc.e_gate <= 0.0)
+                throw std::runtime_error("URDF 模式 e_gate<=0");
+            cfg.sim.J_joint[i] = kJLoadUrdf[k];
+        }
+    }
+    // 经验重力仿真模型（defaultSim/派生）不适用于 URDF 模式——MuJoCo
+    // 后端走真多体（gen_mjcf_urdf），Sim 后端此模式下禁用重力注入，
+    // 由调用方保证只用 mujoco 后端（main 校验）。
 }
 
 } // namespace ws

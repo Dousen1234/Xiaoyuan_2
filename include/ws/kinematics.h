@@ -21,6 +21,9 @@ struct LegGeometry {
     double L4 = 232.0;
     double La = 0.0;      ///< √(L4²+D1²)，构造时计算
     double eps = 0.0;     ///< atan2(D1,L4)
+    // URDF 新几何（--dyn-model urdf）：Y1 冻结 0，纵向带符号平面 IK。
+    // 旧路径恒 false，legForward/legInverse 行为逐位不变。
+    bool planar = false;  ///< true: x≡0，s=−y 带符号（可负），q1≡0
 
     LegGeometry() { recompute(); }
     void recompute() {
@@ -28,6 +31,10 @@ struct LegGeometry {
         eps = std::atan2(D1, L4);
     }
 };
+
+/// URDF（行进系统-投产版）几何（共线口径，用户确认）：L1=130（髋俯轴距
+/// 髋偏航轴），L2=257，D1=70，L4=103.91+129=232.91（Y2→H 沿小臂共线）。
+LegGeometry urdfGeometry();
 
 /// 正解：q[3]（Y1/P1/P2，rad）→ 足端位置（mm，基座系）。
 Vec3 legForward(const LegGeometry& g, const double q[3]);

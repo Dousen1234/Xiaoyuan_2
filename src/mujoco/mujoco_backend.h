@@ -41,6 +41,12 @@ public:
     void fillRaw(State& s) override;
     void stop() override;
 
+    /// grip_hold 手爪替身（cfg.gait.grip_hold）：main 每拍在 mit.apply
+    /// 之后传入 GaitOut.support。true→false 边沿解锚（张开完成）、
+    /// false→true 边沿夹在哪锚在哪（重夹完成），上报 Closed/Open+verified。
+    /// 非 grip_hold 模式调用无效果。
+    void setSupport(const bool support[kNumLegs]);
+
     /// 真值观测（viewer/日志用，不走反馈链路）
     double trueQ(int i) const;
     double trueV(int i) const;
@@ -120,6 +126,10 @@ private:
     } grip_[kNumLegs];
 
     bool started_ = false;
+
+    // grip_hold 替身边沿检测
+    bool support_prev_[kNumLegs] = {true, true};
+    bool support_seen_ = false;
 };
 
 std::unique_ptr<Backend> makeMujocoBackend(const AppConfig& cfg);

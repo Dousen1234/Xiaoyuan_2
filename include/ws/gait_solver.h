@@ -35,6 +35,8 @@ private:
     void beginWalk(const State& s);
     Vec3 nominalFoot(int leg, double t_leg, Vec3& vel) const;
     bool gripGuardOk(const State& s, double t_next) const;
+    /// B 相位偏移：由起动种子反解（inchworm 用 −y 投影，旧路径用 x）。
+    double phaseOffsetB() const;
 
     GaitConfig cfg_{};
     LegGeometry geom_{};
@@ -64,6 +66,15 @@ private:
 
     // 上一拍输出（冻结时保持）
     GaitOut last_{};
+
+    // ── grip_hold 手爪替身保持窗（URDF 尺蠖路径）──
+    // 任一腿进入飞行相两端窗（[Tfix,Tfix+half) 松开 / [Tc−half,Tc) 重夹）
+    // 时全局冻结相位 half=Thand/2（全关节保持，用户指定的模拟方式），
+    // 计时到点放行；每窗每周期只消费一次。后端按 support 边沿切锚。
+    // 名义相位时序不变（峰速等锁定参数保持），墙钟周期 Tc+4·half。
+    bool hand_active_ = false;
+    double hand_timer_ = 0.0;
+    bool hand_done_[kNumLegs][2] = {};  ///< [leg][open=0/close=1] 周期内已消费
 
     // ── 手爪时长 EMA 在线自标定（阶段 1a，乐观模式启用）──
     double ema_close_s_ = 0.0;      ///< 0=未初始化（首次实测直接采纳）

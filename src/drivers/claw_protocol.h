@@ -50,7 +50,7 @@ inline constexpr int    kDirectionQuietMs      = 300;   ///< 换向前要求同�
 
 // ---- 上位机侧的时间参数 ----
 inline constexpr double kHeartbeatSeconds      = 0.2;   ///< 心跳周期（必须 < 0.5s）
-inline constexpr double kDirectionSettleSeconds= 0.35;  ///< 停机后等待换向静默期
+inline constexpr double kDirectionSettleSeconds= 0.15;  ///< 停机后等待换向静默期（固件 2026-12-08 起 QUIET=100ms）
 
 // ---- 故障位 ----
 inline constexpr uint8_t kFaultMotor1          = 0x01;

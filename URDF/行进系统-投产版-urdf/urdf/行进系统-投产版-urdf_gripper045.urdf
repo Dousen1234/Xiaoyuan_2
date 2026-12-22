@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="行进系统-投产版-urdf">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-5.55111512312578E-17 1.73472347597681E-17 -0.00351574134027308" rpy="0 0 0" />
+      <mass value="0.105423800422583" />
+      <inertia ixx="0.000110800509592084" ixy="-9.96910965665519E-20" ixz="-1.62412549977935E-20" iyy="0.000110800509592084" iyz="-4.36346919607528E-20" izz="0.000220444671099757" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_M">
+    <inertial>
+      <origin xyz="-3.7470027081099E-16 2.81025203108243E-16 -0.0272120969616716" rpy="0 0 0" />
+      <mass value="0.260649063043014" />
+      <inertia ixx="0.00011527451653075" ixy="-3.17420235092484E-11" ixz="4.17163726522743E-20" iyy="0.000307514111005657" iyz="2.43359181737032E-20" izz="0.000300955573651951" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_M.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_M.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_M" type="revolute">
+    <origin xyz="0 0 -0.011" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="L_M" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="3.3" velocity="6.18" />
+  </joint>
+  <link name="L_A_Y1">
+    <inertial>
+      <origin xyz="-4.62602889800268E-07 0.000871075700396778 -0.0611615560629578" rpy="0 0 0" />
+      <mass value="0.0530398472540058" />
+      <inertia ixx="6.44626224850441E-05" ixy="-8.45751231713636E-10" ixz="-4.63438126206892E-09" iyy="5.92670436016469E-05" iyz="-2.88348027228107E-06" izz="2.36141588510389E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_Y1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_Y1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_A_Y1" type="revolute">
+    <origin xyz="0.225 0 -0.019" rpy="0 0 0" />
+    <parent link="L_M" />
+    <child link="L_A_Y1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159265" upper="3.14159265" effort="3.3" velocity="6.18" />
+  <dynamics damping="0.165781" friction="0.283307" />
+  </joint>
+  <link name="L_A_P1">
+    <inertial>
+        <origin xyz="1.89081398e-09 0.000267624051 -0.226799086" rpy="0 0 0" />
+        <mass value="1.22432633" />
+        <inertia ixx="0.00452755525" ixy="-2.9367554e-11" ixz="8.37196548e-08" iyy="0.0044884483" iyz="-3.79297186e-05" izz="0.000179198165" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_P1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_P1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_A_P1" type="revolute">
+    <origin xyz="0 0 -0.13" rpy="0 0 0" />
+    <parent link="L_A_Y1" />
+    <child link="L_A_P1" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.09439510" upper="2.09439510" effort="27" velocity="3.19" />
+  <dynamics damping="4.358566" friction="3.950840" />
+  </joint>
+  <link name="L_A_P2">
+    <inertial>
+        <origin xyz="0.0674154012 0.000178073352 -0.0907206619" rpy="0 0 0" />
+        <mass value="0.259149304" />
+        <inertia ixx="0.000203334332" ixy="-2.25043552e-06" ixz="9.77542809e-06" iyy="0.00022648445" iyz="-1.73620445e-07" izz="5.89922731e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_P2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.658823529411765 0.619607843137255 0.556862745098039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_P2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_A_P2" type="revolute">
+    <origin xyz="0 0 -0.257" rpy="0 0 0" />
+    <parent link="L_A_P1" />
+    <child link="L_A_P2" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-3.14159265" upper="1.04719755" effort="27" velocity="3.19" />
+  <dynamics damping="2.980637" friction="1.783293" />
+  </joint>
+  <link name="L_A_Y2">
+    <inertial>
+        <origin xyz="-6.26437989e-08 0.00118485906 -0.153136574" rpy="0 0 0" />
+        <mass value="0.61272619" />
+        <inertia ixx="0.000820701727" ixy="5.48720685e-11" ixz="4.04621485e-09" iyy="0.000839627791" iyz="-4.3879185e-05" izz="4.54193426e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_Y2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_Y2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_A_Y2" type="revolute">
+    <origin xyz="0.07 0 -0.10391" rpy="0 0 0" />
+    <parent link="L_A_P2" />
+    <child link="L_A_Y2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159265" upper="3.14159265" effort="3.3" velocity="6.18" />
+  <dynamics damping="0.299744" friction="0.337879" />
+  </joint>
+  <link name="L_A_H">
+    <inertial>
+      <origin xyz="5.55111512312578E-17 -0.00509999999999999 0.00436674849872948" rpy="0 0 0" />
+      <mass value="0.000480847278562315" />
+      <inertia ixx="1.77271740695556E-09" ixy="5.49660799590417E-25" ixz="-2.71781629814349E-24" iyy="1.77271740695556E-09" iyz="2.38678200876263E-24" izz="3.01311414383361E-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_H.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_A_H.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_A_H" type="fixed">
+    <origin xyz="0 0 -0.129" rpy="0 0 0" />
+    <parent link="L_A_Y2" />
+    <child link="L_A_H" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="L_B_Y1">
+    <inertial>
+      <origin xyz="4.62602889772512E-07 -0.000871075700396611 -0.061161556062958" rpy="0 0 0" />
+      <mass value="0.0530398472540053" />
+      <inertia ixx="6.44626224850438E-05" ixy="-8.45751231803606E-10" ixz="4.63438126200624E-09" iyy="5.92670436016466E-05" iyz="2.88348027228111E-06" izz="2.36141588510388E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_Y1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_Y1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_B_Y1" type="revolute">
+    <origin xyz="-0.225 0 -0.019" rpy="0 0 0" />
+    <parent link="L_M" />
+    <child link="L_B_Y1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159265" upper="3.14159265" effort="3.3" velocity="6.18" />
+  <dynamics damping="0.165781" friction="0.283307" />
+  </joint>
+  <link name="L_B_P1">
+    <inertial>
+        <origin xyz="-1.767149e-08 2.78636112e-05 -0.233359839" rpy="0 0 0" />
+        <mass value="1.18990747" />
+        <inertia ixx="0.00319370672" ixy="-2.67668472e-11" ixz="-8.19425576e-08" iyy="0.003152264" iyz="-3.47681656e-06" izz="0.000176007879" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_P1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_P1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_B_P1" type="revolute">
+    <origin xyz="0 0 -0.13" rpy="0 0 0" />
+    <parent link="L_B_Y1" />
+    <child link="L_B_P1" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.09439510" upper="2.09439510" effort="27" velocity="3.19" />
+  <dynamics damping="4.358566" friction="3.950840" />
+  </joint>
+  <link name="L_B_P2">
+    <inertial>
+        <origin xyz="-0.0674154012 -0.000178073352 -0.0907206619" rpy="0 0 0" />
+        <mass value="0.259149304" />
+        <inertia ixx="0.000203334332" ixy="-2.25043552e-06" ixz="-9.77542809e-06" iyy="0.00022648445" iyz="1.73620445e-07" izz="5.89922731e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_P2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.658823529411765 0.619607843137255 0.556862745098039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_P2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_B_P2" type="revolute">
+    <origin xyz="0 0 -0.257" rpy="0 0 0" />
+    <parent link="L_B_P1" />
+    <child link="L_B_P2" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.14159265" upper="1.04719755" effort="27" velocity="3.19" />
+  <dynamics damping="2.980637" friction="1.783293" />
+  </joint>
+  <link name="L_B_Y2">
+    <inertial>
+        <origin xyz="6.26437954e-08 -0.00118485906 -0.153136574" rpy="0 0 0" />
+        <mass value="0.61272619" />
+        <inertia ixx="0.000820701727" ixy="5.48716127e-11" ixz="-4.04621429e-09" iyy="0.000839627791" iyz="4.3879185e-05" izz="4.54193426e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_Y2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_Y2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_B_Y2" type="revolute">
+    <origin xyz="-0.07 0 -0.10391" rpy="0 0 0" />
+    <parent link="L_B_P2" />
+    <child link="L_B_Y2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159265" upper="3.14159265" effort="3.3" velocity="6.18" />
+  <dynamics damping="0.299744" friction="0.337879" />
+  </joint>
+  <link name="L_B_H">
+    <inertial>
+      <origin xyz="0 0.00510000000000023 0.00436674849873014" rpy="0 0 0" />
+      <mass value="0.00048084727856231" />
+      <inertia ixx="1.77271740695554E-09" ixy="-1.71890239224231E-25" ixz="2.66962585327125E-24" iyy="1.77271740695554E-09" iyz="-2.43375180282901E-24" izz="3.01311414383358E-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_H.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://行进系统-投产版-urdf/meshes/L_B_H.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="J_B_H" type="fixed">
+    <origin xyz="0 0 -0.129" rpy="0 0 0" />
+    <parent link="L_B_Y2" />
+    <child link="L_B_H" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

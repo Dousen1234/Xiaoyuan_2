@@ -27,6 +27,7 @@
 #include "ws/dyn_solver.h"
 #include "ws/gait_solver.h"
 #include "ws/mit_ctl.h"
+#include "ws/rigid_model.h"
 #include "calib_runner.h"
 #ifdef WS_WITH_MUJOCO
 #include "mujoco/mujoco_backend.h"
@@ -50,8 +51,13 @@ struct Options {
     bool fast = false;          ///< 仿真免墙钟（逻辑钟全速跑）
     bool viewer = false;        ///< MuJoCo 交互窗口（仅 --backend mujoco）
     std::string mj_model = "models/walker_simple.xml";
+    bool mj_model_set = false;  ///< urdf 模式默认切 walker_urdf.xml
     double z_rail = 520.0;      ///< 轨道高度 mm（须与 MJCF 生成时一致）
+    bool z_rail_set = false;    ///< urdf 模式默认 580
     std::string calib;          ///< 标定脚本路径（--calib，绕过步态/动力学）
+    // ── URDF 动力学（--dyn-model urdf）──
+    std::string dyn_model = "empirical";   ///< empirical|urdf
+    std::string urdf;           ///< URDF 路径（dyn-model=urdf 必需）
     // ── 手爪三层时序（阶段 1a）──
     bool grip_optimistic = false;
     double grip_T_close = 0.30, grip_T_open = 0.30;   ///< 乐观预测时长 s
@@ -73,6 +79,9 @@ void usage() {
         "  --log PATH           CSV 日志路径（默认 logs/run.csv）\n"
         "  --rt                 SCHED_FIFO+mlockall（需权限，仅 real）\n"
         "  --fast               仿真逻辑钟全速（不等墙钟）\n"
+        "  --dyn-model M        动力学模型 empirical|urdf（默认 empirical）\n"
+        "  --urdf PATH          URDF 路径（--dyn-model urdf 必需；联动尺蠖\n"
+        "                       步态+grip_hold+平面几何，仅 mujoco 后端）\n"
         "  --calib SCRIPT       标定采集模式：按 JSON 工况脚本逐项执行\n"
         "                       （单关节 PD+前馈 / 手爪指令），采数落 --log\n"
         "  --grip-optimistic    手爪三层时序：乐观切换+物理确认守卫+EMA\n"
@@ -101,9 +110,11 @@ bool parseArgs(int argc, char** argv, Options& o) {
         else if (a == "--rt") o.rt = true;
         else if (a == "--fast") o.fast = true;
         else if (a == "--viewer") o.viewer = true;
-        else if (a == "--mj-model") { auto v = next("--mj-model"); if (!v) return false; o.mj_model = v; }
-        else if (a == "--z-rail") { auto v = next("--z-rail"); if (!v) return false; o.z_rail = std::atof(v); }
+        else if (a == "--mj-model") { auto v = next("--mj-model"); if (!v) return false; o.mj_model = v; o.mj_model_set = true; }
+        else if (a == "--z-rail") { auto v = next("--z-rail"); if (!v) return false; o.z_rail = std::atof(v); o.z_rail_set = true; }
         else if (a == "--calib") { auto v = next("--calib"); if (!v) return false; o.calib = v; }
+        else if (a == "--dyn-model") { auto v = next("--dyn-model"); if (!v) return false; o.dyn_model = v; }
+        else if (a == "--urdf") { auto v = next("--urdf"); if (!v) return false; o.urdf = v; }
         else if (a == "--grip-optimistic") o.grip_optimistic = true;
         else if (a == "--grip-T-close") { auto v = next("--grip-T-close"); if (!v) return false; o.grip_T_close = std::atof(v); }
         else if (a == "--grip-T-open") { auto v = next("--grip-T-open"); if (!v) return false; o.grip_T_open = std::atof(v); }
@@ -123,6 +134,24 @@ bool parseArgs(int argc, char** argv, Options& o) {
     if (!o.calib.empty() && o.viewer) {
         std::fprintf(stderr, "--calib 与 --viewer 互斥\n");
         return false;
+    }
+    if (o.dyn_model != "empirical" && o.dyn_model != "urdf") {
+        std::fprintf(stderr, "--dyn-model 必须是 empirical 或 urdf\n");
+        return false;
+    }
+    if (o.dyn_model == "urdf") {
+        if (o.urdf.empty()) {
+            std::fprintf(stderr, "--dyn-model urdf 需要 --urdf PATH\n");
+            return false;
+        }
+        if (o.backend != "mujoco") {
+            std::fprintf(stderr, "--dyn-model urdf 目前仅支持 mujoco 后端\n");
+            return false;
+        }
+        if (!o.calib.empty()) {
+            std::fprintf(stderr, "--dyn-model urdf 与 --calib 互斥\n");
+            return false;
+        }
     }
     return true;
 }
@@ -146,6 +175,13 @@ int main(int argc, char** argv) {
         ws::loadJointParams(opt.params, cfg);
         cfg.gait.profile = ws::makeProfile(opt.speed);
         cfg.gait.z_rail = opt.z_rail;
+        if (opt.dyn_model == "urdf") {
+            cfg.dyn_urdf = true;
+            cfg.urdf_path = opt.urdf;
+            ws::applyUrdfMode(cfg);   // geom/inchworm/grip_hold/e_gate/J_joint
+            if (!opt.z_rail_set) cfg.gait.z_rail = 580.0;
+            if (!opt.mj_model_set) opt.mj_model = "models/walker_urdf.xml";
+        }
     } catch (const std::exception& e) {
         std::fprintf(stderr, "参数装载失败：%s\n", e.what());
         return 1;
@@ -189,11 +225,37 @@ int main(int argc, char** argv) {
             std::perror("SCHED_FIFO（继续，普通调度）");
     }
 
+    ws::RigidBodyModel rigid;
+    if (cfg.dyn_urdf) {
+        // Pinocchio 用控制约定 URDF（gen_mjcf_urdf.py 生成，与 MJCF 逐轴
+        // 一致）：字面 URDF 的 B 腿 P 轴 (0,+1,0) 是镜像，直传 q_ctrl 会
+        // 在镜像位形算重力（B_P1 −0.4227 vs qfrc_bias −0.4884）。
+        // 约定：MJCF 同目录同名 .ctrl.urdf；缺失则报错（先运行
+        // tools/gen_mjcf_urdf.py）。
+        std::string ctrl_urdf = opt.mj_model;
+        const auto dot = ctrl_urdf.rfind('.');
+        if (dot != std::string::npos) ctrl_urdf.erase(dot);
+        ctrl_urdf += ".ctrl.urdf";
+        std::string rerr;
+        if (!rigid.load(ctrl_urdf, rerr)) {
+            std::fprintf(stderr, "URDF 动力学装载失败（%s）：%s\n"
+                         "请先运行 python3 tools/gen_mjcf_urdf.py 生成模型\n",
+                         ctrl_urdf.c_str(), rerr.c_str());
+            return 1;
+        }
+    }
+
     ws::GaitSolver gait;
     ws::DynSolver dyn;
     ws::MitCtl mit;
     gait.configure(cfg.gait, cfg.geom);
-    dyn.configure(cfg);
+    dyn.setRigidModel(&rigid);
+    try {
+        dyn.configure(cfg);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "动力学配置失败：%s\n", e.what());
+        return 1;
+    }
     mit.configure(cfg);
 
 #if defined(WS_WITH_MUJOCO) && defined(WS_WITH_VIEWER)
@@ -269,6 +331,10 @@ int main(int argc, char** argv) {
         const ws::State s = mit.readState(t_logic);
         // ── ②③④ 步态 ──
         const ws::GaitOut g = gait.step(s, prev_dyn, dt);
+#if defined(WS_WITH_MUJOCO)
+        // grip_hold 替身：爪指令恒 Hold，锚定切换由支撑边沿驱动
+        if (mjb && cfg.gait.grip_hold) mjb->setSupport(g.support);
+#endif
         // ── ⑤⑥ 动力学 ──
         const ws::DynOut d = dyn.step(g, s, dt);
         prev_dyn = d;

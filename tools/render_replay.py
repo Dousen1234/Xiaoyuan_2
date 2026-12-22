@@ -28,6 +28,12 @@ def main():
     ap.add_argument("--out", required=True, help="输出 mp4 路径")
     ap.add_argument("--frames", action="store_true", help="另存周期边界关键帧 png")
     ap.add_argument("--fps", type=int, default=50, help="200Hz 日志抽帧到视频帧率")
+    ap.add_argument("--cam-z", type=float, default=0.30, help="相机注视点 z（walker_z530 用 0.30）")
+    ap.add_argument("--cam-distance", type=float, default=0.95)
+    ap.add_argument("--cam-elev", type=float, default=-10.0)
+    ap.add_argument("--cam-azim", type=float, default=120.0)
+    ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--height", type=int, default=720)
     args = ap.parse_args()
 
     rows = list(csv.DictReader(open(ROOT / args.log)))
@@ -44,15 +50,18 @@ def main():
 
     cam = mujoco.MjvCamera()
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-    cam.distance, cam.azimuth, cam.elevation = 0.95, 120, -10
+    cam.distance, cam.azimuth, cam.elevation = args.cam_distance, args.cam_azim, args.cam_elev
     opt = mujoco.MjvOption()
     opt.flags[mujoco.mjtVisFlag.mjVIS_CONSTRAINT] = True
+    # group 2 = 简化 capsule / 手爪小球（物理参考几何），渲染时关掉，
+    # 只显示 group 1 的真实 STL
+    opt.geomgroup[2] = 0
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     step = max(1, round(200 / args.fps))
     writer = imageio.get_writer(out, fps=args.fps, macro_block_size=8)
-    renderer = mujoco.Renderer(m, 720, 1280)
+    renderer = mujoco.Renderer(m, args.height, args.width)
 
     grip_prev = ["2", "2"]
     anchors = [None, None]
@@ -76,7 +85,7 @@ def main():
         mujoco.mj_forward(m, d)
 
         if k % step == 0:
-            cam.lookat[:] = [float(r["base_x"]), -0.08, 0.30]
+            cam.lookat[:] = [float(r["base_x"]) + 0.10, -0.05, args.cam_z]
             renderer.update_scene(d, camera=cam, scene_option=opt)
             img = renderer.render()
             writer.append_data(img)

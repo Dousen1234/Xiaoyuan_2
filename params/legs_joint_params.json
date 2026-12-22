@@ -69,9 +69,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y1：用户重新规定 ±170°（原 ±130°）
-          "joint_position_min_deg": -170.0,
-          "joint_position_max_deg": 170.0,
+          // Y1：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±170/±130 口径作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -121,15 +121,15 @@
           "zero_tolerance_deg": 2.0,
 
           // 2026-12-01 20:00 重新测定（params/joint/20261201/A/can0_id2_P1.md）
-          "kp_joint": 180.0,
+          "kp_joint": 130.0,
           "kd_joint": 10.0,
-          "ff_A": 0.21495781778280937,
-          "ff_B": 7.3017924917806445,
-          "ff_C": 0.01490864855098557,
+          "ff_A": 0.19429776690470735,
+          "ff_B": 6.710925775894866,
+          "ff_C": 0.2607951335730909,
           // 2026-12-01 晚已确认抖动根因为旧 A2 编码器动态坏帧（已更换编码器），
           // ff_Fc 恢复为本日测定值 4.4500（此前回退 2.9469 的排障实验已证明 Fc 非主因）
-          "ff_Fc": 4.449999301565798,
-          "ff_b": 5.901419327904243,
+          "ff_Fc": 3.950840191523081,
+          "ff_b": 4.358566139085687,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -139,7 +139,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          // P1（关节端）：软限位 ±110°（机械 ±120°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -110.0,
           "joint_position_max_deg": 110.0,
           "max_tracking_error_deg": 10.0,
@@ -192,11 +192,11 @@
           // 2026-12-01 19:29 重新测定（params/joint/20261201/A/can0_id3_P2.md）
           "kp_joint": 120.0,
           "kd_joint": 7.0,
-          "ff_A": 0.5591692349261266,
-          "ff_B": 1.1054099531437407,
-          "ff_C": -0.026243043653717324,
-          "ff_Fc": 2.0802090648891687,
-          "ff_b": 4.095285785632714,
+          "ff_A": 0.5669253342802829,
+          "ff_B": 1.1020133380053045,
+          "ff_C": -0.02531807815223447,
+          "ff_Fc": 1.7832930996530105,
+          "ff_b": 2.980637029016544,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -206,7 +206,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          // P2（关节端）：软限位 -170°~+50°（机械 -180°~+60°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -170.0,
           "joint_position_max_deg": 50.0,
           "max_tracking_error_deg": 10.0,
@@ -245,12 +245,22 @@
 
           "kp_joint": 40.0,
           "kd_joint": 2.0,
-          // 2026-12-01 19:21 重新测定（params/joint/20261201/A/can0_id4_Y2.md）
-          "ff_A": -0.020113904290829557,
-          "ff_B": 0.029439715867073276,
-          "ff_C": 0.026511063346449575,
-          "ff_Fc": 0.3211712921885005,
-          "ff_b": 0.9764990168783105,
+          // 2026-12-06 19:45 全性能套件重新测定（A4_IDENT_PLAN，11 轨迹实机 9 条）
+          // 结果文件：Walking_System/params/joint/compute_result_can0_id4_20261206-194500.json
+          // 旧 12-01 值保留于 compute_result_can0_id4_20261201-192105.json。
+          // ★ ff_b 0.9765→0.2997：旧值是单档 0.22rad/s 下 Fc/b 简并产物；
+          //   本次 0.008~0.5 六档回归残差 rms=0.0094Nm，Fc=0.3379 b=0.2997。
+          //   高速段（0.8/1.2）F_eff 低于低速外推 6%/20% → Stribeck 下降，
+          //   线性 b 在 >0.5rad/s 会高估摩擦，前馈按低速口径保守。
+          // 实测补充（2026-12-06，悬挂+手爪+无配重构型）：
+          //   J≈0.087 kg·m²（±dir 配对中位；vc0.4 子集 0.084；单 bump 0.089）
+          //   闭环 −3dB 带宽≈1.4Hz（kp40/kd2）；阶跃零超调；静差 0.3~0.5°≈Fc/kp
+          //   G≈0.01Nm 量级（竖直轴近恒定）；峰值力矩全套 ≤1.12Nm（42%钳位）
+          "ff_A": 0.005712900404910987,
+          "ff_B": -0.008424136788539684,
+          "ff_C": -0.005156153403289606,
+          "ff_Fc": 0.3378791754542291,
+          "ff_b": 0.2997442057291848,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -260,9 +270,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y2：±100° 不变
-          "joint_position_min_deg": -100.0,
-          "joint_position_max_deg": 100.0,
+          // Y2：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±100 作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -310,11 +320,11 @@
           // 2026-12-01 20:07 重新测定（params/joint/20261201/B/can1_id1_Y1.md）
           "kp_joint": 60.0,
           "kd_joint": 3.0,
-          "ff_A": 0.0021656922531443305,
-          "ff_B": 0.005964702048374199,
-          "ff_C": 0.001938292501381008,
-          "ff_Fc": 0.33868794309275946,
-          "ff_b": 0.3974034945120691,
+          "ff_A": 0.012816941610178299,
+          "ff_B": 0.0041706314998563275,
+          "ff_C": -0.011908658379433437,
+          "ff_Fc": 0.28330703704201804,
+          "ff_b": 0.16578132978068208,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -323,9 +333,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y1：用户重新规定 ±170°（原 ±130°）
-          "joint_position_min_deg": -170.0,
-          "joint_position_max_deg": 170.0,
+          // Y1：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±170/±130 口径作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -366,13 +376,13 @@
           "zero_tolerance_deg": 2.0,
 
           // 2026-12-01 20:16 重新测定（params/joint/20261201/B/can1_id2_P1.md）
-          "kp_joint": 180.0,
+          "kp_joint": 130.0,
           "kd_joint": 10.0,
-          "ff_A": 0.4637657709809397,
-          "ff_B": 7.517129745731308,
-          "ff_C": -0.04085392452235844,
-          "ff_Fc": 4.119088764338116,
-          "ff_b": 4.237472348608905,
+          "ff_A": 0.19429776690470735,
+          "ff_B": 6.710925775894866,
+          "ff_C": 0.2607951335730909,
+          "ff_Fc": 3.950840191523081,
+          "ff_b": 4.358566139085687,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -381,7 +391,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          // P1（关节端）：软限位 ±110°（机械 ±120°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -110.0,
           "joint_position_max_deg": 110.0,
           "max_tracking_error_deg": 10.0,
@@ -426,11 +436,11 @@
           // 2026-12-01 20:12 重新测定（params/joint/20261201/B/can1_id3_P2.md）
           "kp_joint": 120.0,
           "kd_joint": 7.0,
-          "ff_A": 0.7052192421946136,
-          "ff_B": 1.6620292624670507,
-          "ff_C": 0.07427442025808094,
-          "ff_Fc": 2.1487432832609072,
-          "ff_b": 3.876413739184299,
+          "ff_A": 0.5669253342802829,
+          "ff_B": 1.1020133380053045,
+          "ff_C": -0.02531807815223447,
+          "ff_Fc": 1.7832930996530105,
+          "ff_b": 2.980637029016544,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -439,7 +449,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          // P2（关节端）：软限位 -170°~+50°（机械 -180°~+60°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -170.0,
           "joint_position_max_deg": 50.0,
           "max_tracking_error_deg": 10.0,
@@ -473,11 +483,11 @@
           // 2026-12-01 20:05 重新测定（params/joint/20261201/B/can1_id4_Y2.md）
           "kp_joint": 40.0,
           "kd_joint": 2.0,
-          "ff_A": 0.05486275287992769,
-          "ff_B": 0.0057372425840538765,
-          "ff_C": -0.04123221638513179,
-          "ff_Fc": 0.376354122314321,
-          "ff_b": 0.5691733571670137,
+          "ff_A": 0.005712900404910987,
+          "ff_B": -0.008424136788539684,
+          "ff_C": -0.005156153403289606,
+          "ff_Fc": 0.3378791754542291,
+          "ff_b": 0.2997442057291848,
           "ff_velocity_deadband": 0.005,
           "ff_latch_realign_deg": 0.5,
           "feedforward_joint_nm": 0.0,
@@ -486,9 +496,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y2：±100° 不变
-          "joint_position_min_deg": -100.0,
-          "joint_position_max_deg": 100.0,
+          // Y2：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±100 作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -542,9 +552,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y1：用户重新规定 ±170°（原 ±130°）
-          "joint_position_min_deg": -170.0,
-          "joint_position_max_deg": 170.0,
+          // Y1：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±170/±130 口径作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -597,7 +607,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          // P1（关节端）：软限位 ±110°（机械 ±120°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -110.0,
           "joint_position_max_deg": 110.0,
           "max_tracking_error_deg": 10.0,
@@ -652,7 +662,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          // P2（关节端）：软限位 -170°~+50°（机械 -180°~+60°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -170.0,
           "joint_position_max_deg": 50.0,
           "max_tracking_error_deg": 10.0,
@@ -697,9 +707,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y2：±100° 不变
-          "joint_position_min_deg": -100.0,
-          "joint_position_max_deg": 100.0,
+          // Y2：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±100 作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -753,9 +763,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y1：用户重新规定 ±170°（原 ±130°）
-          "joint_position_min_deg": -170.0,
-          "joint_position_max_deg": 170.0,
+          // Y1：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±170/±130 口径作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,
@@ -808,7 +818,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P1（关节端）：用户重新规定 ±110°（原 ±130°）
+          // P1（关节端）：软限位 ±110°（机械 ±120°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -110.0,
           "joint_position_max_deg": 110.0,
           "max_tracking_error_deg": 10.0,
@@ -863,7 +873,7 @@
           "max_feedback_current_a": 2.0,
           "max_feedback_motor_torque_nm": 14.4,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // P2（关节端）：用户重新规定 +50° ~ -170°（原 -190° ~ +70°）
+          // P2（关节端）：软限位 -170°~+50°（机械 -180°~+60°；2026-12-06 用户统一确认）
           "joint_position_min_deg": -170.0,
           "joint_position_max_deg": 50.0,
           "max_tracking_error_deg": 10.0,
@@ -908,9 +918,9 @@
           "max_feedback_current_a": 1.50,
           "max_feedback_motor_torque_nm": 3.5,
           "max_feedback_motor_speed_rad_s": 9.0,
-          // Y2：±100° 不变
-          "joint_position_min_deg": -100.0,
-          "joint_position_max_deg": 100.0,
+          // Y2：2026-12-06 用户统一软限位 ±130°（机械 ±180°；旧值 ±100 作废）
+          "joint_position_min_deg": -130.0,
+          "joint_position_max_deg": 130.0,
           "max_tracking_error_deg": 10.0,
           "motor_feedback_timeout_s": 0.15,
           "startup_align_tolerance_deg": 15.0,

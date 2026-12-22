@@ -1,21 +1,31 @@
 #include "ws/dyn_solver.h"
 
 #include <cmath>
+#include <stdexcept>
+
+#include "ws/rigid_model.h"
 
 namespace ws {
 
 void DynSolver::configure(const AppConfig& cfg) {
     geom_ = cfg.geom;
     gait_ = cfg.gait;
+    dyn_urdf_ = cfg.dyn_urdf;
+    if (dyn_urdf_ && (!rigid_ || !rigid_->valid()))
+        throw std::runtime_error(
+            "dyn_urdf 需先 setRigidModel 且 URDF 装载成功");
     for (int leg = 0; leg < kNumLegs; ++leg)
         for (int k = 0; k < kJointsPerLeg; ++k)
             jc_[leg * kJointsPerLeg + k] = &cfg.legs[leg].joints[k];
     initialized_ = false;
 }
 
-// 摩擦+重力经验前馈（沿用现有 feedforwardTorque 逻辑，含 latch_sign 死区保持）。
-// ff 系数为关节端口径、逐腿独立（A/B 不混用）。惯量项待辨识，先 0。
-double DynSolver::feedforward(int i, double q_ref, double v_ref, double e) {
+// 摩擦+重力前馈（沿用现有 feedforwardTorque 逻辑，含 latch_sign 死区保持）。
+// 重力项：旧路径 = ff_A·cos+ff_B·sin+ff_C（经验，逐腿独立）；
+// urdf 路径 = Pinocchio g(q_ref)[i]（多体耦合精确值，调用方传入）。
+// 摩擦项 ff_Fc/ff_b/ff_extra 两路径均保留（实测值）。惯量项待辨识，先 0。
+double DynSolver::feedforward(int i, double /*q_ref*/, double v_ref, double e,
+                              double gravity_term) {
     const JointConfig& j = *jc_[i];
     double& ls = latch_sign_[i];
     if (v_ref >= j.ff_deadband) {
@@ -25,8 +35,7 @@ double DynSolver::feedforward(int i, double q_ref, double v_ref, double e) {
     } else if (std::abs(e) > j.ff_realign_rad) {
         ls = (e > 0.0) ? 1.0 : -1.0;
     }
-    return j.ff_A * std::cos(q_ref) + j.ff_B * std::sin(q_ref) + j.ff_C +
-           j.ff_Fc * ls + j.ff_b * v_ref + j.ff_extra;
+    return gravity_term + j.ff_Fc * ls + j.ff_b * v_ref + j.ff_extra;
 }
 
 DynOut DynSolver::step(const GaitOut& g, const State& s, double dt) {
@@ -56,8 +65,14 @@ DynOut DynSolver::step(const GaitOut& g, const State& s, double dt) {
                 v_ik[b + k] = dq[k];
             }
         }
-        q_ik[b + 3] = 0.0;   // Y2 ≡ 0（q4）
-        v_ik[b + 3] = 0.0;
+        if (dyn_urdf_) {
+            // URDF 尺蠖：Y1≡0（planar IK 保证），腕部 Y2=−Y1 保持手爪朝向
+            q_ik[b + 3] = -q_ik[b + 0];
+            v_ik[b + 3] = -v_ik[b + 0];
+        } else {
+            q_ik[b + 3] = 0.0;   // Y2 ≡ 0（q4）
+            v_ik[b + 3] = 0.0;
+        }
     }
 
     // 首个全反馈有效拍：参考直接置为当前反馈（无扰起动）。
@@ -80,6 +95,11 @@ DynOut DynSolver::step(const GaitOut& g, const State& s, double dt) {
         }
         initialized_ = true;
     }
+
+    // URDF 重力前馈 g(q_ref)：用上一拍定稿参考（滞后 1 拍 = 5ms；工作域
+    // 峰速 ~0.52rad/s → Δq≈0.0026rad → Δg<0.002N·m，远小于摩擦项，可忽略）。
+    // 每拍一次多体求解，避免把逐关节循环拆成两遍。
+    if (dyn_urdf_) rigid_->gravity(q_ref_, grav_ref_);
 
     bool any_hold = false;
     for (int i = 0; i < kNumJoints; ++i) {
@@ -156,7 +176,11 @@ DynOut DynSolver::step(const GaitOut& g, const State& s, double dt) {
         // （V2 B18 根因：ev 在治理器之前被 const 捕获，kd 修复未生效）。
         const double ev = vref - vfb;
         v_ref_[i] = vref;
-        const double ff = feedforward(i, q_ref_[i], vref, e2);
+        const double gterm = dyn_urdf_
+            ? grav_ref_[i]
+            : j.ff_A * std::cos(q_ref_[i]) + j.ff_B * std::sin(q_ref_[i]) +
+              j.ff_C;
+        const double ff = feedforward(i, q_ref_[i], vref, e2, gterm);
         double tau = j.kp * e2 + j.kd * ev + integ_[i] + ff;
 
         // 钳位预判（MitCtl 执行 sign·τ/R 钳位；此处按关节端等效钳位判饱和）

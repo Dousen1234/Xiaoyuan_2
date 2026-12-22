@@ -44,8 +44,10 @@ src/mujoco/        MuJoCo 后端：1ms×5 子步 + 齿隙混合模型 + mocap �
 src/real/          真实后端：CAN×2 + RS485 编码器 + 手爪（未硬件验证）
 src/app/main.cpp   200Hz 主循环（clock_nanosleep 绝对时刻 / --fast 逻辑钟）
 params/            关节参数（实测辨识值）+ DH
-models/            MuJoCo 场景（gen_mjcf.py 生成，勿手改）：walker_simple(z520)/walker_z530
-tools/             gen_mjcf.py（建模）/ render_replay.py（回放渲染）/ plot_report.py（报告图表）
+models/            MuJoCo 场景（gen_mjcf*.py 生成，勿手改）：walker_simple(z520)/walker_z530/
+                   walker_urdf.xml + .ctrl.urdf（URDF 真几何 + Pinocchio 控制约定 URDF）+ .meta.json
+tools/             gen_mjcf.py / gen_mjcf_urdf.py（建模）/ render_replay.py（回放渲染）/ plot_report.py
+URDF/              用户提供的行进系统 URDF（几何/限位真值；质心/惯量为 SolidWorks 值，待辨识）
 information/       MuJoCo 仿真验证报告_B25.md + figures/
 videos/            三配置回放视频 + 周期关键帧
 tests/             单元/集成测试（无框架）
@@ -92,6 +94,30 @@ python3 tools/plot_report.py                           # 报告图表再生成
 
 MuJoCo 验证详情（B25 重夹门控 + 重叠豁免设计、B26 证伪、Sim vs MJ 对照、视频）见
 [information/MuJoCo仿真验证报告_B25.md](information/MuJoCo仿真验证报告_B25.md)。
+
+## URDF 尺蠖直线步态（--dyn-model urdf）
+
+用户提供行进系统 URDF 后的新路径，与旧路径共存（默认 empirical，B25 基线逐位回归零差异）：
+
+```bash
+# 依赖：third_party/pyenv（python3.12 venv + pip install pinocchio==4.1，cmeel Boost 1.90
+# 经 dlopen RTLD_LOCAL 隔离，不入 git；缺失时 CMake 自动禁用 rigid 库）
+python3 tools/gen_mjcf_urdf.py        # 生成 walker_urdf.xml + .ctrl.urdf + .meta.json
+./build/bin/ws_walk --backend mujoco --dyn-model urdf \
+  --urdf "URDF/行进系统-投产版-urdf/urdf/行进系统-投产版-urdf.urdf" \
+  --speed 2 --fast --cycles 3 --log logs/urdf.csv
+```
+
+- **步态**：尺蠖直线（inchworm）——x≡0、Y1≡0，沿 −y 轨道；支撑 +S→−S 匀速、
+  飞行 s5 回摆 + sin² 抬升（朝机体 −z）。锁定设计点 z=580/y=0/S=175/v=80/lift=5/Thand=1。
+  Tfix=4.375/Tfly=3.375/Tc=7.75s；手爪替身 grip_hold：飞行相两端各 0.5s 全关节保持窗
+  （每周期 4 窗 → 墙钟周期 9.75s），不发爪指令。
+- **动力学**：Pinocchio g(q_ref) 多体耦合重力前馈替换经验 ff_A/B/C；摩擦 ff_Fc/ff_b 保留。
+  装载 **.ctrl.urdf**（控制约定：B P 轴翻 (0,−1,0)、B Y2 侧偏 +x，与 MJCF qpos 逐轴一致；
+  字面 URDF 的 B 镜像轴直传会在镜像位形算重力）。已对照 MuJoCo qfrc_bias 逐关节验证（≤4e-4 N·m）。
+- **几何**：共线口径 L1=130/L2=257/D1=70/L4=103.91+129=232.91（planar IK，s=−y 带符号可过零）。
+- **验证**：3 周期 0 fault/0 hold，前进 1.74m（名义 2.1m，浮动基座滑移损耗）；
+  ws_tests 含 planar IK/FK 往返、雅可比过零/数值导数、尺蠖定相/grip_hold 墙钟周期用例。
 
 ## 实现过程中的三项关键发现
 

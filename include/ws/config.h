@@ -74,11 +74,21 @@ struct SpeedProfile {
 
 SpeedProfile makeProfile(int level);   ///< 1/2/3；非法值抛异常
 
+/// 尺蠖（URDF 直线）设计点：v=80 S=175 Thand=1.0 → Tfix=4.375 Tfly=3.375
+/// Tc=7.75s，每周期前进 4S=700mm（两腿各贡献 2S）。参数已与用户锁定。
+SpeedProfile inchwormProfile();
+
 struct GaitConfig {
     SpeedProfile profile;
     double y_rail = -160.0;       ///< mm
     double z_rail = 520.0;
     double lift = 40.0;           ///< +z 抬升（v3.0 勘误后）
+    // ── URDF 尺蠖路径（--dyn-model urdf；默认 false 旧路径逐位不变）──
+    bool inchworm = false;        ///< 直线尺蠖：沿 −y 轨道，x≡0，Y1≡0；
+                                  ///< lift 朝机体（−z）；种子/相位用 −y 投影
+    bool grip_hold = false;       ///< 手爪替身：不发爪指令（恒 Hold），飞行相
+                                  ///< 两端各 Thand/2 冻结相位（全关节保持），
+                                  ///< 后端在冻结拍切换锚点模拟夹/松
     double control_hz = 200.0;
     double governor_frac = 0.8;   ///< |e| > e_gate×0.8 截断参考
     int governor_hold_cycles = 40;///< 连续截断 N 拍 → hold_request（0.2 s）
@@ -125,6 +135,13 @@ struct AppConfig {
     LegGeometry geom;
     GaitConfig gait;
     SimConfig sim = defaultSim();   // 惯量等默认值必须生效（POD 数组无零值语义）
+    // ── URDF 动力学（--dyn-model urdf）：Pinocchio g(q) 前馈替换经验
+    // ff_A/B/C；摩擦项 ff_Fc/ff_b/ff_extra 保留；Y2 目标=−Y1。
+    // 联动 applyUrdfMode()：geom=urdfGeometry()、inchworm+grip_hold、
+    // 锁定设计点 z=580/y=0/lift=5/S=175/v=80/Thand=1。软限位沿用软件值
+    // （用户确认软件限位比 URDF 机械限位更紧，均在其内）。
+    bool dyn_urdf = false;
+    std::string urdf_path;            ///< dyn_urdf 时的 URDF 路径
     bool use_real = false;
     bool use_mujoco = false;          ///< MuJoCo 后端（--backend mujoco）
     std::string mj_model = "models/walker_simple.xml";
@@ -138,5 +155,11 @@ struct AppConfig {
 
 /// 装载 A/B 腿参数（joints 顺序 = Y1,P1,P2,Y2）。失败抛 std::runtime_error。
 void loadJointParams(const std::string& path, AppConfig& cfg);
+
+/// URDF 模式联动装配（loadJointParams 之后、模块 configure 之前调用）：
+/// 新几何、尺蠖直线步态+保持窗、锁定设计点（z=580/S=175/lift=5/Thand=1s）、
+/// e_gate 用 URDF 重力包络重算（电机端 P1=0.30/P2=0.36，远小于旧经验 3.66/1.0）。
+/// dyn_urdf=false 时零改动。
+void applyUrdfMode(AppConfig& cfg);
 
 } // namespace ws

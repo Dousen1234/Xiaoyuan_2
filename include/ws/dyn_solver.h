@@ -14,9 +14,14 @@
 
 namespace ws {
 
+class RigidBodyModel;
+
 class DynSolver {
 public:
     void configure(const AppConfig& cfg);
+    /// URDF 动力学模型（cfg.dyn_urdf 时必须先 set 且 valid，否则 configure
+    /// 抛异常）。main 在 configure 前 load 并注入；模型生命周期由调用方保证。
+    void setRigidModel(RigidBodyModel* rm) { rigid_ = rm; }
 
     /// 每周期第⑤⑥步。s 必须是上一拍状态。
     DynOut step(const GaitOut& g, const State& s, double dt);
@@ -29,11 +34,16 @@ public:
     bool ikOk() const { return ik_ok_; }
 
 private:
-    double feedforward(int i, double q_ref, double v_ref, double e);
+    /// 摩擦前馈（latch 死区保持）；经验重力项由 gravity_term 决定。
+    double feedforward(int i, double q_ref, double v_ref, double e,
+                       double gravity_term);
 
     const JointConfig* jc_[kNumJoints] = {};
     LegGeometry geom_{};
     GaitConfig gait_{};
+    bool dyn_urdf_ = false;
+    RigidBodyModel* rigid_ = nullptr;
+    double grav_ref_[kNumJoints] = {};  ///< URDF g(q_ref)（每拍两遍循环）
 
     double q_ref_[kNumJoints] = {};
     double v_ref_[kNumJoints] = {};

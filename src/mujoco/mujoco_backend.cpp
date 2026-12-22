@@ -45,9 +45,12 @@ bool MujocoBackend::start(std::string& err) {
         err = std::string("MJCF 加载失败：") + merr;
         return false;
     }
-    if (m_->nq != kNumJoints + 1 || m_->nu != kNumJoints ||
+    // URDF 对象保留 J_M 自由度（锁定微限位，恒 0）→ nq=10；calibrated nq=9
+    const int nq_expect = kNumJoints + 1 + (cfg_.dyn_urdf ? 1 : 0);
+    if (m_->nq != nq_expect || m_->nu != kNumJoints ||
         m_->neq != kNumLegs || std::abs(m_->opt.timestep - 0.001) > 1e-9) {
-        err = "MJCF 结构不符（nq=9 含 base_x, nu=8, neq=2, timestep=1ms）";
+        err = "MJCF 结构不符（nq=" + std::to_string(nq_expect) +
+              ", nu=8, neq=2, timestep=1ms）";
         return false;
     }
     const int basejid = mj_name2id(m_, mjOBJ_JOINT, "base_x");
@@ -95,6 +98,45 @@ bool MujocoBackend::start(std::string& err) {
             return false;
         }
         mocapid_[leg] = m_->body_mocapid[bid];
+    }
+
+    // ── URDF 尺蠖初始位形（manual 起动口径）：贴轨 z=580、双爪锚定。
+    // 零位（q=0）足端 s=+D1=70、z=619.91 不在轨上；用平面 IK 摆到
+    // A s=+70 / B s=−70 → 爪世界 x=±295（髋 ±225 + s），间距 590mm。
+    // 起动定相由实测足端反解（seeded_）：c=−f.y=s →
+    // t_A=(S−70)/v=1.3125s、offB=(S+70)/v=3.0625s。相位差 1.75s <
+    // Tfix=4.375，支撑交替成立（无双悬空）。grip_hold 不依赖半周期对称。
+    if (cfg_.dyn_urdf) {
+        d_->qpos[baseadr_] = 0.0;
+        const double s0[kNumLegs] = {+cfg_.geom.D1, -cfg_.geom.D1};
+        for (int leg = 0; leg < kNumLegs; ++leg) {
+            Vec3 f{0.0, -s0[leg], cfg_.gait.z_rail};
+            double q3[3];
+            if (!legInverse(cfg_.geom, f, q3)) {
+                err = "URDF 初始位形不可达（检查 z_rail 与几何）";
+                return false;
+            }
+            for (int k = 0; k < kJointsPerLeg; ++k) {
+                const int i = leg * kJointsPerLeg + k;
+                const double q = (k < 3) ? q3[k] : 0.0;
+                d_->qpos[dofadr_[i]] = q;
+                motor_q_[i] = q;
+            }
+        }
+        mj_forward(m_, d_);
+        for (int leg = 0; leg < kNumLegs; ++leg) {
+            grip_[leg].phase = GripPhase::Closed;
+            grip_[leg].phys = GripPhase::Closed;
+            grip_[leg].last_dir = GripCmd::Close;
+            grip_[leg].confirm_t = 0.0;
+            grip_[leg].verified = true;
+            applyGripAnchor(leg, true);
+            support_prev_[leg] = true;
+        }
+        support_seen_ = true;
+        mj_forward(m_, d_);
+        started_ = true;
+        return true;
     }
 
     // 初始位形（方案 B 浮动基座）：机身初始居中 base_x0=0；两腿名义足端
@@ -174,8 +216,12 @@ void MujocoBackend::exchange(const double motor_tau[kNumJoints],
             const JointConfig& j = cfg_.legs[i / kJointsPerLeg].joints[i % kJointsPerLeg];
             const int a = dofadr_[i];
             const double q = d_->qpos[a];
-            grav[i] = sc.grav_A[i] * std::cos(q) + sc.grav_B[i] * std::sin(q) +
-                      sc.grav_C[i];
+            // urdf 模式：MJCF 含 URDF 真质量/惯量 + gravity=−9.81，重力由
+            // MuJoCo 真多体接管，不再注入经验单关节重力（会双重补偿）。
+            grav[i] = cfg_.dyn_urdf
+                ? 0.0
+                : sc.grav_A[i] * std::cos(q) + sc.grav_B[i] * std::sin(q) +
+                  sc.grav_C[i];
             d_->ctrl[actid_[i]] = j.sign * j.R * motor_tau[i];
             d_->qfrc_applied[a] = -grav[i];   // 对象方程 J q̈ = τ − grav
         }
@@ -281,6 +327,8 @@ void MujocoBackend::exchange(const double motor_tau[kNumJoints],
     // 请求-应答反馈（延迟队列）+ 手爪时序
     for (int i = 0; i < kNumJoints; ++i) pushFeedback(i);
     for (int leg = 0; leg < kNumLegs; ++leg) {
+        // grip_hold 替身：爪指令恒 Hold，锚定切换由 setSupport 边沿驱动
+        if (cfg_.gait.grip_hold) continue;
         const GripPhase before = grip_[leg].phys;
         stepGrip(leg, grip[leg], dt);
         const GripPhase after = grip_[leg].phys;
@@ -293,6 +341,28 @@ void MujocoBackend::exchange(const double motor_tau[kNumJoints],
             applyGripAnchor(leg, after == GripPhase::Closed);
         }
     }
+}
+
+void MujocoBackend::setSupport(const bool support[kNumLegs]) {
+    if (!started_ || !cfg_.gait.grip_hold) return;
+    for (int leg = 0; leg < kNumLegs; ++leg) {
+        const bool changed = support_seen_ && support[leg] != support_prev_[leg];
+        support_prev_[leg] = support[leg];
+        if (!changed) continue;
+        GripSim& gs = grip_[leg];
+        // 保持窗边界名义足端几乎静止（s5 端点速度 0），边沿拍切锚安全
+        mj_forward(m_, d_);
+        applyGripAnchor(leg, support[leg]);
+        gs.phys = gs.phase = support[leg] ? GripPhase::Closed : GripPhase::Open;
+        gs.last_dir = support[leg] ? GripCmd::Close : GripCmd::Open;
+        gs.active = GripCmd::Hold;
+        gs.confirm_t = t_;
+        gs.verified = true;
+        gs.stale = false;
+        gs.measured = cfg_.gait.profile.T_hand_s * 0.5;   // 替身动作时长
+        gs.motion_start = t_ - gs.measured;
+    }
+    support_seen_ = true;
 }
 
 void MujocoBackend::pushFeedback(int i) {
